@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A UFF no CWTS Leiden Ranking | Dashboard Completo</title>
+
+  <!-- Bootstrap 5 CSS (apenas grid/utilitários) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Plotly JS -->
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --light-bg: #f8fafc;
+      --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --border-radius: 10px;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--light-bg);
+      color: #1f2937;
+      line-height: 1.5;
+      padding-top: 20px;
+      padding-bottom: 40px;
+    }
+
+    .container {
+      max-width: 1400px;
+    }
+
+    /* Header - Azul Marinho */
+    .dashboard-header {
+      background: linear-gradient(135deg, #000080 0%, #1e3c72 100%);
+      border-radius: var(--border-radius);
+      box-shadow: var(--card-shadow);
+      margin-bottom: 30px;
+      padding: 30px;
+      color: white;
+    }
+
+    .dashboard-header h1 {
+      font-weight: 700;
+      font-size: 2.2rem;
+      margin-bottom: 0;
+    }
+
+    /* Cards */
+    .indicator-card {
+      background: #fff;
+      border-radius: var(--border-radius);
+      border: none;
+      box-shadow: var(--card-shadow);
+      transition: var(--transition);
+      height: 100%;
+      overflow: hidden;
+      border-top: 4px solid;
+    }
+
+    .indicator-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .indicator-card .card-body {
+      padding: 20px;
+    }
+
+    .card-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #6b7280;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .indicator-value {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-subtitle {
+      font-size: 0.85rem;
+      color: #6b7280;
+      margin-bottom: 0;
+    }
+
+    .card-icon {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+      opacity: 0.9;
+    }
+
+    .card-1 { border-top-color: #3B82F6; }
+    .card-1 .indicator-value, .card-1 .card-icon { color: #3B82F6; }
+    .card-2 { border-top-color: #10B981; }
+    .card-2 .indicator-value, .card-2 .card-icon { color: #10B981; }
+    .card-3 { border-top-color: #F59E0B; }
+    .card-3 .indicator-value, .card-3 .card-icon { color: #F59E0B; }
+    .card-4 { border-top-color: #EF4444; }
+    .card-4 .indicator-value, .card-4 .card-icon { color: #EF4444; }
+    .card-5 { border-top-color: #8B5CF6; }
+    .card-5 .indicator-value, .card-5 .card-icon { color: #8B5CF6; }
+    .card-6 { border-top-color: #EC4899; }
+    .card-6 .indicator-value, .card-6 .card-icon { color: #EC4899; }
+
+    /* Section Headers */
+    .section-header {
+      background: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--card-shadow);
+      padding: 20px;
+      border-left: 4px solid;
+    }
+
+    .numeros-section { border-left-color: #8B5CF6; }
+    .brasil-section { border-left-color: #1e40af; }
+    .mundo-section { border-left-color: #059669; }
+
+    .section-title {
+      font-weight: 700;
+      font-size: 1.4rem;
+      margin-bottom: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .section-icon {
+      margin-right: 10px;
+      font-size: 1.5rem;
+    }
+
+    .numeros-icon { color: #8B5CF6; }
+    .brasil-icon { color: #1e40af; }
+    .mundo-icon { color: #059669; }
+
+    /* Charts */
+    .chart-container {
+      background: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--card-shadow);
+      padding: 20px;
+      height: 100%;
+    }
+
+    .chart-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .chart {
+      width: 100%;
+      min-height: 360px;
+    }
+
+    .chart-notes {
+      font-size: 0.85rem;
+      color: #6b7280;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #f3f4f6;
+    }
+
+    /* Footer */
+    .footer-note {
+      font-size: 0.85rem;
+      color: #6b7280;
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    /* Legend Box */
+    .legend-box {
+      background: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--card-shadow);
+      padding: 20px;
+      border-left: 4px solid #3B82F6;
+    }
+
+    .legend-title {
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .legend-item {
+      margin-bottom: 6px;
+      font-size: 0.8rem;
+      color: #4b5563;
+    }
+
+    .legend-badge {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    /* Botão de janela temporal (apenas celular) */
+    .ts-toggle-wrap {
+      display: none;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .ts-chart-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 50px;
+      background: #fff;
+      color: #374151;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      line-height: 1;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.10);
+      cursor: pointer;
+    }
+
+    .ts-chart-toggle:active { transform: scale(0.96); }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .dashboard-header { padding: 25px; }
+      .dashboard-header h1 { font-size: 1.8rem; }
+      .indicator-value { font-size: 1.9rem; }
+    }
+
+    @media (max-width: 767.98px) {
+      .dashboard-header h1 { font-size: 1.6rem; }
+      .section-title { font-size: 1.2rem; }
+      .chart-container { padding: 14px; }
+      .ts-toggle-wrap { display: block; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="dashboard-header">
+      <h1>A UFF no CWTS Leiden Ranking</h1>
+    </div>
+
+    <!-- Legenda dos Indicadores -->
+    <div class="row mb-4">
+      <div class="col-12">
+        <div class="legend-box">
+          <h5 class="legend-title">Legenda dos Indicadores</h5>
+          <div class="row">
+            <div class="col-md-4">
+              <div class="legend-item">
+                <span class="legend-badge" style="background-color: #2563EB;"></span>
+                <strong>P:</strong> Posição baseada no n° de publicações nos últimos 4 anos
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="legend-item">
+                <span class="legend-badge" style="background-color: #059669;"></span>
+                <strong>P Top 10%:</strong> Posição baseada no n° de publicações que pertencem ao
+                top 10% na sua área
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="legend-item">
+                <span class="legend-badge" style="background-color: #D97706;"></span>
+                <strong>PP Top 10%:</strong> Posição baseada na proporção de publicações que pertencem
+                ao top 10% na sua área
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== Números da UFF ===================== -->
+    <div class="row">
+      <div class="col-12 mb-3">
+        <div class="section-header numeros-section">
+          <h2 class="section-title">
+            <i class="fas fa-chart-bar section-icon numeros-icon"></i>Números da UFF (mundo) - Produção Científica
+          </h2>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 mb-4">
+        <div class="indicator-card card-1">
+          <div class="card-body text-center">
+            <div class="card-icon"><i class="fas fa-file-alt"></i></div>
+            <h5 class="card-title">Número de Publicações</h5>
+            <div class="indicator-value" id="kpi-pub">–</div>
+            <p class="card-subtitle" id="kpi-pub-sub"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 mb-4">
+        <div class="indicator-card card-2">
+          <div class="card-body text-center">
+            <div class="card-icon"><i class="fas fa-star"></i></div>
+            <h5 class="card-title">Publicações Top 10%</h5>
+            <div class="indicator-value" id="kpi-top10">–</div>
+            <p class="card-subtitle" id="kpi-top10-sub"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 mb-4">
+        <div class="indicator-card card-3">
+          <div class="card-body text-center">
+            <div class="card-icon"><i class="fas fa-percentage"></i></div>
+            <h5 class="card-title">Proporção Top 10%</h5>
+            <div class="indicator-value" id="kpi-prop">–</div>
+            <p class="card-subtitle" id="kpi-prop-sub"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 mb-4">
+        <div class="indicator-card card-4">
+          <div class="card-body text-center">
+            <div class="card-icon"><i class="fas fa-arrow-up" id="kpi-growth-icon"></i></div>
+            <h5 class="card-title" id="kpi-growth-title">Crescimento</h5>
+            <div class="indicator-value" id="kpi-growth">–</div>
+            <p class="card-subtitle" id="kpi-growth-sub"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 mb-4">
+        <div class="chart-container">
+          <h4 class="chart-title">Número de Publicações da UFF <span class="js-period"></span></h4>
+          <div id="publicacoes-chart" class="chart"></div>
+          <div class="chart-notes">
+            <i class="fas fa-info-circle me-1"></i>
+            Publicações do quadriênio avaliado em cada edição do ranking
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 mb-4">
+        <div class="chart-container">
+          <h4 class="chart-title">Publicações Top 10% vs Total <span class="js-period"></span></h4>
+          <div id="top10-vs-total-chart" class="chart"></div>
+          <div class="chart-notes">
+            <i class="fas fa-info-circle me-1"></i>
+            Barras: total de publicações (eixo esquerdo) · Linha: publicações Top 10% (eixo direito)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== Ranking Brasil ===================== -->
+    <div class="row mt-2">
+      <div class="col-12 mb-3">
+        <div class="section-header brasil-section">
+          <h2 class="section-title">
+            <i class="fas fa-flag section-icon brasil-icon"></i><span>Ranking Brasil - CWTS Leiden (<span class="js-edition"></span>)</span>
+          </h2>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 mb-4">
+        <div class="indicator-card card-5">
+          <div class="card-body text-center">
+            <div class="card-icon"><i class="fas fa-flag"></i></div>
+            <h5 class="card-title">Posição no Brasil (P)</h5>
+            <div class="indicator-value" id="kpi-br-p">–</div>
+            <p class="card-subtitle" id="kpi-br-p-sub"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 mb-4">
+        <div class="indicator-card card-6">
+          <div class="card-body text-center">
+            <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+            <h5 class="card-title">Posição Top 10% (P Top 10%)</h5>
+            <div class="indicator-value" id="kpi-br-ptop">–</div>
+            <p class="card-subtitle" id="kpi-br-ptop-sub"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 mb-4">
+        <div class="indicator-card card-1">
+          <div class="card-body text-center">
+            <div class="card-icon"><i class="fas fa-percentage"></i></div>
+            <h5 class="card-title">Posição PP Top 10%</h5>
+            <div class="indicator-value" id="kpi-br-pp">–</div>
+            <p class="card-subtitle" id="kpi-br-pp-sub"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 mb-4">
+        <div class="indicator-card card-2">
+          <div class="card-body text-center">
+            <div class="card-icon"><i class="fas fa-trophy"></i></div>
+            <h5 class="card-title">Melhor PP Top 10%</h5>
+            <div class="indicator-value" id="kpi-br-best">–</div>
+            <p class="card-subtitle" id="kpi-br-best-sub"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 mb-4">
+        <div class="chart-container">
+          <h4 class="chart-title">Evolução das Posições da UFF no Brasil</h4>
+          <div id="brasil-posicoes-chart" class="chart"></div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 mb-4">
+        <div class="chart-container">
+          <h4 class="chart-title">Proporção de Publicações Top 10%</h4>
+          <div id="brasil-proporcao-chart" class="chart"></div>
+          <div class="chart-notes">
+            <i class="fas fa-info-circle me-1"></i>
+            Proporção das publicações da UFF que pertencem ao top 10% na sua área (base do indicador PP Top 10%)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== Ranking Mundial ===================== -->
+    <div class="row mt-2">
+      <div class="col-12 mb-3">
+        <div class="section-header mundo-section">
+          <h2 class="section-title">
+            <i class="fas fa-globe section-icon mundo-icon"></i><span>Ranking Mundial - CWTS Leiden (<span class="js-edition"></span>)</span>
+          </h2>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 mb-4">
+        <div class="indicator-card card-3">
+          <div class="card-body text-center">
+            <div class="card-icon"><i class="fas fa-globe"></i></div>
+            <h5 class="card-title">Posição Mundial (P)</h5>
+            <div class="indicator-value" id="kpi-mu-p">–</div>
+            <p class="card-subtitle" id="kpi-mu-p-sub"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 mb-4">
+        <div class="indicator-card card-4">
+          <div class="card-body text-center">
+            <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+            <h5 class="card-title">Posição Top 10% (P Top 10%)</h5>
+            <div class="indicator-value" id="kpi-mu-ptop">–</div>
+            <p class="card-subtitle" id="kpi-mu-ptop-sub"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 mb-4">
+        <div class="indicator-card card-5">
+          <div class="card-body text-center">
+            <div class="card-icon"><i class="fas fa-percentage"></i></div>
+            <h5 class="card-title">Posição PP Top 10%</h5>
+            <div class="indicator-value" id="kpi-mu-pp">–</div>
+            <p class="card-subtitle" id="kpi-mu-pp-sub"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 mb-4">
+        <div class="indicator-card card-6">
+          <div class="card-body text-center">
+            <div class="card-icon"><i class="fas fa-trophy"></i></div>
+            <h5 class="card-title">Melhor Posição (P)</h5>
+            <div class="indicator-value" id="kpi-mu-best">–</div>
+            <p class="card-subtitle" id="kpi-mu-best-sub"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 mb-4">
+        <div class="chart-container">
+          <h4 class="chart-title">Evolução da Posição Mundial da UFF</h4>
+          <div id="mundo-posicao-chart" class="chart"></div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 mb-4">
+        <div class="chart-container">
+          <h4 class="chart-title">Indicadores de Impacto Mundial</h4>
+          <div id="mundo-indicadores-chart" class="chart"></div>
+          <div class="chart-notes">
+            <i class="fas fa-info-circle me-1"></i>
+            Posições mundiais por número (P Top 10%) e proporção (PP Top 10%) de publicações de alto impacto
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer-note">
+      <p class="mb-2" id="footer-source">Dados extraídos do CWTS Leiden Ranking</p>
+      <p class="mb-0">
+        <i class="fa-solid fa-arrow-trend-up me-1"></i>
+        <a href="https://www.uff.br/proplan/uff-em-numeros/" target="_blank" rel="noopener"
+          style="text-decoration: none;">Desenvolvido pela PGI/PLAN - UFF</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // =====================================================================
+    // DADOS — atualize apenas este bloco. Cards, títulos, rótulos e gráficos
+    // são recalculados automaticamente a partir dele.
+    // Cada array deve ter o mesmo tamanho de `years` (um valor por edição).
+    // =====================================================================
+    const data = {
+      // Edições do ranking (a edição N avalia o quadriênio N-5 a N-2)
+      years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026],
+
+      // RANKING BRASIL
+      brasilP: [15, 16, 16, 16, 16, 17, 17, 17, 17, 17, 17],
+      brasilPTop10: [14, 14, 13, 15, 12, 13, 16, 13, 14, 14, 15],
+      brasilPPTop10: [8, 6, 7, 14, 7, 6, 11, 8, 11, 10, 10],
+      brasilParticipantes: [38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38],
+
+      // NÚMEROS DA UFF
+      publicacoes: [1203, 1302, 1441, 1576, 1740, 1826, 2041, 2199, 2279, 2289, 2205],
+      publicacoesTop10: [66, 76, 85, 92, 112, 121, 132, 150, 143, 133, 118],
+      proporcaoTop10: [0.055, 0.058, 0.059, 0.058, 0.064, 0.066, 0.065, 0.068, 0.063, 0.058, 0.054],
+
+      // RANKING MUNDO
+      mundoP: [741, 747, 731, 707, 685, 705, 693, 706, 734, 763, 804],
+      mundoPTop10: [791, 807, 811, 814, 800, 810, 832, 820, 900, 991, 1106],
+      mundoPPTop10: [748, 756, 778, 814, 889, 930, 1060, 1095, 1250, 1372, 1443],
+      mundoParticipantes: [1548, 1564, 1578, 1598, 1610, 1614, 1618, 1618, 1618, 1618, 1618]
+    };
+
+    // ---------------------------------------------------------------------
+    // Utilitários
+    // ---------------------------------------------------------------------
+    // Uma cor por indicador, igual à legenda:
+    // P / total de publicações = azul · Top 10% = verde · PP Top 10% / proporção = âmbar
+    const colors = {
+      p: '#2563EB',
+      pBar: '#BFDBFE',
+      top10: '#059669',
+      pp: '#D97706'
+    };
+
+    const FONT = 'Inter, sans-serif';
+    const N = data.years.length;
+    const FIRST_YEAR = data.years[0];
+    const LAST_YEAR = data.years[N - 1];
+    const X_RANGE = [FIRST_YEAR - 0.5, LAST_YEAR + 0.5];
+
+    // Contorno branco nos rótulos para não ficarem sobre as linhas
+    const HALO = '1px 1px 0 #fff, -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 0 1px 0 #fff, 0 -1px 0 #fff, 1px 0 0 #fff, -1px 0 0 #fff';
+
+    const last = arr => arr[arr.length - 1];
+    const fmtInt = v => Number(v).toLocaleString('pt-BR');
+    const fmtPos = v => fmtInt(v) + 'º';
+    const fmtPct = (v, digits = 1) =>
+      (v * 100).toLocaleString('pt-BR', { minimumFractionDigits: digits, maximumFractionDigits: digits }) + '%';
+    const joinYears = ys => ys.length <= 1 ? ys.join('') : ys.slice(0, -1).join(', ') + ' e ' + last(ys);
+
+    function setText(id, txt) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = txt;
+    }
+
+    function validateData() {
+      Object.entries(data).forEach(([k, arr]) => {
+        if (Array.isArray(arr) && arr.length !== N) {
+          console.warn(`[dashboard] "${k}" tem ${arr.length} valores, mas "years" tem ${N}.`);
+        }
+      });
+    }
+
+    // Escala "bonita" para ticks
+    function niceTicks(min, max, n = 4) {
+      const raw = (max - min) / n;
+      const p = Math.pow(10, Math.floor(Math.log10(raw)));
+      const step = [1, 2, 2.5, 5, 10].map(m => m * p).find(s => s >= raw);
+      const out = [];
+      for (let v = Math.ceil(min / step) * step; v <= max + 1e-9; v += step) out.push(+v.toFixed(6));
+      return out;
+    }
+
+    // ---------------------------------------------------------------------
+    // Cards e textos dinâmicos
+    // ---------------------------------------------------------------------
+    function updateCards() {
+      const Y = LAST_YEAR;
+      const quad = `${Y - 5}–${Y - 2}`;
+
+      // Textos gerais
+      document.querySelectorAll('.js-edition').forEach(el => (el.textContent = `edição ${Y}`));
+      document.querySelectorAll('.js-period').forEach(el => (el.textContent = `(${FIRST_YEAR}–${Y})`));
+      setText('footer-source', `Dados extraídos do CWTS Leiden Ranking (${FIRST_YEAR}–${Y})`);
+
+      // Números da UFF
+      const pub = last(data.publicacoes);
+      const top10 = last(data.publicacoesTop10);
+      const prop = last(data.proporcaoTop10);
+      setText('kpi-pub', fmtInt(pub));
+      setText('kpi-pub-sub', `Edição ${Y} | quadriênio ${quad}`);
+      setText('kpi-top10', fmtInt(top10));
+      setText('kpi-top10-sub', `Edição ${Y} | publicações de alto impacto`);
+      setText('kpi-prop', fmtPct(prop));
+      setText('kpi-prop-sub', `Edição ${Y} | do total de publicações`);
+
+      const pub0 = data.publicacoes[0];
+      const growth = pub / pub0 - 1;
+      setText('kpi-growth-title', `Crescimento ${FIRST_YEAR}–${Y}`);
+      setText('kpi-growth', (growth >= 0 ? '+' : '−') + fmtPct(Math.abs(growth), 0));
+      setText('kpi-growth-sub', `Publicações: ${fmtInt(pub0)} → ${fmtInt(pub)}`);
+      const icon = document.getElementById('kpi-growth-icon');
+      if (icon) icon.className = 'fas ' + (growth >= 0 ? 'fa-arrow-up' : 'fa-arrow-down');
+
+      // Ranking Brasil
+      const partBR = last(data.brasilParticipantes);
+      setText('kpi-br-p', fmtPos(last(data.brasilP)));
+      setText('kpi-br-p-sub', `De ${partBR} | baseado em ${fmtInt(pub)} publicações`);
+      setText('kpi-br-ptop', fmtPos(last(data.brasilPTop10)));
+      setText('kpi-br-ptop-sub', `De ${partBR} | baseado em ${fmtInt(top10)} publicações top 10%`);
+      setText('kpi-br-pp', fmtPos(last(data.brasilPPTop10)));
+      setText('kpi-br-pp-sub', `De ${partBR} | proporção de ${fmtPct(prop)}`);
+
+      const bestBR = Math.min(...data.brasilPPTop10);
+      const bestBRIdx = data.brasilPPTop10.map((v, i) => (v === bestBR ? i : -1)).filter(i => i >= 0);
+      const bestBRYears = bestBRIdx.map(i => data.years[i]);
+      const lastBestIdx = last(bestBRIdx);
+      setText('kpi-br-best', fmtPos(bestBR));
+      setText('kpi-br-best-sub',
+        `${joinYears(bestBRYears)} | proporção de ${fmtPct(data.proporcaoTop10[lastBestIdx])} em ${data.years[lastBestIdx]}`);
+
+      // Ranking Mundial
+      const partMU = fmtInt(last(data.mundoParticipantes));
+      setText('kpi-mu-p', fmtPos(last(data.mundoP)));
+      setText('kpi-mu-p-sub', `Entre ${partMU} universidades do mundo`);
+      setText('kpi-mu-ptop', fmtPos(last(data.mundoPTop10)));
+      setText('kpi-mu-ptop-sub', `De ${partMU} | nº de publicações top 10%`);
+      setText('kpi-mu-pp', fmtPos(last(data.mundoPPTop10)));
+      setText('kpi-mu-pp-sub', `De ${partMU} | proporção de publicações top 10%`);
+
+      const bestMU = Math.min(...data.mundoP);
+      const bestMUYears = data.years.filter((_, i) => data.mundoP[i] === bestMU);
+      setText('kpi-mu-best', fmtPos(bestMU));
+      setText('kpi-mu-best-sub', `${joinYears(bestMUYears)} | Ranking Mundial`);
+    }
+
+    // ---------------------------------------------------------------------
+    // Gráficos
+    // ---------------------------------------------------------------------
+    const chartConfig = { responsive: true, displayModeBar: false };
+
+    function axisTitle(text) {
+      return { text: `<b>${text}</b>`, font: { size: 12, color: '#111827' }, standoff: 10 };
+    }
+
+    function baseLayout({ yTitle, reversed = false, legend = false, yTickFormat = ',d', ySuffix = '' }) {
+      return {
+        height: 360,
+        separators: ',.',
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0)',
+        font: { family: FONT, color: '#1f2937', size: 12 },
+        margin: { t: legend ? 36 : 12, r: 16, b: 36, l: 64 },
+        hovermode: 'x unified',
+        hoverlabel: { bgcolor: '#fff', bordercolor: '#e5e7eb', font: { family: FONT, size: 12, color: '#1f2937' } },
+        showlegend: legend,
+        legend: { orientation: 'h', x: 0, xanchor: 'left', y: 1.02, yanchor: 'bottom', font: { size: 11 } },
+        xaxis: {
+          fixedrange: true,
+          range: X_RANGE.slice(),
+          tickmode: 'array',
+          tickvals: data.years,
+          tickformat: 'd',
+          showgrid: false,
+          showline: true,
+          linecolor: '#d1d5db',
+          ticks: 'outside',
+          tickcolor: '#d1d5db',
+          tickfont: { size: 10, color: '#6b7280' }
+        },
+        yaxis: {
+          fixedrange: true,
+          automargin: true,
+          autorange: reversed ? 'reversed' : true,
+          title: axisTitle(yTitle),
+          tickformat: yTickFormat,
+          ticksuffix: ySuffix,
+          nticks: 6,
+          gridcolor: 'rgba(0,0,0,0.06)',
+          zeroline: false,
+          showline: false,
+          tickfont: { size: 10, color: '#6b7280' }
+        }
+      };
+    }
+
+    // Linha sem marcadores, com rótulo em todos os anos
+    function lineTrace(y, { name, color, fmt, hover, yaxis = 'y', pos = 'top center' }) {
+      return {
+        x: data.years,
+        y,
+        type: 'scatter',
+        mode: 'lines+text',
+        name,
+        yaxis,
+        line: { color, width: 3, shape: 'linear' },
+        text: y.map(fmt),
+        textposition: pos,
+        textfont: { size: 9, color, family: FONT, shadow: HALO },
+        cliponaxis: false,
+        hovertemplate: `${name}: ${hover}<extra></extra>`
+      };
+    }
+
+    function initCharts() {
+      // 1. Número de publicações
+      Plotly.newPlot('publicacoes-chart', [
+        lineTrace(data.publicacoes, {
+          name: 'Publicações', color: colors.p, fmt: fmtInt, hover: '%{y:,d}'
+        })
+      ], baseLayout({ yTitle: 'Número de publicações' }), chartConfig);
+
+      // 2. Top 10% vs Total (barras na faixa inferior, linha na superior — sem sobreposição)
+      const maxPub = Math.max(...data.publicacoes);
+      const minTop = Math.min(...data.publicacoesTop10);
+      const maxTop = Math.max(...data.publicacoesTop10);
+      const span2 = Math.max(maxTop - minTop, 1) / 0.27;   // linha ocupa ~65%–92% da altura
+      const y2min = minTop - 0.65 * span2;
+      const y2max = y2min + span2;
+
+      const barTrace = {
+        x: data.years,
+        y: data.publicacoes,
+        type: 'bar',
+        name: 'Total de publicações',
+        marker: { color: colors.pBar, line: { color: '#93C5FD', width: 1 } },
+        text: data.publicacoes.map(fmtInt),
+        textposition: 'outside',
+        textfont: { size: 9, color: colors.p, family: FONT },
+        cliponaxis: false,
+        hovertemplate: 'Total: %{y:,d}<extra></extra>'
+      };
+      const topTrace = lineTrace(data.publicacoesTop10, {
+        name: 'Publicações Top 10%', color: colors.top10, fmt: fmtInt, hover: '%{y:,d}', yaxis: 'y2'
+      });
+
+      const layout2 = baseLayout({ yTitle: 'Total de publicações', legend: true });
+      layout2.margin.r = 64;
+      Object.assign(layout2.yaxis, {
+        autorange: false,
+        range: [0, maxPub * 1.7],
+        tickmode: 'array',
+        tickvals: niceTicks(0, maxPub, 4),
+        tickfont: { size: 10, color: '#6b7280' }
+      });
+      layout2.yaxis2 = {
+        fixedrange: true,
+        automargin: true,
+        overlaying: 'y',
+        side: 'right',
+        range: [y2min, y2max],
+        tickmode: 'array',
+        tickvals: niceTicks(Math.max(0, minTop * 0.8), y2max, 3),
+        tickformat: ',d',
+        showgrid: false,
+        zeroline: false,
+        title: axisTitle('Publicações Top 10%'),
+        tickfont: { size: 10, color: '#6b7280' }
+      };
+      Plotly.newPlot('top10-vs-total-chart', [barTrace, topTrace], layout2, chartConfig);
+
+      // 3. Posições no Brasil
+      Plotly.newPlot('brasil-posicoes-chart', [
+        lineTrace(data.brasilP, { name: 'Posição (P)', color: colors.p, fmt: fmtPos, hover: '%{y}º', pos: 'bottom center' }),
+        lineTrace(data.brasilPTop10, { name: 'Posição Top 10% (P Top 10%)', color: colors.top10, fmt: fmtPos, hover: '%{y}º', pos: 'bottom center' }),
+        lineTrace(data.brasilPPTop10, { name: 'Posição PP Top 10%', color: colors.pp, fmt: fmtPos, hover: '%{y}º' })
+      ], (() => {
+        const l = baseLayout({ yTitle: 'Posição (menor = melhor)', reversed: true, legend: true });
+        const all = [...data.brasilP, ...data.brasilPTop10, ...data.brasilPPTop10];
+        const span = Math.max(...all) - Math.min(...all);
+        l.yaxis.dtick = span <= 12 ? 1 : span <= 24 ? 2 : 5;
+        delete l.yaxis.nticks;
+        return l;
+      })(), chartConfig);
+
+      // 4. Proporção Top 10% (%)
+      const propPct = data.proporcaoTop10.map(v => +(v * 100).toFixed(4));
+      const layout4 = baseLayout({ yTitle: 'Porcentagem (%)', yTickFormat: '.1f', ySuffix: '%' });
+      layout4.yaxis.autorange = false;
+      layout4.yaxis.range = [Math.floor(Math.min(...propPct) - 0.5), Math.ceil(Math.max(...propPct) + 0.5)];
+      Plotly.newPlot('brasil-proporcao-chart', [
+        lineTrace(propPct, {
+          name: 'Proporção Top 10%', color: colors.pp,
+          fmt: v => fmtPct(v / 100), hover: '%{y:.1f}%'
+        })
+      ], layout4, chartConfig);
+
+      // 5. Posição mundial
+      Plotly.newPlot('mundo-posicao-chart', [
+        lineTrace(data.mundoP, { name: 'Posição Mundial (P)', color: colors.p, fmt: fmtPos, hover: '%{y:,d}º' })
+      ], baseLayout({ yTitle: 'Posição (menor = melhor)', reversed: true }), chartConfig);
+
+      // 6. Indicadores de impacto mundial
+      Plotly.newPlot('mundo-indicadores-chart', [
+        lineTrace(data.mundoPTop10, { name: 'Posição Top 10% (P Top 10%)', color: colors.top10, fmt: fmtPos, hover: '%{y:,d}º', pos: 'bottom center' }),
+        lineTrace(data.mundoPPTop10, { name: 'Posição PP Top 10%', color: colors.pp, fmt: fmtPos, hover: '%{y:,d}º' })
+      ], baseLayout({ yTitle: 'Posição (menor = melhor)', reversed: true, legend: true }), chartConfig);
+    }
+
+    // ---------------------------------------------------------------------
+    // Celular: gráficos abrem a partir de 2021, com botão para série completa.
+    // Altera apenas a janela visível do eixo X.
+    // ---------------------------------------------------------------------
+    function setupMobileWindow() {
+      const START_YEAR = 2021;
+      const MOBILE_MAX = 768;
+      if (FIRST_YEAR >= START_YEAR) return;
+
+      const isMobile = () => window.innerWidth < MOBILE_MAX;
+      const charts = Array.from(document.querySelectorAll('.chart.js-plotly-plot'));
+
+      function render(gd) {
+        const range = gd._tsCompact ? [START_YEAR - 0.5, X_RANGE[1]] : X_RANGE.slice();
+        Plotly.relayout(gd, { 'xaxis.range': range });
+        const btn = gd._tsBtn;
+        btn.querySelector('span').textContent = gd._tsCompact ? 'Completo' : `Desde ${START_YEAR}`;
+        btn.querySelector('i').className = gd._tsCompact ? 'fa-solid fa-expand' : 'fa-solid fa-compress';
+        btn.setAttribute('aria-pressed', gd._tsCompact ? 'false' : 'true');
+      }
+
+      charts.forEach(gd => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ts-chart-toggle';
+        btn.innerHTML = '<i class="fa-solid fa-expand"></i><span>Completo</span>';
+        btn.addEventListener('click', () => {
+          gd._tsManual = true;
+          gd._tsCompact = !gd._tsCompact;
+          render(gd);
+        });
+        const wrap = document.createElement('div');
+        wrap.className = 'ts-toggle-wrap';
+        wrap.appendChild(btn);
+        gd.parentNode.insertBefore(wrap, gd.nextSibling);
+
+        gd._tsBtn = btn;
+        gd._tsManual = false;
+        gd._tsCompact = isMobile();
+        if (gd._tsCompact) render(gd);
+      });
+
+      let lastMobile = isMobile();
+      window.addEventListener('resize', () => {
+        const mobile = isMobile();
+        if (mobile === lastMobile) return;   // só reage ao cruzar o breakpoint
+        lastMobile = mobile;
+        charts.forEach(gd => {
+          if (!mobile) { gd._tsCompact = false; gd._tsManual = false; }
+          else if (!gd._tsManual) gd._tsCompact = true;
+          render(gd);
+        });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      validateData();
+      updateCards();
+      initCharts();
+      setupMobileWindow();
+    });
+  </script>
+</body>
+
+</html>
