@@ -225,6 +225,27 @@
       border-bottom: 1px solid #e5e7eb;
     }
 
+    /* Nota de fonte resumida, abaixo de cada gráfico */
+    .chart-note {
+      font-size: 0.75rem;
+      line-height: 1.4;
+      color: #6b7280;
+      margin: 10px 0 0;
+    }
+
+    .chart-note a,
+    .source-note a {
+      color: inherit;
+    }
+
+    /* Nota de fonte completa, no cabeçalho */
+    .dashboard-header .source-note {
+      font-size: 0.875rem;
+      line-height: 1.55;
+      opacity: 1;
+      margin: 14px 0 0;
+    }
+
     /* Footer */
     .footer-note {
       font-size: 0.85rem;
@@ -269,6 +290,13 @@
       <div class="row align-items-center">
         <div class="col-lg-8">
           <h1>A UFF no Webometrics</h1>
+          <p class="source-note">
+            <strong>Obs.:</strong> Os dados de 2026 (2026.1 e 2026.2) foram extraídos do site
+            <a href="https://www.webometrics.org/" target="_blank" rel="noopener">https://www.webometrics.org/</a>.
+            Já os dados anteriores a 2026 foram extraídos do antigo endereço oficial do Webometrics Ranking, que atualmente
+            está desativado. Por conta disso, alguns dados (como, por exemplo, os de 2025) podem ser diferentes daqueles
+            encontrados em <a href="https://www.webometrics.org/" target="_blank" rel="noopener">https://www.webometrics.org/</a>.
+          </p>
         </div>
       </div>
     </div>
@@ -278,12 +306,12 @@
       <div class="col-12 mb-3">
         <div class="section-header ranking-section">
           <h2 class="section-title">
-            <i class="fas fa-globe-americas section-icon ranking-icon"></i>Classificações Webometrics 2025
+            <i class="fas fa-globe-americas section-icon ranking-icon"></i>Classificações Webometrics 2026
           </h2>
         </div>
       </div>
 
-      <!-- Card 1: Entre as Federais (2025) -->
+      <!-- Card 1: Entre as Federais (2026.2) -->
       <div class="col-md-6 col-lg-3 mb-3">
         <div class="indicator-card card-1">
           <div class="card-body text-center">
@@ -291,13 +319,13 @@
               <i class="fas fa-university"></i>
             </div>
             <h5 class="card-title">Entre as Federais</h5>
-            <div class="indicator-value">9º</div>
-            <p class="card-subtitle">2025 | Webometrics</p>
+            <div class="indicator-value">7º</div>
+            <p class="card-subtitle">2026.2 | Webometrics</p>
           </div>
         </div>
       </div>
 
-      <!-- Card 2: Posição no Brasil (2025) -->
+      <!-- Card 2: Posição no Brasil (2026.2) -->
       <div class="col-md-6 col-lg-3 mb-3">
         <div class="indicator-card card-2">
           <div class="card-body text-center">
@@ -305,13 +333,13 @@
               <i class="fas fa-flag"></i>
             </div>
             <h5 class="card-title">Posição no Brasil</h5>
-            <div class="indicator-value">9º</div>
-            <p class="card-subtitle">2025 | Webometrics</p>
+            <div class="indicator-value">10º</div>
+            <p class="card-subtitle">2026.2 | Webometrics</p>
           </div>
         </div>
       </div>
 
-      <!-- Card 3: Posição na América Latina (2024) -->
+      <!-- Card 3: Posição na América Latina (2026.2) -->
       <div class="col-md-6 col-lg-3 mb-3">
         <div class="indicator-card card-3">
           <div class="card-body text-center">
@@ -319,13 +347,13 @@
               <i class="fas fa-map-marked-alt"></i>
             </div>
             <h5 class="card-title">Posição na América Latina</h5>
-            <div class="indicator-value">14º</div>
-            <p class="card-subtitle">2024 | Webometrics</p>
+            <div class="indicator-value">16º</div>
+            <p class="card-subtitle">2026.2 | Webometrics</p>
           </div>
         </div>
       </div>
 
-      <!-- Card 4: Posição Mundial (2025) -->
+      <!-- Card 4: Posição Mundial (2026.2) -->
       <div class="col-md-6 col-lg-3 mb-3">
         <div class="indicator-card card-4">
           <div class="card-body text-center">
@@ -333,8 +361,8 @@
               <i class="fas fa-globe"></i>
             </div>
             <h5 class="card-title">Posição Mundial da UFF</h5>
-            <div class="indicator-value">500º</div>
-            <p class="card-subtitle">2025 | Webometrics</p>
+            <div class="indicator-value">487º</div>
+            <p class="card-subtitle">2026.2 | Webometrics</p>
           </div>
         </div>
       </div>
@@ -344,29 +372,49 @@
     <div class="row mb-5">
       <div class="col-lg-6 p-3">
         <div class="chart-container">
-          <h4 class="chart-title">Posição da UFF entre as Federais (2013-2025)</h4>
+          <h4 class="chart-title">Posição da UFF entre as Federais (2013-2026)</h4>
           <div id="federais-chart"></div>
+          <p class="chart-note">
+            <strong>Nota:</strong> 2026.1 e 2026.2 são as duas edições de 2026, obtidas no site atual
+            (<a href="https://www.webometrics.org/" target="_blank" rel="noopener">webometrics.org</a>). Os dados até 2025 vêm do
+            antigo site oficial, hoje desativado, e podem diferir dos valores exibidos no site atual. Não há posição entre as federais para 2026.1.
+          </p>
         </div>
       </div>
 
       <div class="col-lg-6 p-3 mb-3">
         <div class="chart-container">
-          <h4 class="chart-title">Posição da UFF no Brasil (2013-2025)</h4>
+          <h4 class="chart-title">Posição da UFF no Brasil (2013-2026)</h4>
           <div id="brasil-chart"></div>
+          <p class="chart-note">
+            <strong>Nota:</strong> 2026.1 e 2026.2 são as duas edições de 2026, obtidas no site atual
+            (<a href="https://www.webometrics.org/" target="_blank" rel="noopener">webometrics.org</a>). Os dados até 2025 vêm do
+            antigo site oficial, hoje desativado, e podem diferir dos valores exibidos no site atual.
+          </p>
         </div>
       </div>
 
       <div class="col-lg-6 mb-3">
         <div class="chart-container">
-          <h4 class="chart-title">Posição da UFF na América Latina (2013-2024)</h4>
+          <h4 class="chart-title">Posição da UFF na América Latina (2013-2026)</h4>
           <div id="latam-chart"></div>
+          <p class="chart-note">
+            <strong>Nota:</strong> 2026.1 e 2026.2 são as duas edições de 2026, obtidas no site atual
+            (<a href="https://www.webometrics.org/" target="_blank" rel="noopener">webometrics.org</a>). Os dados até 2025 vêm do
+            antigo site oficial, hoje desativado, e podem diferir dos valores exibidos no site atual. Não há posição na América Latina para 2025.
+          </p>
         </div>
       </div>
 
       <div class="col-lg-6 mb-3">
         <div class="chart-container">
-          <h4 class="chart-title">Posição Mundial da UFF (2013-2025)</h4>
+          <h4 class="chart-title">Posição Mundial da UFF (2013-2026)</h4>
           <div id="mundo-chart"></div>
+          <p class="chart-note">
+            <strong>Nota:</strong> 2026.1 e 2026.2 são as duas edições de 2026, obtidas no site atual
+            (<a href="https://www.webometrics.org/" target="_blank" rel="noopener">webometrics.org</a>). Os dados até 2025 vêm do
+            antigo site oficial, hoje desativado, e podem diferir dos valores exibidos no site atual.
+          </p>
         </div>
       </div>
     </div>
@@ -375,7 +423,7 @@
     <div class="footer-note">
       <p class="mb-2">
         <i class="fas fa-database me-1"></i>
-        Dados extraídos do Ranking Webometrics (2013-2025)
+        Dados extraídos do Ranking Webometrics (2013-2026)
       </p>
       <p class="mb-0">
         <i class="fa-solid fa-arrow-trend-up me-1"></i>
@@ -389,12 +437,27 @@
   <script>
     // Dados EXATOS da tabela fornecida (Plan2)
     const data = {
-      years: [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
-      federais: [8, 8, 8, 7, 8, 7, 7, 7, 5, 6, 6, 5, 9],
-      brasil: [11, 11, 11, 9, 11, 10, 10, 10, 7, 9, 9, 8, 9],
-      latam: [17, 16, 18, 13, 21, 19, 15, 16, 13, 14, 15, 14, null],
-      mundo: [438, 526, 529, 494, 632, 712, 595, 635, 575, 636, 605, 609, 500]
+      edicoes: ['2013', '2014', '2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026.1', '2026.2'],
+      federais: [8, 8, 8, 7, 8, 7, 7, 7, 5, 6, 6, 5, 9, null, 7],
+      brasil: [11, 11, 11, 9, 11, 10, 10, 10, 7, 9, 9, 8, 9, 11, 10],
+      latam: [17, 16, 18, 13, 21, 19, 15, 16, 13, 14, 15, 14, null, 16, 16],
+      mundo: [438, 526, 529, 494, 632, 712, 595, 635, 575, 636, 605, 609, 500, 597, 487]
     };
+
+    // Posição de cada edição no eixo X: uma unidade por edição, a partir de 2013.
+    // Assim 2026.1 e 2026.2 ficam com o mesmo espaçamento das demais; o rótulo vem de data.edicoes.
+    data.posX = data.edicoes.map((_, i) => 2013 + i);
+
+    // Pontos de uma série, ignorando edições sem dado (null)
+    function pontos(valores) {
+      const idx = valores.map((_, i) => i).filter(i => valores[i] !== null);
+      return {
+        x: idx.map(i => data.posX[i]),
+        y: idx.map(i => valores[i]),
+        text: idx.map(i => valores[i].toString()),
+        customdata: idx.map(i => data.edicoes[i])
+      };
+    }
 
     // Cores para gráficos
     const colors = {
@@ -431,7 +494,8 @@
         linecolor: 'rgba(0,0,0,0.1)',
         linewidth: 1,
         tickmode: 'array',
-        tickvals: data.years,
+        tickvals: data.posX,
+        ticktext: data.edicoes,
         tickangle: 45,
         tickfont: {
           size: 10,
@@ -457,7 +521,7 @@
           color: '#6b7280'
         },
         title: {
-          text: 'Posição (menor = melhor)',
+          text: 'Posição (barra menor = melhor)',
           font: {
             size: 12,
             color: '#6b7280'
@@ -466,159 +530,48 @@
       }
     };
 
-    // Layout para gráficos de posição (menor = melhor)
-    const positionLayout = {
-      ...commonLayout,
-      yaxis: {
-        ...commonLayout.yaxis,
-        autorange: 'reversed'
-      }
-    };
+    // Cria um gráfico de barras de posição. O eixo Y parte do zero, então a altura
+    // da barra é proporcional à posição: barra mais baixa = melhor colocação.
+    function graficoBarras(id, valores, cor, rotulo) {
+      const maximo = Math.max(...valores.filter(v => v !== null));
+
+      const trace = {
+        ...pontos(valores),
+        type: 'bar',
+        name: rotulo,
+        marker: { color: cor },
+        textposition: 'outside',
+        textangle: 0,
+        textfont: {
+          size: 11,
+          color: '#374151',
+          family: 'Inter, sans-serif'
+        },
+        hovertemplate: '<b>Ano:</b> %{customdata}<br><b>' + rotulo + ':</b> %{y}º<extra></extra>'
+      };
+
+      const layout = {
+        ...commonLayout,
+        title: '',
+        bargap: 0.35,
+        xaxis: { ...commonLayout.xaxis, showgrid: false },
+        yaxis: {
+          ...commonLayout.yaxis,
+          range: [0, maximo * 1.12], // folga para o rótulo da barra mais alta
+          tickformat: 'd',
+          nticks: 7
+        }
+      };
+
+      Plotly.newPlot(id, [trace], layout, chartConfig);
+    }
 
     // Inicializar gráficos
     function initCharts() {
-      // 1. Gráfico Posição entre as Federais
-      const federaisTrace = {
-        x: data.years,
-        y: data.federais,
-        type: 'scatter',
-        mode: 'lines+markers+text',
-        text: data.federais.map(v => v.toString()),
-        textposition: 'bottom center',
-        textfont: {
-          size: 8,
-          color: colors.azul,
-          family: 'Inter, sans-serif'
-        },
-        name: 'Entre as Federais',
-        line: {
-          color: colors.azul,
-          width: 3,
-          shape: 'spline'
-        },
-        marker: {
-          color: colors.azul,
-          size: 8,
-          line: {
-            color: 'white',
-            width: 1
-          }
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Posição entre Federais:</b> %{y}º<extra></extra>'
-      };
-
-      Plotly.newPlot('federais-chart', [federaisTrace], {
-        ...positionLayout,
-        title: ''
-      }, chartConfig);
-
-      // 2. Gráfico Posição no Brasil
-      const brasilTrace = {
-        x: data.years,
-        y: data.brasil,
-        type: 'scatter',
-        mode: 'lines+markers+text',
-        text: data.brasil.map(v => v.toString()),
-        textposition: 'bottom center',
-        textfont: {
-          size: 8,
-          color: colors.verde,
-          family: 'Inter, sans-serif'
-        },
-        name: 'Posição no Brasil',
-        line: {
-          color: colors.verde,
-          width: 3,
-          shape: 'spline'
-        },
-        marker: {
-          color: colors.verde,
-          size: 8,
-          line: {
-            color: 'white',
-            width: 1
-          }
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Posição no Brasil:</b> %{y}º<extra></extra>'
-      };
-
-      Plotly.newPlot('brasil-chart', [brasilTrace], {
-        ...positionLayout,
-        title: ''
-      }, chartConfig);
-
-      // 3. Gráfico Posição na América Latina (sem 2025)
-      const latamYears = data.years.filter((year, index) => data.latam[index] !== null);
-      const latamValues = data.latam.filter(value => value !== null);
-
-      const latamTrace = {
-        x: latamYears,
-        y: latamValues,
-        type: 'scatter',
-        mode: 'lines+markers+text',
-        text: latamValues.map(v => v.toString()),
-        textposition: 'bottom center',
-        textfont: {
-          size: 8,
-          color: colors.laranja,
-          family: 'Inter, sans-serif'
-        },
-        name: 'América Latina',
-        line: {
-          color: colors.laranja,
-          width: 3,
-          shape: 'spline'
-        },
-        marker: {
-          color: colors.laranja,
-          size: 8,
-          line: {
-            color: 'white',
-            width: 1
-          }
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Posição América Latina:</b> %{y}º<extra></extra>'
-      };
-
-      Plotly.newPlot('latam-chart', [latamTrace], {
-        ...positionLayout,
-        title: ''
-      }, chartConfig);
-
-      // 4. Gráfico Posição Mundial
-      const mundoTrace = {
-        x: data.years,
-        y: data.mundo,
-        type: 'scatter',
-        mode: 'lines+markers+text',
-        text: data.mundo.map(v => v.toString()),
-        textposition: 'bottom center',
-        textfont: {
-          size: 8,
-          color: colors.vermelho,
-          family: 'Inter, sans-serif'
-        },
-        name: 'Posição Mundial',
-        line: {
-          color: colors.vermelho,
-          width: 3,
-          shape: 'spline'
-        },
-        marker: {
-          color: colors.vermelho,
-          size: 8,
-          line: {
-            color: 'white',
-            width: 1
-          }
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Posição Mundial:</b> %{y}º<extra></extra>'
-      };
-
-      Plotly.newPlot('mundo-chart', [mundoTrace], {
-        ...positionLayout,
-        title: ''
-      }, chartConfig);
+      graficoBarras('federais-chart', data.federais, colors.azul, 'Posição entre Federais'); // sem 2026.1
+      graficoBarras('brasil-chart', data.brasil, colors.verde, 'Posição no Brasil');
+      graficoBarras('latam-chart', data.latam, colors.laranja, 'Posição América Latina'); // sem 2025
+      graficoBarras('mundo-chart', data.mundo, colors.vermelho, 'Posição Mundial');
     }
 
     // Inicializar
