@@ -20,8 +20,8 @@
 
   <style>
     :root {
-      --light-bg: #f8fafc;
-      --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --light-bg: #f5f8f8;
+      --card-shadow: 0 4px 14px rgba(11, 59, 60, 0.08);
       --border-radius: 10px;
       --transition: all 0.3s ease;
     }
@@ -45,9 +45,10 @@
       max-width: 1400px;
     }
 
-    /* Header - Cores de degradê verde conforme solicitado */
+    /* Header - petróleo com filete dourado */
     .dashboard-header {
-      background: linear-gradient(135deg, #059669 0%, #10B981 100%);
+      background: linear-gradient(120deg, #0B3B3C 0%, #115E59 50%, #1A8A7D 100%);
+      border-bottom: 4px solid #E0B04A;
       border-radius: var(--border-radius);
       box-shadow: var(--card-shadow);
       margin-bottom: 30px;
@@ -91,7 +92,7 @@
 
     .indicator-card:hover {
       transform: translateY(-5px);
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 8px 25px rgba(11, 59, 60, 0.16);
     }
 
     .indicator-card .card-body {
@@ -126,113 +127,25 @@
       opacity: 0.9;
     }
 
-    /* Cores únicas para cada card */
-    .card-1 {
-      border-top-color: #3B82F6;
+    /* Cor de cada indicador (as mesmas dos gráficos) */
+    .card-1 { --c: #115E59; } /* Posição no Brasil */
+    .card-2 { --c: #2B62B8; } /* Posição em Ensino */
+    .card-3 { --c: #B7791F; } /* Entre as Federais */
+    .card-4 { --c: #115E59; } /* Pontuação Geral */
+    .card-5 { --c: #2B62B8; } /* Ensino */
+    .card-6 { --c: #0D9488; } /* Pesquisa */
+    .card-7 { --c: #D65F1E; } /* Mercado */
+    .card-8 { --c: #7C4DCC; } /* Inovação */
+    .card-9 { --c: #B83260; } /* Internacionalização */
+
+    .indicator-card {
+      background: white;
+      border-top-color: var(--c);
     }
 
-    .card-1 .indicator-value {
-      color: #3B82F6;
-    }
-
-    .card-1 .card-icon {
-      color: #3B82F6;
-    }
-
-    .card-2 {
-      border-top-color: #10B981;
-    }
-
-    .card-2 .indicator-value {
-      color: #10B981;
-    }
-
-    .card-2 .card-icon {
-      color: #10B981;
-    }
-
-    .card-3 {
-      border-top-color: #F59E0B;
-    }
-
-    .card-3 .indicator-value {
-      color: #F59E0B;
-    }
-
-    .card-3 .card-icon {
-      color: #F59E0B;
-    }
-
-    .card-4 {
-      border-top-color: #EF4444;
-    }
-
-    .card-4 .indicator-value {
-      color: #EF4444;
-    }
-
-    .card-4 .card-icon {
-      color: #EF4444;
-    }
-
-    .card-5 {
-      border-top-color: #8B5CF6;
-    }
-
-    .card-5 .indicator-value {
-      color: #8B5CF6;
-    }
-
-    .card-5 .card-icon {
-      color: #8B5CF6;
-    }
-
-    .card-6 {
-      border-top-color: #EC4899;
-    }
-
-    .card-6 .indicator-value {
-      color: #EC4899;
-    }
-
-    .card-6 .card-icon {
-      color: #EC4899;
-    }
-
-    .card-7 {
-      border-top-color: #06D6A0;
-    }
-
-    .card-7 .indicator-value {
-      color: #06D6A0;
-    }
-
-    .card-7 .card-icon {
-      color: #06D6A0;
-    }
-
-    .card-8 {
-      border-top-color: #118AB2;
-    }
-
-    .card-8 .indicator-value {
-      color: #118AB2;
-    }
-
-    .card-8 .card-icon {
-      color: #118AB2;
-    }
-
-    .card-9 {
-      border-top-color: #EF4444;
-    }
-
-    .card-9 .indicator-value {
-      color: #EF4444;
-    }
-
-    .card-9 .card-icon {
-      color: #EF4444;
+    .indicator-card .indicator-value,
+    .indicator-card .card-icon {
+      color: var(--c);
     }
 
     /* Section Headers */
@@ -246,11 +159,11 @@
     }
 
     .classification-section {
-      border-left-color: #059669;
+      border-left-color: #115E59;
     }
 
     .score-section {
-      border-left-color: #3B82F6;
+      border-left-color: #B7791F;
     }
 
     .section-title {
@@ -267,11 +180,11 @@
     }
 
     .classification-icon {
-      color: #059669;
+      color: #115E59;
     }
 
     .score-icon {
-      color: #3B82F6;
+      color: #B7791F;
     }
 
     /* Charts */
@@ -303,7 +216,7 @@
 
     /* Tabs */
     .chart-tabs {
-      background: #f9fafb;
+      background: #eff5f4;
       border-radius: 8px;
       padding: 4px;
       margin-bottom: 15px;
@@ -327,18 +240,25 @@
     }
 
     .tab-btn:hover {
-      background: #e5e7eb;
+      background: #dfecea;
       color: #374151;
     }
 
     .tab-btn.active {
       background: white;
-      color: #059669;
+      color: #115E59;
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
     }
 
     .score-tab.active {
-      color: #3B82F6;
+      color: #B7791F;
+    }
+
+    /* Pontuação Geral: acompanha a altura do card ao lado, que tem abas */
+    @media (min-width: 992px) {
+      #overall-score-chart {
+        height: 505px;
+      }
     }
 
     /* Footer */
@@ -349,6 +269,10 @@
       margin-top: 40px;
       padding-top: 20px;
       border-top: 1px solid #e5e7eb;
+    }
+
+    .footer-note a {
+      color: #115E59;
     }
 
     /* Responsive */
@@ -675,22 +599,15 @@
       participants: [192, 192, 192, 195, 195, 196, 197, 203, 203, 204, 205]
     };
 
-    // Cores para gráficos
+    // Uma cor por indicador, igual nos cards e nos gráficos
     const colors = {
-      blue: '#3B82F6',
-      green: '#10B981',
-      orange: '#F59E0B',
-      red: '#EF4444',
-      purple: '#8B5CF6',
-      pink: '#EC4899',
-      cyan: '#06D6A0',
-      teal: '#118AB2',
-      indigo: '#6366F1',
-      yellow: '#EAB308',
-      gray: '#9CA3AF',
-      lightBlue: '#93C5FD',
-      lightGreen: '#86EFAC',
-      lightPurple: '#C4B5FD'
+      geral: '#115E59',
+      federais: '#B7791F',
+      ensino: '#2B62B8',
+      pesquisa: '#0D9488',
+      mercado: '#D65F1E',
+      inovacao: '#7C4DCC',
+      internacional: '#B83260'
     };
 
     // Configurações do gráfico
@@ -776,18 +693,6 @@
       }
     };
 
-    // Layout para gráficos de posição (menor = melhor)
-    const positionLayout = {
-      ...commonLayout,
-      yaxis: {
-        ...commonLayout.yaxis,
-        autorange: 'reversed',
-        title: 'Posição (menor = melhor)',
-        tickformat: 'd',
-        nticks: 6
-      }
-    };
-
     // Layout para gráficos de pontuação
     const scoreLayout = {
       ...commonLayout,
@@ -798,6 +703,150 @@
         nticks: 6
       }
     };
+
+    // ===== Gráficos de posição em barras =====
+    // Quanto melhor a colocação, maior a barra (1º lugar > 3º lugar). O eixo Y é invertido, com
+    // o 1º lugar no topo, e as barras sobem de uma base logo abaixo da pior posição da série.
+    //   series: [{ nome, valores, cor, rotulos?, abertas?, semTotal? }]
+    //   opcoes.participantes { nome, valores, anos? }: linha na faixa superior do gráfico, sem
+    //   eixo próprio (os pontos são rotulados) e sem cruzar as barras.
+    function graficoPosicao(id, anos, series, opcoes = {}) {
+      const gd = document.getElementById(id);
+      const base = opcoes.layout || commonLayout;
+      const sufixo = opcoes.sufixo || 'º';
+      const formato = opcoes.formato || String;
+      const prefixoHover = base.hovermode === 'x unified' ? '' : '<b>Ano:</b> %{x}<br>';
+      const part = opcoes.participantes;
+      const anosPart = part ? (part.anos || anos) : [];
+      const temValor = v => v !== null && v !== undefined;
+
+      const traces = series.map(s => {
+        const idx = s.valores.map((_, i) => i).filter(i => temValor(s.valores[i]));
+        const rotulos = idx.map(i => s.rotulos ? s.rotulos[i] : formato(s.valores[i]));
+        return {
+          type: 'bar',
+          name: s.nome,
+          x: idx.map(i => anos[i]),
+          y: idx.map(i => s.valores[i]),
+          text: rotulos,
+          customdata: idx.map((i, k) => {
+            const p = s.semTotal ? -1 : anosPart.indexOf(anos[i]);
+            const pos = /^[\d.,]+$/.test(rotulos[k]) ? rotulos[k] + sufixo : rotulos[k];
+            return pos + (p >= 0 ? ' de ' + formato(part.valores[p]) : '');
+          }),
+          marker: {
+            color: s.cor,
+            pattern: { shape: idx.map(i => s.abertas && s.abertas[i] ? '/' : ''), solidity: 0.35 }
+          },
+          textposition: 'outside',
+          textangle: 0,
+          textfont: { size: series.length > 1 ? 9 : 11, color: '#374151', family: 'Inter, sans-serif' },
+          hovertemplate: `${prefixoHover}<b>${s.nome.trim()}:</b> %{customdata}<extra></extra>`
+        };
+      });
+
+      // Base das barras: múltiplo do passo, com folga para a pior posição não virar um traço
+      const pior = Math.max(...series.flatMap(s => s.valores).filter(temValor));
+      const passo = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find(p => pior / p <= 6);
+      let baseBarras = (Math.floor(pior / passo) + 1) * passo;
+      if (baseBarras - pior < baseBarras * 0.08) baseBarras += passo;
+      traces.forEach(t => { t.base = baseBarras; t.y = t.y.map(v => v - baseBarras); });
+
+      // Altura em que fica o 1º lugar; o restante acomoda rótulos e a linha de participantes
+      const fracao = part ? 0.72 : 0.925;
+
+      // Marcas do eixo: 1º lugar e múltiplos do passo até a base
+      const marcas = [1];
+      for (let m = passo; m <= baseBarras; m += passo) {
+        if (m - 1 >= passo * 0.6) marcas.push(m);
+      }
+
+      // Em gráfico com abas, mantém a janela escolhida no celular (ver script no fim do arquivo)
+      const inicio = gd._tsCompact ? 2021 : Math.min(...anos);
+
+      const layout = {
+        ...base,
+        title: opcoes.titulo || '',
+        barmode: 'group',
+        bargap: series.length > 1 ? 0.2 : 0.35,
+        bargroupgap: series.length > 1 ? 0.06 : 0,
+        xaxis: {
+          ...base.xaxis,
+          showgrid: false,
+          autorange: false,
+          range: [inicio - 0.5, Math.max(...anos) + 0.5]
+        },
+        yaxis: {
+          ...base.yaxis,
+          autorange: false,
+          range: [baseBarras, baseBarras - (baseBarras - 1) / fracao], // invertido
+          zeroline: false,
+          tickmode: 'array',
+          tickvals: marcas,
+          ticktext: marcas.map(m => m + 'º'),
+          title: { font: { size: 11, color: '#6b7280' }, ...base.yaxis.title, text: opcoes.eixoY || 'Posição (barra maior = melhor)' }
+        }
+      };
+
+      if (part) {
+        const min = Math.min(...part.valores);
+        const escala = Math.max(Math.max(...part.valores) - min, 1) / 0.1; // linha entre 81% e 91% da altura
+        traces.push({
+          type: 'scatter',
+          mode: 'lines+markers+text',
+          name: part.nome,
+          x: anosPart,
+          y: part.valores,
+          yaxis: 'y2',
+          line: { color: '#6b7280', width: 2 },
+          marker: { color: '#6b7280', size: 5 },
+          text: part.valores.map(v => formato(v)),
+          textposition: 'top center',
+          cliponaxis: false,
+          textfont: { size: 9, color: '#6b7280', family: 'Inter, sans-serif' },
+          hovertemplate: `${prefixoHover}<b>${part.nome.trim()}:</b> %{text}<extra></extra>`
+        });
+        layout.yaxis2 = {
+          overlaying: 'y',
+          visible: false,
+          fixedrange: true,
+          range: [min - 0.81 * escala, min + 0.19 * escala]
+        };
+      }
+
+      // Cópia do layout: o Plotly grava o range calculado de volta no objeto recebido
+      Plotly.newPlot(gd, traces, JSON.parse(JSON.stringify(layout)), chartConfig);
+      gd.on('plotly_relayout', () => ajustarRotulos(gd));
+      ajustarRotulos(gd);
+    }
+
+    // Rótulos conforme o espaço: verticais se não couberem na largura da barra; na linha de
+    // participantes, pula pontos (a partir do mais recente) para não se sobreporem.
+    function ajustarRotulos(gd) {
+      const eixo = gd._fullLayout.xaxis;
+      const pxPorAno = eixo._length / (eixo.range[1] - eixo.range[0]);
+      const largura = t => Math.max(...t.customdata.map((_, i) => t.text[i].length)) * t.textfont.size * 0.6;
+      const barras = gd.data.map((_, i) => i).filter(i => gd.data[i].type === 'bar');
+      const larguraBarra = pxPorAno * (1 - gd.layout.bargap) / barras.length;
+      const angulo = Math.max(...barras.map(i => largura(gd.data[i]))) > larguraBarra * 1.15 ? -90 : 0;
+      // Vertical: 'none' porque o Plotly encolheria o rótulo pelo comprimento do texto.
+      // Barra estreita demais (ex.: 3 indicadores x série completa no celular): sem rótulo, só no toque.
+      const estilo = {
+        textangle: angulo,
+        constraintext: angulo ? 'none' : 'both',
+        textposition: angulo && larguraBarra < 8 ? 'none' : 'outside'
+      };
+      const b0 = gd.data[barras[0]];
+      if (Object.keys(estilo).some(k => b0[k] !== estilo[k])) Plotly.restyle(gd, estilo, barras);
+
+      const linha = gd.data.findIndex(t => t.type === 'scatter');
+      if (linha < 0) return;
+      const t = gd.data[linha];
+      const rotulos = t._rotulos || (t._rotulos = t.text.slice());
+      const salto = Math.ceil((Math.max(...rotulos.map(r => r.length)) * 5.4 + 4) / pxPorAno);
+      const novos = rotulos.map((r, i) => (rotulos.length - 1 - i) % salto === 0 ? r : '\u00a0');
+      if (novos.join() !== t.text.join()) Plotly.restyle(gd, { text: [novos] }, [linha]);
+    }
 
     // Inicializar gráficos
     function initCharts() {
@@ -818,192 +867,137 @@
       createScoreChart('main');
     }
 
-    // 1. Gráfico Posição no Brasil com Participantes (labels ABAIXO à direita dos pontos)
+    // 1. Gráfico Posição no Brasil com Participantes
     function createBrazilPositionChart() {
-      // Traço da linha (posição) com annotation labels ABAIXO à direita
-      const positionLineTrace = {
-        x: data.years,
-        y: data.brazilPosition,
-        type: 'scatter',
-        mode: 'lines+markers+text',
-        name: 'Posição da UFF',
-        line: {
-          color: colors.lightBlue,
-          width: 4,
-          shape: 'spline'
-        },
-        marker: {
-          color: colors.lightBlue,
-          size: 10,
-          line: {
-            color: 'white',
-            width: 2
-          }
-        },
-        text: data.brazilPosition.map(v => v.toString() + ''),
-        textposition: 'bottom center',
-        textfont: {
-          size: 8,
-          color: colors.blue,
-          family: 'Inter, sans-serif',
-          weight: 'bold'
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Posição:</b> %{y}º<extra></extra>',
-        yaxis: 'y1'
-      };
-
-      // Traço das barras (participantes) com labels visíveis
-      const participantsBarTrace = {
-        x: data.years,
-        y: data.participants,
-        text: data.participants.map(v => v.toString()),
-        textposition: 'outside',
-        textfont: {
-          size: 8,
-          color: colors.gray,
-          family: 'Inter, sans-serif'
-        },
-        type: 'bar',
-        name: 'Nº de Universidades   ',
-        marker: {
-          color: colors.lightBlue,
-          opacity: 0.4,
-          line: {
-            color: colors.blue,
-            width: 1
-          }
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Nº de Universidades:</b> %{y}<extra></extra>',
-        yaxis: 'y2'
-      };
-
-      // Layout para gráfico combinado
-      const participantsLayout = {
-        ...commonLayout,
-        title: '',
-        yaxis: {
-          ...commonLayout.yaxis,
-          autorange: 'reversed',
-          title: 'Posição da UFF (menor = melhor)',
-          tickformat: 'd',
-          nticks: 6,
-          side: 'left',
-          showgrid: false
-        },
-        yaxis2: {
-          fixedrange: true,
-          title: 'Nº de participantes',
-          overlaying: 'y',
-          side: 'right',
-          tickformat: 'd',
-          nticks: 5,
-          gridcolor: 'rgba(0,0,0,0.03)',
-          showgrid: true,
-          linecolor: 'rgba(0,0,0,0.1)',
-          linewidth: 1,
-          tickfont: {
-            size: 10,
-            color: colors.gray
-          },
-        },
-        legend: {
-          ...commonLayout.legend,
-          y: -0.3
-        },
-        margin: {
-          ...commonLayout.margin,
-          r: 80,
-          b: 80
-        }
-      };
-
-      Plotly.newPlot('brazil-position-chart', [positionLineTrace, participantsBarTrace], participantsLayout, chartConfig);
+      graficoPosicao('brazil-position-chart', data.years, [
+        { nome: 'Posição da UFF   ', valores: data.brazilPosition, cor: colors.geral }
+      ], { participantes: { nome: 'Nº de Universidades   ', valores: data.participants } });
     }
 
     // 2. Gráfico Posição entre as Federais
     function createFederaisPositionChart() {
-      const federaisPositionTrace = {
-        x: data.years,
-        y: data.federaisPosition,
-        type: 'scatter',
-        mode: 'lines+markers+text',
-        name: 'Entre as Federais',
-        line: {
-          color: colors.green,
-          width: 4,
-          shape: 'spline'
-        },
-        marker: {
-          color: colors.green,
-          size: 10,
-          line: {
-            color: 'white',
-            width: 2
-          }
-        },
-        text: data.federaisPosition.map(v => v.toString() + ''),
-        textposition: 'top center',
-        textfont: {
-          size: 8,
-          color: colors.green,
-          family: 'Inter, sans-serif',
-          weight: 'bold'
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Posição entre Federais:</b> %{y}º<extra></extra>'
-      };
-
-      Plotly.newPlot('federais-position-chart', [federaisPositionTrace], {
-        ...positionLayout,
-        title: ''
-      }, chartConfig);
+      graficoPosicao('federais-position-chart', data.years, [
+        { nome: 'Entre as Federais   ', valores: data.federaisPosition, cor: colors.federais }
+      ]);
     }
 
     // 3. Gráfico Pontuação Geral
+    // Linha reta entre edições, com o intervalo sem RUF (2020-2022) pontilhado e sombreado
     function createOverallScoreChart() {
-      const overallScoreTrace = {
-        x: data.years,
-        y: data.overallScore,
+      const anos = data.years;
+      const notas = data.overallScore;
+      const melhor = notas.indexOf(Math.max(...notas));
+      const ultimo = notas.length - 1;
+      const lacuna = anos.findIndex((a, i) => i > 0 && a - anos[i - 1] > 1); // 1ª edição após a pausa
+
+      // Rótulo fora da linha: acima nos picos, abaixo nos vales e ao lado nos trechos inclinados
+      const lado = notas.map((v, i) => {
+        const ant = notas[i - 1], prox = notas[i + 1];
+        if (ant === undefined) return v > prox ? 'top center' : 'bottom center';
+        if (prox === undefined) return v > ant ? 'top center' : 'bottom center';
+        if (v >= ant && v >= prox) return 'top center';
+        if (v <= ant && v <= prox) return 'bottom center';
+        return prox > ant ? 'top left' : 'top right';
+      });
+      const rotulos = notas.map((v, i) => i === ultimo ? `<b>${v.toFixed(2)}</b>` : v.toFixed(2));
+
+      const pausa = {
+        x: [anos[lacuna - 1], anos[lacuna]],
+        y: [notas[lacuna - 1], notas[lacuna]],
+        type: 'scatter',
+        mode: 'lines',
+        line: { color: colors.geral, width: 2, dash: 'dot' },
+        opacity: 0.45,
+        hoverinfo: 'skip'
+      };
+
+      // Um ponto nulo no meio da pausa interrompe a linha cheia
+      const comPausa = (lista, valor) => [...lista.slice(0, lacuna), valor, ...lista.slice(lacuna)];
+      const trace = {
+        x: comPausa(anos, anos[lacuna] - 1),
+        y: comPausa(notas, null),
         type: 'scatter',
         mode: 'lines+markers+text',
         name: 'Pontuação Geral',
-        line: {
-          color: colors.purple,
-          width: 4,
-          shape: 'spline'
-        },
+        connectgaps: false,
+        line: { color: colors.geral, width: 3 },
         marker: {
-          color: colors.purple,
-          size: 10,
-          line: {
-            color: 'white',
-            width: 2
-          }
+          opacity: 1,
+          color: colors.geral,
+          size: comPausa(notas.map((_, i) => i === ultimo ? 12 : 9), 9),
+          line: { color: 'white', width: 2 }
         },
-        text: data.overallScore.map(v => v.toFixed(1)),
-        textposition: 'top center',
-        textfont: {
-          size: 8,
-          color: colors.purple,
-          family: 'Inter, sans-serif',
-          weight: 'bold'
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Pontuação Geral:</b> %{y}<extra></extra>'
+        text: comPausa(rotulos, ''),
+        textposition: comPausa(lado, 'top center'),
+        textfont: { size: 11, color: '#374151', family: 'Inter, sans-serif' },
+        cliponaxis: false,
+        hovertemplate: '<b>Ano:</b> %{x}<br><b>Pontuação Geral:</b> %{y:.2f}<extra></extra>'
       };
 
-      Plotly.newPlot('overall-score-chart', [overallScoreTrace], {
+      const gd = document.getElementById('overall-score-chart');
+      const piso = Math.floor(Math.min(...notas)) - 1;
+      const teto = Math.ceil(Math.max(...notas)) + 0.5;
+      const layout = {
         ...scoreLayout,
-        title: ''
-      }, chartConfig);
+        title: '',
+        showlegend: false,
+        xaxis: {
+          ...scoreLayout.xaxis,
+          showgrid: false,
+          autorange: false,
+          range: [anos[0] - 0.6, anos[ultimo] + 0.6]
+        },
+        yaxis: {
+          ...scoreLayout.yaxis,
+          autorange: false,
+          range: [piso, teto],
+          dtick: 1,
+          tickformat: 'd',
+          gridcolor: 'rgba(0,0,0,0.06)',
+          title: { ...commonLayout.yaxis.title, text: 'Pontuação (escala de 0 a 100)' }
+        },
+        shapes: [{
+          type: 'rect', xref: 'x', yref: 'paper', layer: 'below',
+          x0: anos[lacuna - 1] + 0.5, x1: anos[lacuna] - 0.5, y0: 0, y1: 1,
+          fillcolor: '#eff5f4', line: { width: 0 }
+        }],
+        annotations: [
+          {
+            x: (anos[lacuna - 1] + anos[lacuna]) / 2, xref: 'x', y: 0.04, yref: 'paper', yanchor: 'bottom',
+            text: `Sem edição<br>${anos[lacuna - 1] + 1}–${anos[lacuna] - 1}`,
+            showarrow: false, font: { size: 10, color: '#6b7280' }
+          }
+        ]
+      };
+
+      Plotly.newPlot(gd, [pausa, trace], JSON.parse(JSON.stringify(layout)), chartConfig);
+
+      // Sem espaço para todos os rótulos (celular, série completa): só o primeiro, o maior e o último.
+      // O aviso da pausa acompanha a parte visível da faixa sombreada.
+      const todos = trace.text.slice();
+      const ajustar = () => {
+        const eixo = gd._fullLayout.xaxis;
+        const apertado = eixo._length / (eixo.range[1] - eixo.range[0]) < 34;
+        const chave = [anos[0], anos[melhor], anos[ultimo]];
+        const novos = trace.x.map((ano, i) => !apertado || chave.includes(ano) ? todos[i] : '\u00a0');
+        if (novos.join() !== gd.data[1].text.join()) Plotly.restyle(gd, { text: [novos] }, [1]);
+
+        const faixa = gd.layout.shapes[0];
+        const centro = (Math.max(faixa.x0, eixo.range[0]) + faixa.x1) / 2;
+        if (gd.layout.annotations[0].x !== centro) Plotly.relayout(gd, { 'annotations[0].x': centro });
+      };
+      gd.on('plotly_relayout', ajustar);
+      ajustar();
     }
 
     // 4. Gráfico Comparativo de Pontuações (SEM annotation labels)
     function createScoreComparisonChart() {
       const scoreComparisonTraces = [
-        createTrace(data.years, data.ensinoScore, 'Ensino', colors.blue, 3, '', false, 'solid'),
-        createTrace(data.years, data.pesquisaScore, 'Pesquisa', colors.green, 3, '', false, 'solid'),
-        createTrace(data.years, data.mercadoScore, 'Mercado', colors.orange, 3, '', false, 'solid'),
-        createTrace(data.years, data.inovacaoScore, 'Inovação', colors.purple, 2.5, '', false, 'dash'),
-        createTrace(data.years, data.internacionalizacaoScore, 'Internacionalização   ', colors.red, 2.5, '', false, 'dot')
+        createTrace(data.years, data.ensinoScore, 'Ensino', colors.ensino, 3, '', false, 'solid'),
+        createTrace(data.years, data.pesquisaScore, 'Pesquisa', colors.pesquisa, 3, '', false, 'solid'),
+        createTrace(data.years, data.mercadoScore, 'Mercado', colors.mercado, 3, '', false, 'solid'),
+        createTrace(data.years, data.inovacaoScore, 'Inovação', colors.inovacao, 2.5, '', false, 'dash'),
+        createTrace(data.years, data.internacionalizacaoScore, 'Internacionalização   ', colors.internacional, 2.5, '', false, 'dot')
       ];
 
       Plotly.newPlot('score-comparison-chart', scoreComparisonTraces, {
@@ -1016,98 +1010,24 @@
       }, chartConfig);
     }
 
-    // Função para criar gráfico de classificação por indicadores COM participantes e NOVAS abas
+    // Função para criar gráfico de classificação por indicadores com participantes (com abas)
     function createClassificationChart(tab) {
-      const years = data.years;
-      let lineTraces = [];
-
-      if (tab === 'ensino-mercado') {
-        // Aba: Ensino e Mercado
-        lineTraces = [
-          createTrace(years, data.ensinoPosition, 'Ensino', colors.blue, 3, '', true, 'solid', 'bottom center'),
-          createTrace(years, data.mercadoPosition, 'Mercado', colors.orange, 3, '', true, 'solid', 'bottom center')
-        ];
-      } else if (tab === 'pesquisa-inovacao') {
-        // Aba: Pesquisa & Inovação
-        lineTraces = [
-          createTrace(years, data.pesquisaPosition, 'Pesquisa', colors.green, 3, '', true, 'solid', 'bottom center'),
-          createTrace(years, data.inovacaoPosition, 'Inovação', colors.purple, 3, '', true, 'solid', 'top center')
-        ];
-      } else if (tab === 'internacionalizacao') {
-        // Aba: Internacionalização (APENAS internacionalização)
-        lineTraces = [
-          createTrace(years, data.internacionalizacaoPosition, 'Internacionalização', colors.red, 3, '', true, 'solid', 'bottom center')
-        ];
-      }
-
-      // Traço das barras (participantes)
-      const participantsBarTrace = {
-        x: data.years,
-        y: data.participants,
-        text: data.participants.map(v => v.toString()),
-        textposition: 'outside',
-        textfont: {
-          size: 10,
-          color: colors.gray,
-          family: 'Inter, sans-serif'
-        },
-        type: 'bar',
-        name: 'Nº de Universidades   ',
-        marker: {
-          color: colors.lightBlue,
-          opacity: 0.3,
-          line: {
-            color: colors.blue,
-            width: 1
-          }
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Nº de Universidades:</b> %{y}<extra></extra>',
-        yaxis: 'y2'
+      const abas = {
+        'ensino-mercado': [
+          { nome: 'Ensino', valores: data.ensinoPosition, cor: colors.ensino },
+          { nome: 'Mercado', valores: data.mercadoPosition, cor: colors.mercado }
+        ],
+        'pesquisa-inovacao': [
+          { nome: 'Pesquisa', valores: data.pesquisaPosition, cor: colors.pesquisa },
+          { nome: 'Inovação', valores: data.inovacaoPosition, cor: colors.inovacao }
+        ],
+        'internacionalizacao': [
+          { nome: 'Internacionalização', valores: data.internacionalizacaoPosition, cor: colors.internacional }
+        ]
       };
 
-      const allTraces = [...lineTraces, participantsBarTrace];
-
-      // Layout para gráfico combinado
-      const classificationLayout = {
-        ...commonLayout,
-        title: '',
-        yaxis: {
-          ...commonLayout.yaxis,
-          autorange: 'reversed',
-          title: 'Posição (menor = melhor)',
-          tickformat: 'd',
-          nticks: 6,
-          side: 'left',
-          showgrid: false
-        },
-        yaxis2: {
-          fixedrange: true,
-          title: 'Nº de participantes',
-          overlaying: 'y',
-          side: 'right',
-          tickformat: 'd',
-          nticks: 5,
-          gridcolor: 'rgba(0,0,0,0.03)',
-          showgrid: false,
-          linecolor: 'rgba(0,0,0,0.1)',
-          linewidth: 1,
-          tickfont: {
-            size: 10,
-            color: colors.gray
-          },
-        },
-        legend: {
-          ...commonLayout.legend,
-          y: -0.35
-        },
-        margin: {
-          ...commonLayout.margin,
-          r: 80,
-          b: 80
-        }
-      };
-
-      Plotly.newPlot('classification-chart', allTraces, classificationLayout, chartConfig);
+      graficoPosicao('classification-chart', data.years, abas[tab],
+        { participantes: { nome: 'Nº de Universidades   ', valores: data.participants } });
     }
 
     // Função para criar gráfico de pontuação por indicadores (com abas)
@@ -1118,20 +1038,20 @@
       if (tab === 'main') {
         // Principais indicadores
         traces = [
-          createTrace(years, data.ensinoScore, 'Ensino', colors.blue, 3, '', true, 'solid', 'top center'),
-          //createTrace(years, data.pesquisaScore, 'Pesquisa', colors.green, 3, '', true, 'solid', 'top center'),
-          createTrace(years, data.mercadoScore, 'Mercado', colors.orange, 3, '', true, 'solid', 'top center')
+          createTrace(years, data.ensinoScore, 'Ensino', colors.ensino, 3, '', true, 'solid', 'top center'),
+          //createTrace(years, data.pesquisaScore, 'Pesquisa', colors.pesquisa, 3, '', true, 'solid', 'top center'),
+          createTrace(years, data.mercadoScore, 'Mercado', colors.mercado, 3, '', true, 'solid', 'top center')
         ];
       } else if (tab === 'research') {
         // Indicadores de pesquisa
         traces = [
-          createTrace(years, data.pesquisaScore, 'Pesquisa', colors.green, 3, '', true, 'solid', 'top center'),
-          createTrace(years, data.inovacaoScore, 'Inovação', colors.purple, 3, '', true, 'solid', 'top center')
+          createTrace(years, data.pesquisaScore, 'Pesquisa', colors.pesquisa, 3, '', true, 'solid', 'top center'),
+          createTrace(years, data.inovacaoScore, 'Inovação', colors.inovacao, 3, '', true, 'solid', 'top center')
         ];
       } else if (tab === 'international') {
         // Internacionalização
         traces = [
-          createTrace(years, data.internacionalizacaoScore, 'Internacionalização', colors.red, 3, '', true, 'solid', 'top center')
+          createTrace(years, data.internacionalizacaoScore, 'Internacionalização', colors.internacional, 3, '', true, 'solid', 'top center')
         ];
       }
 

@@ -988,19 +988,6 @@
       }
     };
 
-    // Layout para gráficos de posição
-    const positionLayout = {
-      ...commonLayout,
-      yaxis: {
-        ...commonLayout.yaxis,
-        autorange: 'reversed',
-        title: 'Posição (menor = melhor)',
-        tickformat: 'd',
-        nticks: 6,
-        separatethousands: true
-      }
-    };
-
     // Cada gráfico recebe uma CÓPIA PROFUNDA do layout. O spread (...) é raso: sem isso,
     // vários gráficos compartilhavam o mesmo objeto xaxis de commonLayout e o Plotly
     // (newPlot/relayout) grava o range calculado de volta nele. Um gráfico que termina
@@ -1033,221 +1020,176 @@
       return [Math.max(0, min - margin), max + margin];
     }
 
-    // Inicializar gráficos
-    function initCharts() {
-      // 1. Gráfico THE World - Posição no Brasil COM PARTICIPANTES
-      const worldBrazilTrace = {
-        x: data.yearsWorld,
-        y: data.worldBrazilPosition,
-        type: 'scatter',
-        mode: 'lines+markers+text',
-        name: 'Posição da UFF',
-        line: {
-          color: colors.blue,
-          width: 4,
-          shape: 'spline'
-        },
-        marker: {
-          color: colors.blue,
-          size: 10,
-          line: {
-            color: 'white',
-            width: 2
-          }
-        },
-        text: data.worldBrazilPosition.map(v => v.toString() + ""),
-        textposition: 'bottom center',
-        textfont: {
-          size: 8,
-          color: colors.blue,
-          family: 'Inter, sans-serif'
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Posição no Brasil:</b> %{y}º<extra></extra>',
-        yaxis: 'y'
-      };
+    // ===== Gráficos de posição em barras =====
+    // Quanto melhor a colocação, maior a barra (1º lugar > 3º lugar). O eixo Y é invertido, com
+    // o 1º lugar no topo, e as barras sobem de uma base logo abaixo da pior posição da série.
+    //   series: [{ nome, valores, cor, rotulos?, abertas?, semTotal? }]
+    //   opcoes.participantes { nome, valores, anos? }: linha na faixa superior do gráfico, sem
+    //   eixo próprio (os pontos são rotulados) e sem cruzar as barras.
+    function graficoPosicao(id, anos, series, opcoes = {}) {
+      const gd = document.getElementById(id);
+      const base = opcoes.layout || commonLayout;
+      const sufixo = opcoes.sufixo || 'º';
+      const formato = opcoes.formato || String;
+      const prefixoHover = base.hovermode === 'x unified' ? '' : '<b>Ano:</b> %{x}<br>';
+      const part = opcoes.participantes;
+      const anosPart = part ? (part.anos || anos) : [];
+      const temValor = v => v !== null && v !== undefined;
 
-      // Traço das barras (participantes brasileiros)
-      const brazilParticipantsTrace = {
-        x: data.yearsWorld,
-        y: data.worldBrazilParticipants,
-        text: data.worldBrazilParticipants.map(v => v.toString()),
-        textposition: 'outside',
-        textfont: {
-          size: 10,
-          color: colors.green,
-          family: 'Inter, sans-serif'
-        },
-        type: 'bar',
-        name: 'Universidades Brasileiras   ',
-        marker: {
-          color: '#86EFAC',
-          opacity: 0.4,
-          line: {
-            color: colors.green,
-            width: 1
-          }
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Universidades Brasileiras:</b> %{y}<extra></extra>',
-        yaxis: 'y2'
-      };
-
-      // Layout para gráfico combinado (linha + barra)
-      const worldBrazilLayout = {
-        ...commonLayout,
-        title: '',
-        yaxis: {
-          ...commonLayout.yaxis,
-          autorange: 'reversed',
-          title: 'Posição da UFF (menor = melhor)',
-          tickformat: 'd',
-          nticks: 6,
-          separatethousands: true,
-          side: 'left',
-          showgrid: false
-        },
-        yaxis2: {
-          fixedrange: true,
-          overlaying: 'y',
-          side: 'right',
-          tickformat: 'd',
-          nticks: 5,
-          gridcolor: 'rgba(0,0,0,0.03)',
-          showgrid: true,
-          linecolor: 'rgba(0,0,0,0.1)',
-          linewidth: 1,
-          tickfont: {
-            size: 10,
-            color: colors.green
+      const traces = series.map(s => {
+        const idx = s.valores.map((_, i) => i).filter(i => temValor(s.valores[i]));
+        const rotulos = idx.map(i => s.rotulos ? s.rotulos[i] : formato(s.valores[i]));
+        return {
+          type: 'bar',
+          name: s.nome,
+          x: idx.map(i => anos[i]),
+          y: idx.map(i => s.valores[i]),
+          text: rotulos,
+          customdata: idx.map((i, k) => {
+            const p = s.semTotal ? -1 : anosPart.indexOf(anos[i]);
+            const pos = /^[\d.,]+$/.test(rotulos[k]) ? rotulos[k] + sufixo : rotulos[k];
+            return pos + (p >= 0 ? ' de ' + formato(part.valores[p]) : '');
+          }),
+          marker: {
+            color: s.cor,
+            pattern: { shape: idx.map(i => s.abertas && s.abertas[i] ? '/' : ''), solidity: 0.35 }
           },
-          title: {
-            text: 'Nº de participantes (Brasil)',
-          }
+          textposition: 'outside',
+          textangle: 0,
+          textfont: { size: series.length > 1 ? 9 : 11, color: '#374151', family: 'Inter, sans-serif' },
+          hovertemplate: `${prefixoHover}<b>${s.nome.trim()}:</b> %{customdata}<extra></extra>`
+        };
+      });
+
+      // Base das barras: múltiplo do passo, com folga para a pior posição não virar um traço
+      const pior = Math.max(...series.flatMap(s => s.valores).filter(temValor));
+      const passo = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find(p => pior / p <= 6);
+      let baseBarras = (Math.floor(pior / passo) + 1) * passo;
+      if (baseBarras - pior < baseBarras * 0.08) baseBarras += passo;
+      traces.forEach(t => { t.base = baseBarras; t.y = t.y.map(v => v - baseBarras); });
+
+      // Altura em que fica o 1º lugar; o restante acomoda rótulos e a linha de participantes
+      const fracao = part ? 0.72 : 0.925;
+
+      // Marcas do eixo: 1º lugar e múltiplos do passo até a base
+      const marcas = [1];
+      for (let m = passo; m <= baseBarras; m += passo) {
+        if (m - 1 >= passo * 0.6) marcas.push(m);
+      }
+
+      // Em gráfico com abas, mantém a janela escolhida no celular (ver script no fim do arquivo)
+      const inicio = gd._tsCompact ? 2021 : Math.min(...anos);
+
+      const layout = {
+        ...base,
+        title: opcoes.titulo || '',
+        barmode: 'group',
+        bargap: series.length > 1 ? 0.2 : 0.35,
+        bargroupgap: series.length > 1 ? 0.06 : 0,
+        xaxis: {
+          ...base.xaxis,
+          showgrid: false,
+          autorange: false,
+          range: [inicio - 0.5, Math.max(...anos) + 0.5]
         },
-        xaxis: yearXAxis(data.yearsWorld),
-        legend: {
-          ...commonLayout.legend,
-          y: -0.3
-        },
-        margin: {
-          ...commonLayout.margin,
-          r: 80
+        yaxis: {
+          ...base.yaxis,
+          autorange: false,
+          range: [baseBarras, baseBarras - (baseBarras - 1) / fracao], // invertido
+          zeroline: false,
+          tickmode: 'array',
+          tickvals: marcas,
+          ticktext: marcas.map(m => m + 'º'),
+          title: { font: { size: 11, color: '#6b7280' }, ...base.yaxis.title, text: opcoes.eixoY || 'Posição (barra maior = melhor)' }
         }
       };
 
-      plotChart('world-brazil-chart', [brazilParticipantsTrace, worldBrazilTrace], worldBrazilLayout);
+      if (part) {
+        const min = Math.min(...part.valores);
+        const escala = Math.max(Math.max(...part.valores) - min, 1) / 0.1; // linha entre 81% e 91% da altura
+        traces.push({
+          type: 'scatter',
+          mode: 'lines+markers+text',
+          name: part.nome,
+          x: anosPart,
+          y: part.valores,
+          yaxis: 'y2',
+          line: { color: '#6b7280', width: 2 },
+          marker: { color: '#6b7280', size: 5 },
+          text: part.valores.map(v => formato(v)),
+          textposition: 'top center',
+          cliponaxis: false,
+          textfont: { size: 9, color: '#6b7280', family: 'Inter, sans-serif' },
+          hovertemplate: `${prefixoHover}<b>${part.nome.trim()}:</b> %{text}<extra></extra>`
+        });
+        layout.yaxis2 = {
+          overlaying: 'y',
+          visible: false,
+          fixedrange: true,
+          range: [min - 0.81 * escala, min + 0.19 * escala]
+        };
+      }
+
+      // Cópia do layout: o Plotly grava o range calculado de volta no objeto recebido
+      Plotly.newPlot(gd, traces, JSON.parse(JSON.stringify(layout)), chartConfig);
+      gd.on('plotly_relayout', () => ajustarRotulos(gd));
+      ajustarRotulos(gd);
+    }
+
+    // Rótulos conforme o espaço: verticais se não couberem na largura da barra; na linha de
+    // participantes, pula pontos (a partir do mais recente) para não se sobreporem.
+    function ajustarRotulos(gd) {
+      const eixo = gd._fullLayout.xaxis;
+      const pxPorAno = eixo._length / (eixo.range[1] - eixo.range[0]);
+      const largura = t => Math.max(...t.customdata.map((_, i) => t.text[i].length)) * t.textfont.size * 0.6;
+      const barras = gd.data.map((_, i) => i).filter(i => gd.data[i].type === 'bar');
+      const larguraBarra = pxPorAno * (1 - gd.layout.bargap) / barras.length;
+      const angulo = Math.max(...barras.map(i => largura(gd.data[i]))) > larguraBarra * 1.15 ? -90 : 0;
+      // Vertical: 'none' porque o Plotly encolheria o rótulo pelo comprimento do texto.
+      // Barra estreita demais (ex.: 3 indicadores x série completa no celular): sem rótulo, só no toque.
+      const estilo = {
+        textangle: angulo,
+        constraintext: angulo ? 'none' : 'both',
+        textposition: angulo && larguraBarra < 8 ? 'none' : 'outside'
+      };
+      const b0 = gd.data[barras[0]];
+      if (Object.keys(estilo).some(k => b0[k] !== estilo[k])) Plotly.restyle(gd, estilo, barras);
+
+      const linha = gd.data.findIndex(t => t.type === 'scatter');
+      if (linha < 0) return;
+      const t = gd.data[linha];
+      const rotulos = t._rotulos || (t._rotulos = t.text.slice());
+      const salto = Math.ceil((Math.max(...rotulos.map(r => r.length)) * 5.4 + 4) / pxPorAno);
+      const novos = rotulos.map((r, i) => (rotulos.length - 1 - i) % salto === 0 ? r : '');
+      if (novos.join() !== t.text.join()) Plotly.restyle(gd, { text: [novos] }, [linha]);
+    }
+
+    // Inicializar gráficos
+    function initCharts() {
+      // 1. Gráfico THE World - Posição no Brasil com participantes
+      graficoPosicao('world-brazil-chart', data.yearsWorld, [
+        { nome: 'Posição da UFF   ', valores: data.worldBrazilPosition, cor: colors.blue }
+      ], { participantes: { nome: 'Universidades Brasileiras   ', valores: data.worldBrazilParticipants } });
 
       // 2. Gráfico THE World - Posição entre as Federais
-      const federaisTrace = {
-        x: data.yearsWorld,
-        y: data.worldFederaisPosition,
-        type: 'scatter',
-        mode: 'lines+markers+text',
-        name: 'Entre as Federais   ',
-        line: {
-          color: colors.green,
-          width: 4,
-          shape: 'spline'
-        },
-        marker: {
-          color: colors.green,
-          size: 10,
-          line: {
-            color: 'white',
-            width: 2
-          }
-        },
-        text: data.worldFederaisPosition.map(v => v.toString() + ""),
-        textposition: 'top center',
-        textfont: {
-          size: 8,
-          color: colors.green,
-          family: 'Inter, sans-serif'
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Posição entre Federais:</b> %{y}º<extra></extra>'
-      };
+      graficoPosicao('world-federais-chart', data.yearsWorld, [
+        { nome: 'Entre as Federais   ', valores: data.worldFederaisPosition, cor: colors.green }
+      ]);
 
-      plotChart('world-federais-chart', [federaisTrace], {
-        ...positionLayout,
-        title: '',
-        xaxis: yearXAxis(data.yearsWorld)
-      });
-
-      // 3. Gráfico THE World - Posição Mundial
-      const worldGlobalTrace = {
-        x: data.yearsWorld,
-        y: data.worldGlobalPosition,
-        type: 'scatter',
-        mode: 'lines+markers+text',
-        name: 'Posição Mundial   ',
-        line: {
-          color: colors.orange,
-          width: 4,
-          shape: 'spline'
-        },
-        marker: {
-          color: colors.orange,
-          size: 10,
-          line: {
-            color: 'white',
-            width: 2
-          }
-        },
-        text: data.worldGlobalPositionLabels,
-        textposition: 'top center',
-        textfont: {
-          size: 8,
-          color: colors.black,
-          family: 'Inter, sans-serif'
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Posição Mundial:</b> %{text}<extra></extra>'
-      };
-
-      plotChart('world-global-chart', [worldGlobalTrace], {
-        ...positionLayout,
-        xaxis: yearXAxis(data.yearsWorld),
-        yaxis: {
-          ...positionLayout.yaxis,
-          autorange: 'reversed',
-          title: 'Posição Mundial (menor = melhor)'
-        },
-        title: ''
-      });
+      // 3. Gráfico THE World - Posição Mundial (barra no limite inferior da faixa, rótulo = faixa)
+      graficoPosicao('world-global-chart', data.yearsWorld, [
+        {
+          nome: 'Posição Mundial   ',
+          valores: data.worldGlobalPosition,
+          rotulos: data.worldGlobalPositionLabels.map(r => r.replace(/\s/g, '')),
+          cor: colors.orange
+        }
+      ], { eixoY: 'Limite inferior da faixa (barra maior = melhor)' });
 
       // 4. Gráfico THE Latin America - Posição
-      const latamPositionTrace = {
-        x: data.yearsLatam,
-        y: data.latamPosition,
-        type: 'scatter',
-        mode: 'lines+markers+text',
-        name: 'Posição América Latina   ',
-        line: {
-          color: colors.purple,
-          width: 4,
-          shape: 'spline'
-        },
-        marker: {
-          color: colors.purple,
-          size: 10,
-          line: {
-            color: 'white',
-            width: 2
-          }
-        },
-        text: data.latamPosition.map(v => v.toString() + ""),
-        textposition: 'top center',
-        textfont: {
-          size: 8,
-          color: colors.purple,
-          family: 'Inter, sans-serif'
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Posição:</b> %{y}º<extra></extra>'
-      };
-
-      plotChart('latam-position-chart', [latamPositionTrace], {
-        ...positionLayout,
-        title: '',
-        xaxis: yearXAxis(data.yearsLatam)
-      });
+      graficoPosicao('latam-position-chart', data.yearsLatam, [
+        { nome: 'Posição América Latina   ', valores: data.latamPosition, cor: colors.purple }
+      ]);
 
       // 5. Gráficos de indicadores - iniciar com a primeira aba (Ensino)
       createWorldIndicatorsChart('teaching');

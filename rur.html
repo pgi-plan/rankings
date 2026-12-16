@@ -20,8 +20,8 @@
 
   <style>
     :root {
-      --light-bg: #f8fafc;
-      --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --light-bg: #f4f6fb;
+      --card-shadow: 0 4px 14px rgba(15, 31, 75, 0.07);
       --border-radius: 10px;
       --transition: all 0.3s ease;
     }
@@ -47,7 +47,8 @@
 
     /* Header */
     .dashboard-header {
-      background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+      background: linear-gradient(120deg, #0F1F4B 0%, #1E3A8A 55%, #2F62D9 100%);
+      border-bottom: 4px solid #F2A65A;
       border-radius: var(--border-radius);
       box-shadow: var(--card-shadow);
       margin-bottom: 30px;
@@ -91,7 +92,7 @@
 
     .indicator-card:hover {
       transform: translateY(-5px);
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 8px 25px rgba(15, 31, 75, 0.15);
     }
 
     .indicator-card .card-body {
@@ -126,101 +127,24 @@
       opacity: 0.9;
     }
 
-    /* Cores únicas para cada card */
-    .card-1 {
-      border-top-color: #3B82F6;
+    /* Cor de cada card (as mesmas dos gráficos) */
+    .card-1 { --c: #1E3A8A; } /* Posição no Brasil */
+    .card-2 { --c: #2563EB; } /* Posição Mundial */
+    .card-3 { --c: #1E3A8A; } /* Pontuação */
+    .card-4 { --c: #0E7490; } /* Entre as federais */
+    .card-5 { --c: #0D9488; } /* Teaching */
+    .card-6 { --c: #7C4DCC; } /* Research */
+    .card-7 { --c: #D65F1E; } /* International Diversity */
+    .card-8 { --c: #A3195B; } /* Financial Sustainability */
+
+    .indicator-card {
+      background: white;
+      border-top-color: var(--c);
     }
 
-    .card-1 .indicator-value {
-      color: #3B82F6;
-    }
-
-    .card-1 .card-icon {
-      color: #3B82F6;
-    }
-
-    .card-2 {
-      border-top-color: #10B981;
-    }
-
-    .card-2 .indicator-value {
-      color: #10B981;
-    }
-
-    .card-2 .card-icon {
-      color: #10B981;
-    }
-
-    .card-3 {
-      border-top-color: #F59E0B;
-    }
-
-    .card-3 .indicator-value {
-      color: #F59E0B;
-    }
-
-    .card-3 .card-icon {
-      color: #F59E0B;
-    }
-
-    .card-4 {
-      border-top-color: #EF4444;
-    }
-
-    .card-4 .indicator-value {
-      color: #EF4444;
-    }
-
-    .card-4 .card-icon {
-      color: #EF4444;
-    }
-
-    .card-5 {
-      border-top-color: #8B5CF6;
-    }
-
-    .card-5 .indicator-value {
-      color: #8B5CF6;
-    }
-
-    .card-5 .card-icon {
-      color: #8B5CF6;
-    }
-
-    .card-6 {
-      border-top-color: #EC4899;
-    }
-
-    .card-6 .indicator-value {
-      color: #EC4899;
-    }
-
-    .card-6 .card-icon {
-      color: #EC4899;
-    }
-
-    .card-7 {
-      border-top-color: blue;
-    }
-
-    .card-7 .indicator-value {
-      color: blue;
-    }
-
-    .card-7 .card-icon {
-      color: blue;
-    }
-
-    .card-8 {
-      border-top-color: #118AB2;
-    }
-
-    .card-8 .indicator-value {
-      color: #118AB2;
-    }
-
-    .card-8 .card-icon {
-      color: #118AB2;
+    .indicator-card .indicator-value,
+    .indicator-card .card-icon {
+      color: var(--c);
     }
 
     /* Section Headers */
@@ -234,11 +158,11 @@
     }
 
     .world-section {
-      border-left-color: #1e40af;
+      border-left-color: #1E3A8A;
     }
 
     .indicators-section {
-      border-left-color: #059669;
+      border-left-color: #F2A65A;
     }
 
     .section-title {
@@ -255,11 +179,11 @@
     }
 
     .world-icon {
-      color: #1e40af;
+      color: #1E3A8A;
     }
 
     .indicators-icon {
-      color: #059669;
+      color: #E08A3C;
     }
 
     /* Charts */
@@ -278,7 +202,7 @@
       color: #1f2937;
       margin-bottom: 15px;
       padding-bottom: 10px;
-      border-bottom: 1px solid #e5e7eb;
+      border-bottom: 1px solid #e6eaf3;
     }
 
     .chart-notes {
@@ -291,7 +215,7 @@
 
     /* Tabs */
     .chart-tabs {
-      background: #f9fafb;
+      background: #eef2fa;
       border-radius: 8px;
       padding: 4px;
       margin-bottom: 15px;
@@ -315,25 +239,35 @@
     }
 
     .tab-btn:hover {
-      background: #e5e7eb;
+      background: #dfe6f5;
       color: #374151;
     }
 
     .tab-btn.active {
       background: white;
-      color: #1e40af;
+      color: #1E3A8A;
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
     }
 
+    /* A aba ativa usa a cor do indicador */
     .indicators-tab.active {
-      color: #059669;
+      color: var(--c);
     }
 
-    /* Bar Labels */
-    .bar-label {
-      font-size: 12px;
+    /* Três gráficos do indicador dentro do mesmo card */
+    .sub-chart {
+      height: 100%;
+      border: 1px solid #e6eaf3;
+      border-radius: 8px;
+      padding: 14px 12px 6px;
+    }
+
+    .sub-chart h5 {
+      font-size: 0.95rem;
       font-weight: 600;
-      fill: #1f2937;
+      color: #374151;
+      text-align: center;
+      margin-bottom: 4px;
     }
 
     /* Footer */
@@ -344,6 +278,10 @@
       margin-top: 40px;
       padding-top: 20px;
       border-top: 1px solid #e5e7eb;
+    }
+
+    .footer-note a {
+      color: #1E3A8A;
     }
 
     /* Responsive */
@@ -477,7 +415,7 @@
       <div class="col-lg-6 p-3">
         <div class="chart-container">
           <h4 class="chart-title">Comparação de Rankings RUR (2026)</h4>
-          <div id="world-rankings-2025-chart"></div>
+          <div id="world-rankings-chart"></div>
         </div>
       </div>
     </div>
@@ -551,60 +489,32 @@
 
     <!-- Gráficos RUR Indicators -->
     <div class="row mb-4">
-      <div class="col-12 pt-3 mb-3">
+      <div class="col-12 mb-3">
         <div class="chart-container">
-          <h4 class="chart-title">Indicadores RUR - Brasil</h4>
-          <div class="chart-tabs mb-3">
-            <button class="tab-btn indicators-tab active" onclick="changeIndicatorsTab('teaching')">Teaching</button>
-            <button class="tab-btn indicators-tab" onclick="changeIndicatorsTab('research')">Research</button>
-            <button class="tab-btn indicators-tab" onclick="changeIndicatorsTab('international')">International
-              Diversity</button>
-            <button class="tab-btn indicators-tab" onclick="changeIndicatorsTab('financial')">Financial
-              Sustainability</button>
+          <h4 class="chart-title">Evolução por Indicador</h4>
+          <div class="chart-tabs mb-3" id="indicator-tabs">
+            <button type="button" class="tab-btn indicators-tab active" data-tab="teaching" style="--c: #0D9488">Teaching</button>
+            <button type="button" class="tab-btn indicators-tab" data-tab="research" style="--c: #7C4DCC">Research</button>
+            <button type="button" class="tab-btn indicators-tab" data-tab="international" style="--c: #D65F1E">International Diversity</button>
+            <button type="button" class="tab-btn indicators-tab" data-tab="financial" style="--c: #A3195B">Financial Sustainability</button>
           </div>
-          <div class="row">
-            <div class="col-lg-6">
-              <div class="chart-container">
-                <h5 class="chart-title">Posição no Brasil</h5>
+          <div class="row g-3">
+            <div class="col-lg-4">
+              <div class="sub-chart">
+                <h5>Posição no Brasil</h5>
                 <div id="indicators-brazil-chart"></div>
               </div>
             </div>
-            <div class="col-lg-6">
-              <div class="chart-container">
-                <h5 class="chart-title">Pontuação</h5>
-                <div id="indicators-score-chart"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Gráficos RUR Indicators - Mundo -->
-    <div class="row mb-4">
-      <div class="col-12 pt-3 mb-3">
-        <div class="chart-container">
-          <h4 class="chart-title">Indicadores RUR - Mundo</h4>
-          <div class="chart-tabs mb-3">
-            <button class="tab-btn indicators-tab active"
-              onclick="changeWorldIndicatorsTab('teaching')">Teaching</button>
-            <button class="tab-btn indicators-tab" onclick="changeWorldIndicatorsTab('research')">Research</button>
-            <button class="tab-btn indicators-tab" onclick="changeWorldIndicatorsTab('international')">International
-              Diversity</button>
-            <button class="tab-btn indicators-tab" onclick="changeWorldIndicatorsTab('financial')">Financial
-              Sustainability</button>
-          </div>
-          <div class="row">
-            <div class="col-lg-6">
-              <div class="chart-container">
-                <h5 class="chart-title">Posição Mundial</h5>
+            <div class="col-lg-4">
+              <div class="sub-chart">
+                <h5>Posição Mundial</h5>
                 <div id="indicators-world-chart"></div>
               </div>
             </div>
-            <div class="col-lg-6">
-              <div class="chart-container">
-                <h5 class="chart-title">Pontuação</h5>
-                <div id="indicators-world-score-chart"></div>
+            <div class="col-lg-4">
+              <div class="sub-chart">
+                <h5>Pontuação</h5>
+                <div id="indicators-score-chart"></div>
               </div>
             </div>
           </div>
@@ -616,7 +526,7 @@
     <div class="footer-note">
       <p class="mb-2">
         <i class="fas fa-database me-1"></i>
-        Dados extraídos do Round University Ranking (RUR) 2019-2025
+        Dados extraídos do Round University Ranking (RUR) 2019-2026
       </p>
       <p class="mb-0">
         <i class="fa-solid fa-arrow-trend-up me-1"></i>
@@ -656,29 +566,18 @@
     const financialWorld = [493, 646, 103, 371, 904, 911, 885];
     const financialScore = [53.981, 44.492, 81.402, 65.917, 28.402, 31.869, 36.446];
 
-    // Dados para o gráfico de comparação 2025
-    const rankings2025 = {
-      names: ['World', 'Teaching', 'Research', 'International Diversity', 'Financial Sustainability'],
-      brazilPositions: [10, 9, 8, 3, 10],
-      worldPositions: [664, 410, 787, 698, 885],
-      scores: [52.063, 62.104, 43.300, 50.055, 36.446],
+    // Uma cor por série/indicador, igual nos cards, nas abas e nos gráficos
+    const colors = {
+      brasil: '#1E3A8A',
+      mundo: '#2563EB',
+      pontuacao: '#1E3A8A'
     };
 
-    // Cores
-    const colors = {
-      blue: '#3B82F6',
-      green: '#10B981',
-      orange: '#F59E0B',
-      red: '#EF4444',
-      purple: '#8B5CF6',
-      pink: '#EC4899',
-      cyan: '#06D6A0',
-      teal: '#118AB2',
-      indigo: '#6366F1',
-      yellow: '#EAB308',
-      gray: '#9CA3AF',
-      lightBlue: '#93C5FD',
-      lightGreen: '#86EFAC'
+    const indicadores = {
+      teaching: { nome: 'Teaching', cor: '#0D9488', brasil: teachingBrazil, mundo: teachingWorld, nota: teachingScore },
+      research: { nome: 'Research', cor: '#7C4DCC', brasil: researchBrazil, mundo: researchWorld, nota: researchScore },
+      international: { nome: 'Internat.<br>Diversity', cor: '#D65F1E', brasil: intdivBrazil, mundo: intdivWorld, nota: intdivScore },
+      financial: { nome: 'Financial<br>Sustain.', cor: '#A3195B', brasil: financialBrazil, mundo: financialWorld, nota: financialScore }
     };
 
     // Configurações do gráfico
@@ -696,529 +595,201 @@
       }
     };
 
-    // Layout comum
-    const commonLayout = {
-      paper_bgcolor: 'rgba(0,0,0,0)',
-      plot_bgcolor: 'rgba(0,0,0,0)',
-      font: {
-        family: 'Inter, sans-serif',
-        color: '#1f2937'
-      },
-      margin: { t: 30, r: 30, b: 60, l: 60 },
-      hovermode: 'closest',
-      showlegend: true,
-      legend: {
-        orientation: 'h',
-        y: -0.25,
-        x: 0.5,
-        xanchor: 'center',
-        bgcolor: 'rgba(255, 255, 255, 0.9)',
-        bordercolor: 'rgba(0,0,0,0.1)',
-        borderwidth: 1
-      },
-      xaxis: {
-        fixedrange: true,
-        gridcolor: 'rgba(0,0,0,0.03)',
-        showgrid: true,
-        showline: true,
-        linecolor: 'rgba(0,0,0,0.1)',
-        linewidth: 1,
-        tickmode: 'array',
-        tickvals: years,
-        tickformat: 'd',
-        tickfont: {
-          size: 10,
-          color: '#6b7280'
-        },
-        title: {
-          font: {
-            size: 11,
-            color: '#6b7280'
-          }
-        }
-      },
-      yaxis: {
-        fixedrange: true,
-        gridcolor: 'rgba(0,0,0,0.03)',
-        showgrid: true,
-        showline: true,
-        linecolor: 'rgba(0,0,0,0.1)',
-        linewidth: 1,
-        tickfont: {
-          size: 10,
-          color: '#6b7280'
-        },
-        title: {
-          font: {
-            size: 11,
-            color: '#6b7280'
-          }
-        }
-      }
-    };
+    const CINZA = '#6b7280';
+    const TEXTO = '#374151';
+    const FONTE = 'Inter, sans-serif';
 
-    // Layout para gráficos de posição
-    const positionLayout = {
-      ...commonLayout,
-      yaxis: {
-        ...commonLayout.yaxis,
-        autorange: 'reversed',
-        title: 'Posição (menor = melhor)',
-        tickformat: 'd',
-        nticks: 6
-      }
-    };
+    // Anos sem dado no meio da série (2020): o espaço fica vazio e identificado
+    const todosAnos = Array.from({ length: years[years.length - 1] - years[0] + 1 }, (_, i) => years[0] + i);
+    const semDado = todosAnos.filter(a => !years.includes(a));
 
-    // Layout para gráficos de pontuação
-    const scoreLayout = {
-      ...commonLayout,
-      yaxis: {
-        ...commonLayout.yaxis,
-        title: 'Pontuação',
-        tickformat: ',d',
-        separatethousands: true
+    // Layout comum (a cada chamada, objetos novos: o Plotly grava ranges de volta no layout)
+    function layoutBase(gd, altura) {
+      const inicio = gd._tsCompact ? 2021 : years[0]; // mantém a janela escolhida no celular ao trocar de aba
+      return {
+        height: altura,
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0)',
+        font: { family: FONTE, color: '#1f2937' },
+        margin: { t: 16, r: 14, b: 34, l: 58 },
+        hovermode: 'closest',
+        hoverlabel: { bgcolor: 'white', bordercolor: '#d5dcec', font: { family: FONTE, size: 12, color: '#1f2937' } },
+        showlegend: false,
+        xaxis: {
+          fixedrange: true,
+          showgrid: false,
+          showline: true,
+          linecolor: '#cbd5e1',
+          tickmode: 'array',
+          tickvals: todosAnos,
+          tickfont: { size: 11, color: CINZA },
+          range: [inicio - 0.5, years[years.length - 1] + 0.5]
+        },
+        yaxis: {
+          fixedrange: true,
+          gridcolor: 'rgba(15,31,75,0.06)',
+          zeroline: false,
+          tickfont: { size: 10, color: CINZA },
+          title: { font: { size: 11, color: CINZA }, standoff: 8 }
+        },
+        annotations: semDado.map(ano => ({
+          x: ano, xref: 'x', y: 0.02, yref: 'paper', yanchor: 'bottom',
+          text: 'sem<br>dado', showarrow: false, font: { size: 9, color: '#9ca3af' }
+        }))
+      };
+    }
+
+    // Escala das posições: 1º lugar no topo e base logo abaixo da pior posição da série
+    function escalaPosicao(valores, passos) {
+      const pior = Math.max(...valores);
+      const passo = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find(p => pior / p <= passos);
+      let base = (Math.floor(pior / passo) + 1) * passo;
+      if (base - pior < base * 0.08) base += passo;
+      const marcas = [1];
+      for (let m = passo; m <= base; m += passo) {
+        if (m - 1 >= passo * 0.6) marcas.push(m);
       }
-    };
+      return {
+        base,
+        eixo: folga => ({
+          range: [base, base - (base - 1) * (1 + folga)], // invertido
+          tickmode: 'array',
+          tickvals: marcas,
+          ticktext: marcas.map(m => m + 'º')
+        })
+      };
+    }
+
+    // Posição em barras: quanto melhor a colocação, maior a barra
+    function graficoPosicao(id, valores, cor, rotulo, altura) {
+      const gd = document.getElementById(id);
+      const escala = escalaPosicao(valores, 6);
+      const layout = layoutBase(gd, altura);
+      layout.bargap = 0.38;
+      Object.assign(layout.yaxis, escala.eixo(0.08));
+      layout.yaxis.title.text = 'Posição (barra maior = melhor)';
+
+      Plotly.newPlot(gd, [{
+        type: 'bar',
+        x: years,
+        base: escala.base,
+        y: valores.map(v => v - escala.base),
+        marker: { color: cor },
+        text: valores.map(v => v + 'º'),
+        textposition: 'outside',
+        textangle: 0,
+        textfont: { size: 12, color: TEXTO, family: FONTE },
+        hovertemplate: `<b>%{x}</b><br>${rotulo}: <b>%{text}</b><extra></extra>`
+      }], layout, chartConfig);
+    }
+
+    // Pontuação em linha; o trecho sobre anos sem dado fica pontilhado
+    function graficoPontuacao(id, valores, cor, altura) {
+      const gd = document.getElementById(id);
+      const layout = layoutBase(gd, altura);
+      const min = Math.min(...valores), max = Math.max(...valores);
+      const passo = max - min > 30 ? 20 : max - min > 12 ? 10 : 5;
+      Object.assign(layout.yaxis, {
+        range: [Math.floor(min / passo - 0.4) * passo, Math.min(100, Math.ceil(max / passo + 0.3) * passo)],
+        dtick: passo
+      });
+      layout.yaxis.title.text = 'Pontuação (escala de 0 a 100)';
+
+      const nota = ano => years.includes(ano) ? valores[years.indexOf(ano)] : null;
+      const lado = todosAnos.map(ano => {
+        const i = years.indexOf(ano);
+        if (i < 0) return 'top center';
+        const ant = valores[i - 1], prox = valores[i + 1], v = valores[i];
+        if (ant === undefined) return v > prox ? 'top center' : 'bottom center';
+        if (prox === undefined) return v >= ant ? 'top center' : 'bottom center';
+        if (v >= ant && v >= prox) return 'top center';
+        if (v <= ant && v <= prox) return 'bottom center';
+        return Math.abs(prox - ant) < (max - min) * 0.2 ? 'top center' : prox > ant ? 'top left' : 'top right';
+      });
+
+      const pontilhado = {
+        type: 'scatter', mode: 'lines', x: years, y: valores, hoverinfo: 'skip',
+        line: { color: cor, width: 2, dash: 'dot' }, opacity: 0.5
+      };
+      const linha = {
+        type: 'scatter',
+        mode: 'lines+markers+text',
+        x: todosAnos,
+        y: todosAnos.map(nota),
+        connectgaps: false,
+        line: { color: cor, width: 3 },
+        marker: { color: cor, size: 9, line: { color: 'white', width: 2 } },
+        text: todosAnos.map(a => nota(a) === null ? '' : nota(a).toFixed(2)),
+        textposition: lado,
+        textfont: { size: 11, color: TEXTO, family: FONTE },
+        cliponaxis: false,
+        hovertemplate: '<b>%{x}</b><br>Pontuação: <b>%{y:.3f}</b><extra></extra>'
+      };
+      Plotly.newPlot(gd, [pontilhado, linha], layout, chartConfig);
+    }
+
+    // Comparação dos rankings na última edição: Brasil e Mundo em painéis, pois as escalas são diferentes
+    function graficoComparacao(id, altura) {
+      const ultimo = lista => lista[lista.length - 1];
+      const itens = [
+        { nome: 'World', cor: colors.brasil, brasil: worldBrazilPosition, mundo: worldWorldPosition },
+        ...Object.values(indicadores)
+      ];
+      const layout = layoutBase(document.getElementById(id), altura);
+      layout.bargap = 0.45;
+      layout.annotations = [];
+      layout.xaxis = {
+        fixedrange: true, showgrid: false, showline: true, linecolor: '#cbd5e1', anchor: 'y2',
+        tickangle: 0, tickfont: { size: window.innerWidth < 768 ? 9 : 11, color: TEXTO }
+      };
+      layout.margin.b = 44;
+
+      const traces = [['brasil', 'Brasil', 'y', [0.56, 1]], ['mundo', 'Mundo', 'y2', [0, 0.44]]].map(([chave, titulo, eixo, domain]) => {
+        const valores = itens.map(i => ultimo(i[chave]));
+        const escala = escalaPosicao(valores, 3);
+        layout[eixo === 'y' ? 'yaxis' : 'yaxis2'] = {
+          ...layout.yaxis, ...escala.eixo(0.2), domain,
+          title: { ...layout.yaxis.title, text: `<b>${titulo}</b>` }
+        };
+        return {
+          type: 'bar',
+          x: itens.map(i => i.nome),
+          base: escala.base,
+          y: valores.map(v => v - escala.base),
+          yaxis: eixo,
+          marker: { color: itens.map(i => i.cor) },
+          text: valores.map(v => v + 'º'),
+          textposition: 'outside',
+          textangle: 0,
+          textfont: { size: 12, color: TEXTO, family: FONTE },
+          hovertemplate: `<b>%{x}</b><br>${titulo}: <b>%{text}</b><extra></extra>`
+        };
+      });
+      Plotly.newPlot(id, traces, layout, chartConfig);
+    }
+
+    // Gráficos do indicador escolhido na aba
+    function mostrarIndicador(chave) {
+      const ind = indicadores[chave];
+      document.querySelectorAll('#indicator-tabs .tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === chave);
+      });
+      graficoPosicao('indicators-brazil-chart', ind.brasil, ind.cor, 'Posição no Brasil', 320);
+      graficoPosicao('indicators-world-chart', ind.mundo, ind.cor, 'Posição Mundial', 320);
+      graficoPontuacao('indicators-score-chart', ind.nota, ind.cor, 320);
+    }
 
     // Inicializar gráficos
     function initCharts() {
-      // 1. Gráfico RUR World - Posição no Brasil
-      const worldBrazilTrace = {
-        x: years,
-        y: worldBrazilPosition,
-        type: 'scatter',
-        mode: 'lines+markers+text',
-        name: 'Posição no Brasil   ',
-        line: {
-          color: colors.blue,
-          width: 4,
-          shape: 'spline'
-        },
-        marker: {
-          color: colors.blue,
-          size: 10,
-          line: {
-            color: 'white',
-            width: 2
-          }
-        },
-        text: worldBrazilPosition.map(v => v.toString() + ''),
-        textposition: 'top center',
-        textfont: {
-          size: 8,
-          color: colors.blue,
-          family: 'Inter, sans-serif'
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Posição no Brasil:</b> %{y}º<extra></extra>'
-      };
+      graficoPosicao('world-brazil-chart', worldBrazilPosition, colors.brasil, 'Posição no Brasil', 360);
+      graficoPosicao('world-world-chart', worldWorldPosition, colors.mundo, 'Posição Mundial', 360);
+      graficoPontuacao('world-score-chart', worldScore, colors.pontuacao, 380);
+      graficoComparacao('world-rankings-chart', 380);
 
-      Plotly.newPlot('world-brazil-chart', [worldBrazilTrace], {
-        ...positionLayout,
-        title: ''
-      }, chartConfig);
-
-      // 2. Gráfico RUR World - Posição Mundial
-      const worldWorldTrace = {
-        x: years,
-        y: worldWorldPosition,
-        type: 'scatter',
-        mode: 'lines+markers+text',
-        name: 'Posição Mundial   ',
-        line: {
-          color: colors.green,
-          width: 4,
-          shape: 'spline'
-        },
-        marker: {
-          color: colors.green,
-          size: 10,
-          line: {
-            color: 'white',
-            width: 2
-          }
-        },
-        text: worldWorldPosition.map(v => v.toString() + ''),
-        textposition: 'top center',
-        textfont: {
-          size: 8,
-          color: colors.green,
-          family: 'Inter, sans-serif'
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Posição Mundial:</b> %{y}º<extra></extra>'
-      };
-
-      Plotly.newPlot('world-world-chart', [worldWorldTrace], {
-        ...positionLayout,
-        title: ''
-      }, chartConfig);
-
-      // 3. Gráfico RUR World - Pontuação
-      const worldScoreTrace = {
-        x: years,
-        y: worldScore,
-        type: 'scatter',
-        mode: 'lines+markers+text',
-        name: 'Pontuação' ,
-        line: {
-          color: colors.orange,
-          width: 4,
-          shape: 'spline'
-        },
-        marker: {
-          color: colors.orange,
-          size: 10,
-          line: {
-            color: 'white',
-            width: 2
-          }
-        },
-        text: worldScore.map(v => v),//v.toLocaleString('pt-BR')),
-        textposition: 'top center',
-        textfont: {
-          size: 8,
-          color: colors.orange,
-          family: 'Inter, sans-serif'
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Pontuação:</b> %{y:,.0f}<extra></extra>'
-      };
-
-      Plotly.newPlot('world-score-chart', [worldScoreTrace], {
-        ...scoreLayout,
-        title: ''
-      }, chartConfig);
-
-      // 4. Gráfico Comparação de Rankings 2025 - COM RÓTULOS VISÍVEIS
-      const traceBrazil2025 = {
-        x: rankings2025.names,
-        y: rankings2025.brazilPositions,
-        type: 'bar',
-        name: 'Posição no Brasil',
-        marker: {
-          color: colors.blue,
-          opacity: 0.8
-        },
-        text: rankings2025.brazilPositions.map(v => v.toString() + 'º'),
-        textposition: 'outside',
-        textfont: {
-          size: 10,
-          weight: 'bold',
-          color: colors.blue
-        },
-        hovertemplate: '<b>%{x}</b><br>Posição no Brasil: %{y}º<extra></extra>'
-      };
-
-      const traceWorld2025 = {
-        x: rankings2025.names,
-        y: rankings2025.worldPositions,
-        type: 'bar',
-        name: 'Posição Mundial   ',
-        marker: {
-          color: colors.green,
-          opacity: 0.8
-        },
-        text: rankings2025.worldPositions.map(v => v.toString() + 'º'),
-        textposition: 'outside',
-        textfont: {
-          size: 10,
-          weight: 'bold',
-          color: colors.green
-        },
-        hovertemplate: '<b>%{x}</b><br>Posição Mundial: %{y}º<extra></extra>'
-      };
-
-      const comparisonLayout = {
-        ...commonLayout,
-        title: '',
-        barmode: 'group',
-        yaxis: {
-          ...commonLayout.yaxis,
-          autorange: 'reversed',
-          title: 'Posição (menor = melhor)',
-          tickformat: 'd',
-          range: [1000, 0]
-        },
-        xaxis: {
-          ...commonLayout.xaxis,
-          type: 'category',
-          tickangle: -45,
-          tickmode: 'array',
-          tickvals: rankings2025.names,
-          ticktext: ['World', 'Teaching', 'Research', 'Int. Diversity', 'Financial. Sust.'],
-        },
-        margin: {
-          t: 60,
-          r: 30,
-          b: 100,
-          l: 60
-        }
-      };
-
-      Plotly.newPlot('world-rankings-2025-chart', [traceBrazil2025, traceWorld2025], comparisonLayout, chartConfig);
-      // 5. Gráficos de Indicadores (inicial com Teaching)
-      createIndicatorBrazilChart('teaching');
-      createIndicatorScoreChart('teaching');
-      createIndicatorWorldChart('teaching');
-      createIndicatorWorldScoreChart('teaching');
-    }
-
-    // Função para criar gráfico de indicador (Brasil - Posição)
-    function createIndicatorBrazilChart(indicator) {
-      let brazilData, indicatorName, color;
-
-      switch (indicator) {
-        case 'teaching':
-          brazilData = teachingBrazil;
-          indicatorName = 'Teaching';
-          color = colors.purple;
-          break;
-        case 'research':
-          brazilData = researchBrazil;
-          indicatorName = 'Research';
-          color = colors.pink;
-          break;
-        case 'international':
-          brazilData = intdivBrazil;
-          indicatorName = 'International Diversity';
-          color = colors.blue;
-          break;
-        case 'financial':
-          brazilData = financialBrazil;
-          indicatorName = 'Financial Sustainability';
-          color = colors.teal;
-          break;
-      }
-
-      const brazilTrace = {
-        x: years,
-        y: brazilData,
-        type: 'scatter',
-        mode: 'lines+markers+text',
-        name: 'Posição no Brasil   ',
-        line: {
-          color: color,
-          width: 4,
-          shape: 'spline'
-        },
-        marker: {
-          color: color,
-          size: 10,
-          line: {
-            color: 'white',
-            width: 2
-          }
-        },
-        text: brazilData.map(v => v.toString() + 'º'),
-        textposition: 'top center',
-        textfont: {
-          size: 10,
-          color: color,
-          family: 'Inter, sans-serif'
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Posição no Brasil:</b> %{y}º<extra></extra>'
-      };
-
-      const layout = {
-        ...positionLayout,
-        title: indicatorName + ' - Posição no Brasil'
-      };
-
-      Plotly.newPlot('indicators-brazil-chart', [brazilTrace], layout, chartConfig);
-    }
-
-    // Função para criar gráfico de indicador (Brasil - Pontuação)
-    function createIndicatorScoreChart(indicator) {
-      let scoreData, indicatorName, color;
-
-      switch (indicator) {
-        case 'teaching':
-          scoreData = teachingScore;
-          indicatorName = 'Teaching';
-          color = colors.purple;
-          break;
-        case 'research':
-          scoreData = researchScore;
-          indicatorName = 'Research';
-          color = colors.pink;
-          break;
-        case 'international':
-          scoreData = intdivScore;
-          indicatorName = 'International Diversity';
-          color = colors.blue;
-          break;
-        case 'financial':
-          scoreData = financialScore;
-          indicatorName = 'Financial Sustainability';
-          color = colors.teal;
-          break;
-      }
-
-      const scoreTrace = {
-        x: years,
-        y: scoreData,
-        type: 'bar',
-        name: 'Pontuação   ',
-        marker: {
-          color: color,
-          opacity: 0.7
-        },
-        text: scoreData.map(v => v),//.toLocaleString('pt-BR')),
-        textposition: 'outside',
-        textfont: {
-          size: 10,
-          color: color,
-          family: 'Inter, sans-serif'
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Pontuação:</b> %{y:,.0f}<extra></extra>'
-      };
-
-      const layout = {
-        ...scoreLayout,
-        title: indicatorName + ' - Pontuação'
-      };
-
-      Plotly.newPlot('indicators-score-chart', [scoreTrace], layout, chartConfig);
-    }
-
-    // Função para criar gráfico de indicador (Mundo - Posição)
-    function createIndicatorWorldChart(indicator) {
-      let worldData, indicatorName, color;
-
-      switch (indicator) {
-        case 'teaching':
-          worldData = teachingWorld;
-          indicatorName = 'Teaching';
-          color = colors.purple;
-          break;
-        case 'research':
-          worldData = researchWorld;
-          indicatorName = 'Research';
-          color = colors.pink;
-          break;
-        case 'international':
-          worldData = intdivWorld;
-          indicatorName = 'International Diversity';
-          color = colors.blue;
-          break;
-        case 'financial':
-          worldData = financialWorld;
-          indicatorName = 'Financial Sustainability';
-          color = colors.teal;
-          break;
-      }
-
-      const worldTrace = {
-        x: years,
-        y: worldData,
-        type: 'scatter',
-        mode: 'lines+markers+text',
-        name: 'Posição Mundial   ',
-        line: {
-          color: color,
-          width: 4,
-          shape: 'spline'
-        },
-        marker: {
-          color: color,
-          size: 10,
-          line: {
-            color: 'white',
-            width: 2
-          }
-        },
-        text: worldData.map(v => v.toString() + 'º'),
-        textposition: 'top center',
-        textfont: {
-          size: 10,
-          color: color,
-          family: 'Inter, sans-serif'
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Posição Mundial:</b> %{y}º<extra></extra>'
-      };
-
-      const layout = {
-        ...positionLayout,
-        title: indicatorName + ' - Posição Mundial'
-      };
-
-      Plotly.newPlot('indicators-world-chart', [worldTrace], layout, chartConfig);
-    }
-
-    // Função para criar gráfico de indicador (Mundo - Pontuação)
-    function createIndicatorWorldScoreChart(indicator) {
-      let scoreData, indicatorName, color;
-
-      switch (indicator) {
-        case 'teaching':
-          scoreData = teachingScore;
-          indicatorName = 'Teaching';
-          color = colors.purple;
-          break;
-        case 'research':
-          scoreData = researchScore;
-          indicatorName = 'Research';
-          color = colors.pink;
-          break;
-        case 'international':
-          scoreData = intdivScore;
-          indicatorName = 'International Diversity';
-          color = colors.blue;
-          break;
-        case 'financial':
-          scoreData = financialScore;
-          indicatorName = 'Financial Sustainability';
-          color = colors.teal;
-          break;
-      }
-
-      const scoreTrace = {
-        x: years,
-        y: scoreData,
-        type: 'bar',
-        name: 'Pontuação   ',
-        marker: {
-          color: color,
-          opacity: 0.7
-        },
-        text: scoreData.map(v => v),//.toLocaleString('pt-BR')),
-        textposition: 'outside',
-        textfont: {
-          size: 10,
-          color: color,
-          family: 'Inter, sans-serif'
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Pontuação:</b> %{y:,.0f}<extra></extra>'
-      };
-
-      const layout = {
-        ...scoreLayout,
-        title: indicatorName + ' - Pontuação'
-      };
-
-      Plotly.newPlot('indicators-world-score-chart', [scoreTrace], layout, chartConfig);
-    }
-
-    // Função para trocar abas dos indicadores (Brasil)
-    function changeIndicatorsTab(tab) {
-      // Atualizar botões ativos
-      const tabBtns = document.querySelectorAll('.indicators-tab');
-      tabBtns.forEach(btn => btn.classList.remove('active'));
-      event.target.classList.add('active');
-
-      // Criar gráficos do indicador selecionado
-      createIndicatorBrazilChart(tab);
-      createIndicatorScoreChart(tab);
-    }
-
-    // Função para trocar abas dos indicadores (Mundo)
-    function changeWorldIndicatorsTab(tab) {
-      // Atualizar botões ativos
-      const tabBtns = document.querySelectorAll('.indicators-tab');
-      tabBtns.forEach(btn => btn.classList.remove('active'));
-      event.target.classList.add('active');
-
-      // Criar gráficos do indicador selecionado
-      createIndicatorWorldChart(tab);
-      createIndicatorWorldScoreChart(tab);
+      document.querySelectorAll('#indicator-tabs .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => mostrarIndicador(btn.dataset.tab));
+      });
+      mostrarIndicador('teaching');
     }
 
     // Inicializar
