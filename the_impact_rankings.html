@@ -20,8 +20,8 @@
 
   <style>
     :root {
-      --light-bg: #f8fafc;
-      --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --light-bg: #f3f7fa;
+      --card-shadow: 0 4px 12px rgba(16, 50, 74, 0.08);
       --border-radius: 10px;
       --transition: all 0.3s ease;
     }
@@ -45,14 +45,43 @@
       max-width: 1400px;
     }
 
-    /* Header - Tons de roxo */
+    /* Header, com uma faixa nas cores dos 17 ODS */
     .dashboard-header {
-      background: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(120deg, #10324a 0%, #19486a 45%, #0b7285 100%);
       border-radius: var(--border-radius);
       box-shadow: var(--card-shadow);
-      margin-bottom: 40px;
-      padding: 30px;
+      margin-bottom: 30px;
+      padding: 30px 30px 36px;
       color: white;
+    }
+
+    .dashboard-header::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 6px;
+      background: linear-gradient(90deg,
+          #E5243B 0.00% 5.88%,
+          #DDA63A 5.88% 11.76%,
+          #4C9F38 11.76% 17.65%,
+          #C5192D 17.65% 23.53%,
+          #FF3A21 23.53% 29.41%,
+          #26BDE2 29.41% 35.29%,
+          #FCC30B 35.29% 41.18%,
+          #A21942 41.18% 47.06%,
+          #FD6925 47.06% 52.94%,
+          #DD1367 52.94% 58.82%,
+          #FD9D24 58.82% 64.71%,
+          #BF8B2E 64.71% 70.59%,
+          #3F7E44 70.59% 76.47%,
+          #0A97D9 76.47% 82.35%,
+          #56C02B 82.35% 88.24%,
+          #00689D 88.24% 94.12%,
+          #19486A 94.12% 100.00%);
     }
 
     .dashboard-header h1 {
@@ -64,34 +93,24 @@
     .dashboard-header p {
       font-size: 1rem;
       opacity: 0.9;
-      max-width: 800px;
+      margin-bottom: 0;
     }
 
-    .header-badge {
-      background-color: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      border-radius: 50px;
-      padding: 8px 16px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      backdrop-filter: blur(10px);
-    }
-
-    /* Cards com cores únicas - IGUAL AO QS */
+    /* Cards */
     .indicator-card {
+      background: white;
       border-radius: var(--border-radius);
       border: none;
+      border-top: 4px solid var(--c);
       box-shadow: var(--card-shadow);
       transition: var(--transition);
       height: 100%;
-      margin-bottom: 25px;
       overflow: hidden;
-      border-top: 4px solid;
     }
 
     .indicator-card:hover {
       transform: translateY(-5px);
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 8px 25px rgba(16, 50, 74, 0.15);
     }
 
     .indicator-card .card-body {
@@ -99,7 +118,7 @@
     }
 
     .card-title {
-      font-size: 0.7rem;
+      font-size: 0.9rem;
       font-weight: 600;
       color: #6b7280;
       margin-bottom: 8px;
@@ -108,10 +127,11 @@
     }
 
     .indicator-value {
-      font-size: 1.8rem;
+      font-size: 2.2rem;
       font-weight: 700;
       margin-bottom: 5px;
       line-height: 1.1;
+      color: var(--c);
     }
 
     .card-subtitle {
@@ -123,212 +143,60 @@
     .card-icon {
       font-size: 1.8rem;
       margin-bottom: 12px;
+      color: var(--c);
       opacity: 0.9;
     }
 
-    /* Cores únicas para cada card - IGUAL AO QS */
-    .card-1 {
-      border-top-color: #3B82F6;
+    /* Cor de cada recorte (as mesmas dos gráficos) */
+    .card-brasil { --c: #1D4ED8; }
+    .card-mundo { --c: #6D28D9; }
+    .card-federais { --c: #0D9488; }
+    .card-pontuacao { --c: #A3195B; }
+
+    /* Cards dos ODS: 6 por linha no desktop */
+    .ods-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
     }
 
-    .card-1 .indicator-value {
-      color: #3B82F6;
+    .ods-card .card-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      padding: 16px 12px;
+      text-align: center;
     }
 
-    .card-1 .card-icon {
-      color: #3B82F6;
+    .ods-card .card-icon {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+      opacity: 1;
     }
 
-    .card-2 {
-      border-top-color: #10B981;
+    .ods-card .ods-numero {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #1f2937;
     }
 
-    .card-2 .indicator-value {
-      color: #10B981;
+    .ods-card .ods-nome {
+      font-size: 0.78rem;
+      line-height: 1.35;
+      color: #6b7280;
+      margin-bottom: 8px;
     }
 
-    .card-2 .card-icon {
-      color: #10B981;
+    .ods-card .indicator-value {
+      font-size: 1.8rem;
+      color: #1f2937;
+      margin-top: auto;
+      margin-bottom: 2px;
     }
 
-    .card-3 {
-      border-top-color: #F59E0B;
-    }
-
-    .card-3 .indicator-value {
-      color: #F59E0B;
-    }
-
-    .card-3 .card-icon {
-      color: #F59E0B;
-    }
-
-    .card-4 {
-      border-top-color: #EF4444;
-    }
-
-    .card-4 .indicator-value {
-      color: #EF4444;
-    }
-
-    .card-4 .card-icon {
-      color: #EF4444;
-    }
-
-    .card-5 {
-      border-top-color: #8B5CF6;
-    }
-
-    .card-5 .indicator-value {
-      color: #8B5CF6;
-    }
-
-    .card-5 .card-icon {
-      color: #8B5CF6;
-    }
-
-    .card-6 {
-      border-top-color: #EC4899;
-    }
-
-    .card-6 .indicator-value {
-      color: #EC4899;
-    }
-
-    .card-6 .card-icon {
-      color: #EC4899;
-    }
-
-    .card-7 {
-      border-top-color: #06D6A0;
-    }
-
-    .card-7 .indicator-value {
-      color: #06D6A0;
-    }
-
-    .card-7 .card-icon {
-      color: #06D6A0;
-    }
-
-    .card-8 {
-      border-top-color: #118AB2;
-    }
-
-    .card-8 .indicator-value {
-      color: #118AB2;
-    }
-
-    .card-8 .card-icon {
-      color: #118AB2;
-    }
-
-    .card-9 {
-      border-top-color: #6366F1;
-    }
-
-    .card-9 .indicator-value {
-      color: #6366F1;
-    }
-
-    .card-9 .card-icon {
-      color: #6366F1;
-    }
-
-    .card-10 {
-      border-top-color: #F97316;
-    }
-
-    .card-10 .indicator-value {
-      color: #F97316;
-    }
-
-    .card-10 .card-icon {
-      color: #F97316;
-    }
-
-    .card-11 {
-      border-top-color: #14B8A6;
-    }
-
-    .card-11 .indicator-value {
-      color: #14B8A6;
-    }
-
-    .card-11 .card-icon {
-      color: #14B8A6;
-    }
-
-    .card-12 {
-      border-top-color: #84CC16;
-    }
-
-    .card-12 .indicator-value {
-      color: #84CC16;
-    }
-
-    .card-12 .card-icon {
-      color: #84CC16;
-    }
-
-    .card-13 {
-      border-top-color: #0EA5E9;
-    }
-
-    .card-13 .indicator-value {
-      color: #0EA5E9;
-    }
-
-    .card-13 .card-icon {
-      color: #0EA5E9;
-    }
-
-    .card-14 {
-      border-top-color: #A855F7;
-    }
-
-    .card-14 .indicator-value {
-      color: #A855F7;
-    }
-
-    .card-14 .card-icon {
-      color: #A855F7;
-    }
-
-    .card-15 {
-      border-top-color: #E11D48;
-    }
-
-    .card-15 .indicator-value {
-      color: #E11D48;
-    }
-
-    .card-15 .card-icon {
-      color: #E11D48;
-    }
-
-    .card-16 {
-      border-top-color: #F43F5E;
-    }
-
-    .card-16 .indicator-value {
-      color: #F43F5E;
-    }
-
-    .card-16 .card-icon {
-      color: #F43F5E;
-    }
-
-    .card-17 {
-      border-top-color: #8B5CF6;
-    }
-
-    .card-17 .indicator-value {
-      color: #8B5CF6;
-    }
-
-    .card-17 .card-icon {
-      color: #8B5CF6;
+    .ods-card .card-subtitle {
+      font-size: 0.78rem;
     }
 
     /* Section Headers */
@@ -337,16 +205,7 @@
       border-radius: var(--border-radius);
       box-shadow: var(--card-shadow);
       padding: 20px;
-      margin-bottom: 40px;
-      border-left: 4px solid;
-    }
-
-    .world-section {
-      border-left-color: #1e40af;
-    }
-
-    .ods-section {
-      border-left-color: #059669;
+      border-left: 4px solid #19486A;
     }
 
     .section-title {
@@ -360,14 +219,7 @@
     .section-icon {
       margin-right: 10px;
       font-size: 1.5rem;
-    }
-
-    .world-icon {
-      color: #1e40af;
-    }
-
-    .ods-icon {
-      color: #059669;
+      color: #19486A;
     }
 
     /* Charts */
@@ -375,64 +227,75 @@
       background: white;
       border-radius: var(--border-radius);
       box-shadow: var(--card-shadow);
-      padding: 25px;
-      margin-top: 10px;
-      margin-bottom: 50px;
+      padding: 20px;
       height: 100%;
     }
 
     .chart-title {
-      font-size: 1.2rem;
+      font-size: 1.1rem;
       font-weight: 600;
       color: #1f2937;
-      margin-bottom: 20px;
-      padding-bottom: 15px;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
       border-bottom: 1px solid #e5e7eb;
     }
 
-    /* Tabs */
-    .chart-tabs {
-      background: #f9fafb;
-      border-radius: 8px;
-      padding: 4px;
-      margin-bottom: 20px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-
-    .tab-btn {
-      flex: 1;
-      min-width: 150px;
-      padding: 8px 12px;
-      background: transparent;
-      border: none;
-      border-radius: 6px;
+    .chart-subtitle {
+      font-size: 0.95rem;
       font-weight: 600;
-      font-size: 0.75rem;
-      color: #6b7280;
-      transition: var(--transition);
-      text-align: center;
-    }
-
-    .tab-btn:hover {
-      background: #e5e7eb;
       color: #374151;
+      text-align: center;
+      margin-bottom: 4px;
     }
 
-    .tab-btn.active {
+    /* Seletor de ODS: um botão por objetivo, na cor dele */
+    .ods-seletor {
+      display: grid;
+      grid-template-columns: repeat(17, 1fr);
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .ods-btn {
+      height: 44px;
+      border: 1px solid #e5e7eb;
+      border-bottom: 4px solid var(--c);
+      border-radius: 8px;
       background: white;
-      color: #1e40af;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+      color: #374151;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: var(--transition);
     }
 
-    .ods-tab.active {
-      color: #059669;
+    .ods-btn:hover {
+      background: #f1f5f9;
     }
 
-    /* Espaçamento entre linhas de cards */
-    .card-row-spacing {
-      margin-bottom: 30px;
+    .ods-btn:focus-visible {
+      outline: 3px solid #93c5fd;
+      outline-offset: 2px;
+    }
+
+    .ods-btn.active {
+      background: var(--c);
+      border-color: var(--c);
+      color: var(--texto);
+    }
+
+    .ods-atual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .ods-atual i {
+      font-size: 1.5rem;
+      color: var(--c);
     }
 
     /* Footer */
@@ -440,16 +303,19 @@
       font-size: 0.85rem;
       color: #6b7280;
       text-align: center;
-      margin-top: 60px;
+      margin-top: 40px;
       padding-top: 20px;
       border-top: 1px solid #e5e7eb;
+    }
+
+    .footer-note a {
+      color: #19486A;
     }
 
     /* Responsive */
     @media (max-width: 992px) {
       .dashboard-header {
-        padding: 25px;
-        margin-bottom: 35px;
+        padding: 25px 25px 31px;
       }
 
       .dashboard-header h1 {
@@ -457,29 +323,19 @@
       }
 
       .indicator-value {
-        font-size: 1.6rem;
+        font-size: 1.9rem;
       }
 
-      .chart-container {
-        padding: 20px;
-        margin-bottom: 40px;
+      .ods-grid {
+        grid-template-columns: repeat(3, 1fr);
       }
 
-      .tab-btn {
-        min-width: 120px;
-        font-size: 0.7rem;
-      }
-
-      .section-header {
-        margin-bottom: 35px;
+      .ods-seletor {
+        grid-template-columns: repeat(9, 1fr);
       }
     }
 
     @media (max-width: 768px) {
-      .dashboard-header {
-        margin-bottom: 30px;
-      }
-
       .dashboard-header h1 {
         font-size: 1.6rem;
       }
@@ -488,38 +344,17 @@
         font-size: 1.2rem;
       }
 
-      .chart-container {
-        padding: 15px;
-        margin-bottom: 35px;
+      .ods-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
       }
 
-      .tab-btn {
-        min-width: 100px;
-        font-size: 0.65rem;
-        padding: 6px 8px;
+      .ods-seletor {
+        grid-template-columns: repeat(6, 1fr);
       }
 
-      .indicator-value {
-        font-size: 1.4rem;
-      }
-
-      .section-header {
-        margin-bottom: 30px;
-      }
-    }
-
-    @media (max-width: 576px) {
-      .tab-btn {
-        min-width: 80px;
-        font-size: 0.6rem;
-      }
-
-      .indicator-card {
-        margin-bottom: 20px;
-      }
-
-      .chart-container {
-        margin-bottom: 30px;
+      .ods-atual {
+        font-size: 1.05rem;
       }
     }
   </style>
@@ -538,23 +373,18 @@
       </div>
     </div>
 
-    <!-- Cards Principais -->
-    <div class="row card-row-spacing">
+    <!-- Desempenho Geral -->
+    <div class="row mb-3">
       <div class="col-12 mb-3">
-        <div class="section-header world-section">
-          <h2 class="section-title">
-            <i class="fas fa-trophy section-icon world-icon"></i>Desempenho Geral
-          </h2>
+        <div class="section-header">
+          <h2 class="section-title"><i class="fas fa-trophy section-icon"></i>Desempenho Geral</h2>
         </div>
       </div>
 
-      <!-- Card 1: Posição no Brasil -->
       <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-1">
+        <div class="indicator-card card-brasil">
           <div class="card-body text-center">
-            <div class="card-icon">
-              <i class="fas fa-flag"></i>
-            </div>
+            <div class="card-icon"><i class="fas fa-flag"></i></div>
             <h5 class="card-title">Posição no Brasil</h5>
             <div class="indicator-value">9º</div>
             <p class="card-subtitle">2025 | Melhor em 6 anos</p>
@@ -562,13 +392,10 @@
         </div>
       </div>
 
-      <!-- Card 2: Posição no Mundo -->
       <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-2">
+        <div class="indicator-card card-mundo">
           <div class="card-body text-center">
-            <div class="card-icon">
-              <i class="fas fa-globe"></i>
-            </div>
+            <div class="card-icon"><i class="fas fa-globe"></i></div>
             <h5 class="card-title">Posição no Mundo</h5>
             <div class="indicator-value">401-600</div>
             <p class="card-subtitle">2025 | THE Impact</p>
@@ -576,13 +403,10 @@
         </div>
       </div>
 
-      <!-- Card 3: Entre as Federais -->
       <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-3">
+        <div class="indicator-card card-federais">
           <div class="card-body text-center">
-            <div class="card-icon">
-              <i class="fas fa-university"></i>
-            </div>
+            <div class="card-icon"><i class="fas fa-university"></i></div>
             <h5 class="card-title">Entre as Federais</h5>
             <div class="indicator-value">6º</div>
             <p class="card-subtitle">2025 | Melhor em 6 anos</p>
@@ -590,403 +414,90 @@
         </div>
       </div>
 
-      <!-- Card 4: Pontuação Geral -->
       <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-4">
+        <div class="indicator-card card-pontuacao">
           <div class="card-body text-center">
-            <div class="card-icon">
-              <i class="fas fa-star"></i>
-            </div>
+            <div class="card-icon"><i class="fas fa-star"></i></div>
             <h5 class="card-title">Pontuação Geral</h5>
-            <div class="indicator-value">73.9</div>
+            <div class="indicator-value">73,9</div>
             <p class="card-subtitle">2025 | Recorde da série</p>
           </div>
         </div>
       </div>
+
     </div>
 
-    <!-- Gráficos de Desempenho Geral -->
-    <div class="row mb-5">
-      <!-- Posição no Brasil COM PARTICIPANTES -->
-      <div class="col-lg-6 mb-3">
+    <div class="row mb-4">
+      <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Posição no Brasil e Participantes Brasileiras</h4>
+          <h4 class="chart-title">Posição no Brasil e Nº de Universidades Brasileiras</h4>
           <div id="brazil-position-chart"></div>
         </div>
       </div>
 
-      <!-- Posição no Mundo COM PARTICIPANTES MUNDIAIS -->
-      <div class="col-lg-6 mb-3">
+      <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Posição no Mundo e Universidades Participantes</h4>
+          <h4 class="chart-title">Posição no Mundo e Nº de Universidades</h4>
           <div id="world-position-chart"></div>
         </div>
       </div>
 
-      <!-- Posição entre Federais -->
-      <div class="col-lg-6 mb-3">
+      <div class="col-lg-6 mb-4">
         <div class="chart-container">
           <h4 class="chart-title">Posição entre as Federais</h4>
           <div id="federais-position-chart"></div>
         </div>
       </div>
 
-      <!-- Pontuação Geral -->
-      <div class="col-lg-6 mb-3">
+      <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Pontuação Geral</h4>
+          <h4 class="chart-title">Pontuação Geral (0 a 100)</h4>
           <div id="overall-score-chart"></div>
         </div>
       </div>
+
     </div>
 
-    <!-- Seção ODS com TODOS os 17 cards -->
-    <div class="row card-row-spacing">
+    <!-- Desempenho por ODS -->
+    <div class="row mb-4">
       <div class="col-12 mb-3">
-        <div class="section-header ods-section">
-          <h2 class="section-title">
-            <i class="fas fa-globe-americas section-icon ods-icon"></i>Desempenho por ODS
-          </h2>
+        <div class="section-header">
+          <h2 class="section-title"><i class="fas fa-globe-americas section-icon"></i>Posição no Brasil por ODS em 2025</h2>
         </div>
       </div>
 
-      <!-- Cards ODS 1-17 -->
-      <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-1">
-          <div class="card-body text-center">
-            <div class="card-icon">
-              <i class="fas fa-hand-holding-heart"></i>
-            </div>
-            <h5 class="card-title">ODS 1 - Erradicação da pobreza</h5>
-            <div class="indicator-value">10º</div>
-            <p class="card-subtitle">2025 | Brasil</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-2">
-          <div class="card-body text-center">
-            <div class="card-icon">
-              <i class="fas fa-seedling"></i>
-            </div>
-            <h5 class="card-title">ODS 2 - Fome zero e agricultura sustentável</h5>
-            <div class="indicator-value">19º</div>
-            <p class="card-subtitle">2025 | Brasil</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-3">
-          <div class="card-body text-center">
-            <div class="card-icon">
-              <i class="fas fa-heartbeat"></i>
-            </div>
-            <h5 class="card-title">ODS 3 - Saúde e bem-estar</h5>
-            <div class="indicator-value">15º</div>
-            <p class="card-subtitle">2025 | Brasil</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-4">
-          <div class="card-body text-center">
-            <div class="card-icon">
-              <i class="fas fa-graduation-cap"></i>
-            </div>
-            <h5 class="card-title">ODS 4 - Educação de qualidade</h5>
-            <div class="indicator-value">23º</div>
-            <p class="card-subtitle">2025 | Brasil</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-5">
-          <div class="card-body text-center">
-            <div class="card-icon">
-              <i class="fas fa-venus-mars"></i>
-            </div>
-            <h5 class="card-title">ODS 5 - Igualdade de gênero</h5>
-            <div class="indicator-value">8º</div>
-            <p class="card-subtitle">2025 | Brasil</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-6">
-          <div class="card-body text-center">
-            <div class="card-icon">
-              <i class="fas fa-tint"></i>
-            </div>
-            <h5 class="card-title">ODS 6 - Água potável e saneamento</h5>
-            <div class="indicator-value">20º</div>
-            <p class="card-subtitle">2025 | Brasil</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-7">
-          <div class="card-body text-center">
-            <div class="card-icon">
-              <i class="fas fa-bolt"></i>
-            </div>
-            <h5 class="card-title">ODS 7 - Energia limpa e acessível</h5>
-            <div class="indicator-value">12º</div>
-            <p class="card-subtitle">2025 | Brasil</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-8">
-          <div class="card-body text-center">
-            <div class="card-icon">
-              <i class="fas fa-briefcase"></i>
-            </div>
-            <h5 class="card-title">ODS 8 - Trabalho decente e crescimento econômico</h5>
-            <div class="indicator-value">7º</div>
-            <p class="card-subtitle">2025 | Brasil</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-9">
-          <div class="card-body text-center">
-            <div class="card-icon">
-              <i class="fas fa-industry"></i>
-            </div>
-            <h5 class="card-title">ODS 9 - Indústria, inovação e infraestrutura</h5>
-            <div class="indicator-value">21º</div>
-            <p class="card-subtitle">2025 | Brasil</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-10">
-          <div class="card-body text-center">
-            <div class="card-icon">
-              <i class="fas fa-balance-scale"></i>
-            </div>
-            <h5 class="card-title">ODS 10 - Redução de desigualdades</h5>
-            <div class="indicator-value">18º</div>
-            <p class="card-subtitle">2025 | Brasil</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-11">
-          <div class="card-body text-center">
-            <div class="card-icon">
-              <i class="fas fa-city"></i>
-            </div>
-            <h5 class="card-title">ODS 11 - Cidades e comunidades sustentáveis</h5>
-            <div class="indicator-value">19º</div>
-            <p class="card-subtitle">2025 | Brasil</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-12">
-          <div class="card-body text-center">
-            <div class="card-icon">
-              <i class="fas fa-recycle"></i>
-            </div>
-            <h5 class="card-title">ODS 12 - Consumo e produção responsáveis</h5>
-            <div class="indicator-value">19º</div>
-            <p class="card-subtitle">2025 | Brasil</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-13">
-          <div class="card-body text-center">
-            <div class="card-icon">
-              <i class="fas fa-temperature-high"></i>
-            </div>
-            <h5 class="card-title">ODS 13 - Ação contra a mudança global do clima</h5>
-            <div class="indicator-value">13º</div>
-            <p class="card-subtitle">2025 | Brasil</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-14">
-          <div class="card-body text-center">
-            <div class="card-icon">
-              <i class="fas fa-water"></i>
-            </div>
-            <h5 class="card-title">ODS 14 - Vida na água</h5>
-            <div class="indicator-value">2º</div>
-            <p class="card-subtitle">2025 | Brasil</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-15">
-          <div class="card-body text-center">
-            <div class="card-icon">
-              <i class="fas fa-tree"></i>
-            </div>
-            <h5 class="card-title">ODS 15 - Vida terrestre</h5>
-            <div class="indicator-value">10º</div>
-            <p class="card-subtitle">2025 | Brasil</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-16">
-          <div class="card-body text-center">
-            <div class="card-icon">
-              <i class="fas fa-balance-scale-left"></i>
-            </div>
-            <h5 class="card-title">ODS 16 - Paz, justiça e instituições eficazes</h5>
-            <div class="indicator-value">1º</div>
-            <p class="card-subtitle">2025 | Brasil</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-17">
-          <div class="card-body text-center">
-            <div class="card-icon">
-              <i class="fas fa-handshake"></i>
-            </div>
-            <h5 class="card-title">ODS 17 - Parcerias e meios de implementação</h5>
-            <div class="indicator-value">3º</div>
-            <p class="card-subtitle">2025 | Brasil</p>
-          </div>
-        </div>
+      <!-- Cards montados a partir de data.ods (ver montarOds) -->
+      <div class="col-12">
+        <div class="ods-grid" id="ods-cards"></div>
       </div>
     </div>
 
-    <!-- Gráficos ODS - ALTERADO PARA 9 ABAS COM 2 ODS POR GRÁFICO -->
-    <!-- Posição Nacional por ODS -->
-    <div class="row mb-5">
-      <div class="col-12">
-        <div class="chart-container">
-          <h4 class="chart-title">Posição Nacional por ODS</h4>
-          <div class="chart-tabs mb-3">
-            <button class="tab-btn ods-tab active" onclick="changeOdsChart('national-position', 'group1', 'national-ods-chart')">
-              ODS 1-2 (Pobreza, Fome)
-            </button>
-            <button class="tab-btn ods-tab" onclick="changeOdsChart('national-position', 'group2', 'national-ods-chart')">
-              ODS 3-4 (Saúde, Educação)
-            </button>
-            <button class="tab-btn ods-tab" onclick="changeOdsChart('national-position', 'group3', 'national-ods-chart')">
-              ODS 5-6 (Igualdade, Água)
-            </button>
-            <button class="tab-btn ods-tab" onclick="changeOdsChart('national-position', 'group4', 'national-ods-chart')">
-              ODS 7-8 (Energia, Trabalho)
-            </button>
-            <button class="tab-btn ods-tab" onclick="changeOdsChart('national-position', 'group5', 'national-ods-chart')">
-              ODS 9-10 (Indústria, Igualdade)
-            </button>
-            <button class="tab-btn ods-tab" onclick="changeOdsChart('national-position', 'group6', 'national-ods-chart')">
-              ODS 11-12 (Cidades, Consumo)
-            </button>
-            <button class="tab-btn ods-tab" onclick="changeOdsChart('national-position', 'group7', 'national-ods-chart')">
-              ODS 13-14 (Clima, Vida Água)
-            </button>
-            <button class="tab-btn ods-tab" onclick="changeOdsChart('national-position', 'group8', 'national-ods-chart')">
-              ODS 15-16 (Vida Terra, Paz)
-            </button>
-            <button class="tab-btn ods-tab" onclick="changeOdsChart('national-position', 'group9', 'national-ods-chart')">
-              ODS 17 (Parcerias)
-            </button>
-          </div>
-          <div id="national-ods-chart"></div>
+    <!-- Evolução: o seletor atualiza os três gráficos -->
+    <div class="row mb-4">
+      <div class="col-12 mb-3">
+        <div class="section-header">
+          <h2 class="section-title"><i class="fas fa-chart-column section-icon"></i>Evolução por ODS (2020-2025)</h2>
         </div>
       </div>
-    </div>
 
-    <!-- Posição Mundial por ODS -->
-    <div class="row mb-5">
       <div class="col-12">
         <div class="chart-container">
-          <h4 class="chart-title">Posição Mundial por ODS</h4>
-          <div class="chart-tabs mb-3">
-            <button class="tab-btn ods-tab active" onclick="changeOdsChart('world-position', 'group1', 'world-ods-chart')">
-              ODS 1-2 (Pobreza, Fome)
-            </button>
-            <button class="tab-btn ods-tab" onclick="changeOdsChart('world-position', 'group2', 'world-ods-chart')">
-              ODS 3-4 (Saúde, Educação)
-            </button>
-            <button class="tab-btn ods-tab" onclick="changeOdsChart('world-position', 'group3', 'world-ods-chart')">
-              ODS 5-6 (Igualdade, Água)
-            </button>
-            <button class="tab-btn ods-tab" onclick="changeOdsChart('world-position', 'group4', 'world-ods-chart')">
-              ODS 7-8 (Energia, Trabalho)
-            </button>
-            <button class="tab-btn ods-tab" onclick="changeOdsChart('world-position', 'group5', 'world-ods-chart')">
-              ODS 9-10 (Indústria, Igualdade)
-            </button>
-            <button class="tab-btn ods-tab" onclick="changeOdsChart('world-position', 'group6', 'world-ods-chart')">
-              ODS 11-12 (Cidades, Consumo)
-            </button>
-            <button class="tab-btn ods-tab" onclick="changeOdsChart('world-position', 'group7', 'world-ods-chart')">
-              ODS 13-14 (Clima, Vida Água)
-            </button>
-            <button class="tab-btn ods-tab" onclick="changeOdsChart('world-position', 'group8', 'world-ods-chart')">
-              ODS 15-16 (Vida Terra, Paz)
-            </button>
-            <button class="tab-btn ods-tab" onclick="changeOdsChart('world-position', 'group9', 'world-ods-chart')">
-              ODS 17 (Parcerias)
-            </button>
+          <div class="ods-seletor" id="ods-seletor" role="group" aria-label="Escolha o ODS"></div>
+          <div class="ods-atual" id="ods-atual" aria-live="polite"></div>
+          <div class="row g-3">
+            <div class="col-lg-4">
+              <h5 class="chart-subtitle">Posição no Brasil</h5>
+              <div id="national-ods-chart"></div>
+            </div>
+            <div class="col-lg-4">
+              <h5 class="chart-subtitle">Posição no Mundo</h5>
+              <div id="world-ods-chart"></div>
+            </div>
+            <div class="col-lg-4">
+              <h5 class="chart-subtitle">Pontuação (0 a 100)</h5>
+              <div id="score-ods-chart"></div>
+            </div>
           </div>
-          <div id="world-ods-chart"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Pontuação Mundial por ODS -->
-    <div class="row mb-5">
-      <div class="col-12">
-        <div class="chart-container">
-          <h4 class="chart-title">Pontuação Mundial por ODS</h4>
-          <div class="chart-tabs mb-3">
-            <button class="tab-btn ods-tab active" onclick="changeOdsChart('score', 'group1', 'score-ods-chart')">
-              ODS 1-2 (Pobreza, Fome)
-            </button>
-            <button class="tab-btn ods-tab" onclick="changeOdsChart('score', 'group2', 'score-ods-chart')">
-              ODS 3-4 (Saúde, Educação)
-            </button>
-            <button class="tab-btn ods-tab" onclick="changeOdsChart('score', 'group3', 'score-ods-chart')">
-              ODS 5-6 (Igualdade, Água)
-            </button>
-            <button class="tab-btn ods-tab" onclick="changeOdsChart('score', 'group4', 'score-ods-chart')">
-              ODS 7-8 (Energia, Trabalho)
-            </button>
-            <button class="tab-btn ods-tab" onclick="changeOdsChart('score', 'group5', 'score-ods-chart')">
-              ODS 9-10 (Indústria, Igualdade)
-            </button>
-            <button class="tab-btn ods-tab" onclick="changeOdsChart('score', 'group6', 'score-ods-chart')">
-              ODS 11-12 (Cidades, Consumo)
-            </button>
-            <button class="tab-btn ods-tab" onclick="changeOdsChart('score', 'group7', 'score-ods-chart')">
-              ODS 13-14 (Clima, Vida Água)
-            </button>
-            <button class="tab-btn ods-tab" onclick="changeOdsChart('score', 'group8', 'score-ods-chart')">
-              ODS 15-16 (Vida Terra, Paz)
-            </button>
-            <button class="tab-btn ods-tab" onclick="changeOdsChart('score', 'group9', 'score-ods-chart')">
-              ODS 17 (Parcerias)
-            </button>
-          </div>
-          <div id="score-ods-chart"></div>
         </div>
       </div>
     </div>
@@ -1099,783 +610,334 @@
         1100: "1001+"
       },
 
-      // ALTERADO: Grupos de ODS (9 grupos: 8 com 2 ODS, 1 com 1 ODS)
-      odsGroups: {
-        group1: ['ods1', 'ods2'],     // ODS 1-2
-        group2: ['ods3', 'ods4'],     // ODS 3-4
-        group3: ['ods5', 'ods6'],     // ODS 5-6
-        group4: ['ods7', 'ods8'],     // ODS 7-8
-        group5: ['ods9', 'ods10'],    // ODS 9-10
-        group6: ['ods11', 'ods12'],   // ODS 11-12
-        group7: ['ods13', 'ods14'],   // ODS 13-14
-        group8: ['ods15', 'ods16'],   // ODS 15-16
-        group9: ['ods17']             // ODS 17 (apenas 1)
-      },
-
-      // Labels ODS completas para legenda
-      odsLabels: {
-        ods1: 'ODS 1: Erradicação da pobreza',
-        ods2: 'ODS 2: Fome zero e agricultura sustentável      ',
-        ods3: 'ODS 3: Saúde e bem-estar',
-        ods4: 'ODS 4: Educação de qualidade',
-        ods5: 'ODS 5: Igualdade de gênero',
-        ods6: 'ODS 6: Água potável e saneamento',
-        ods7: 'ODS 7: Energia limpa e acessível',
-        ods8: 'ODS 8: Trabalho decente e crescimento econômico',
-        ods9: 'ODS 9: Indústria, inovação e infraestrutura',
-        ods10: 'ODS 10: Redução de desigualdades',
-        ods11: 'ODS 11: Cidades e comunidades sustentáveis',
-        ods12: 'ODS 12: Consumo e produção responsáveis',
-        ods13: 'ODS 13: Ação contra a mudança global do clima',
-        ods14: 'ODS 14: Vida na água',
-        ods15: 'ODS 15: Vida terrestre',
-        ods16: 'ODS 16: Paz, justiça e instituições eficazes',
-        ods17: 'ODS 17: Parcerias e meios de implementação'
-      },
-
-      // Labels curtas para annotations
-      odsShortLabels: {
-        ods1: 'ODS 1',
-        ods2: 'ODS 2',
-        ods3: 'ODS 3',
-        ods4: 'ODS 4',
-        ods5: 'ODS 5',
-        ods6: 'ODS 6',
-        ods7: 'ODS 7',
-        ods8: 'ODS 8',
-        ods9: 'ODS 9',
-        ods10: 'ODS 10',
-        ods11: 'ODS 11',
-        ods12: 'ODS 12',
-        ods13: 'ODS 13',
-        ods14: 'ODS 14',
-        ods15: 'ODS 15',
-        ods16: 'ODS 16',
-        ods17: 'ODS 17'
-      }
+      // Objetivos: nome, ícone e cor oficial de cada ODS
+      ods: [
+        { id: 'ods1', numero: 1, nome: 'Erradicação da pobreza', icone: 'fa-hand-holding-heart', cor: '#E5243B' },
+        { id: 'ods2', numero: 2, nome: 'Fome zero e agricultura sustentável', icone: 'fa-seedling', cor: '#DDA63A' },
+        { id: 'ods3', numero: 3, nome: 'Saúde e bem-estar', icone: 'fa-heartbeat', cor: '#4C9F38' },
+        { id: 'ods4', numero: 4, nome: 'Educação de qualidade', icone: 'fa-graduation-cap', cor: '#C5192D' },
+        { id: 'ods5', numero: 5, nome: 'Igualdade de gênero', icone: 'fa-venus-mars', cor: '#FF3A21' },
+        { id: 'ods6', numero: 6, nome: 'Água potável e saneamento', icone: 'fa-tint', cor: '#26BDE2' },
+        { id: 'ods7', numero: 7, nome: 'Energia limpa e acessível', icone: 'fa-bolt', cor: '#FCC30B' },
+        { id: 'ods8', numero: 8, nome: 'Trabalho decente e crescimento econômico', icone: 'fa-briefcase', cor: '#A21942' },
+        { id: 'ods9', numero: 9, nome: 'Indústria, inovação e infraestrutura', icone: 'fa-industry', cor: '#FD6925' },
+        { id: 'ods10', numero: 10, nome: 'Redução de desigualdades', icone: 'fa-balance-scale', cor: '#DD1367' },
+        { id: 'ods11', numero: 11, nome: 'Cidades e comunidades sustentáveis', icone: 'fa-city', cor: '#FD9D24' },
+        { id: 'ods12', numero: 12, nome: 'Consumo e produção responsáveis', icone: 'fa-recycle', cor: '#BF8B2E' },
+        { id: 'ods13', numero: 13, nome: 'Ação contra a mudança global do clima', icone: 'fa-temperature-high', cor: '#3F7E44' },
+        { id: 'ods14', numero: 14, nome: 'Vida na água', icone: 'fa-water', cor: '#0A97D9' },
+        { id: 'ods15', numero: 15, nome: 'Vida terrestre', icone: 'fa-tree', cor: '#56C02B' },
+        { id: 'ods16', numero: 16, nome: 'Paz, justiça e instituições eficazes', icone: 'fa-balance-scale-left', cor: '#00689D' },
+        { id: 'ods17', numero: 17, nome: 'Parcerias e meios de implementação', icone: 'fa-handshake', cor: '#19486A' }
+      ]
     };
 
-    // Cores
+    // Uma cor por recorte, igual nos cards e nos gráficos
     const colors = {
-      blue: '#3B82F6',
-      green: '#10B981',
-      orange: '#F59E0B',
-      red: '#EF4444',
-      purple: '#8B5CF6',
-      pink: '#EC4899',
-      cyan: '#06D6A0',
-      teal: '#118AB2',
-      indigo: '#6366F1',
-      yellow: '#EAB308',
-      gray: '#9CA3AF',
-      lightBlue: '#93C5FD',
-      lightGreen: '#86EFAC',
-      lightOrange: '#FCD34D',
-      lightRed: '#FCA5A5',
-      lightPurple: '#C4B5FD',
-      lightPink: '#FBCFE8'
+      brasil: '#1D4ED8',
+      mundo: '#6D28D9',
+      federais: '#0D9488',
+      pontuacao: '#A3195B'
     };
+
+    const FONTE = 'Inter, sans-serif';
+    const CINZA = '#6b7280';
+    const LINHA = '#334155'; // linha do nº de universidades
 
     // Configurações do gráfico
     const chartConfig = {
       responsive: true,
       displayModeBar: false,
-      displaylogo: false,
-      modeBarButtonsToRemove: ['lasso2d', 'select2d'],
-      toImageButtonOptions: {
-        format: 'png',
-        filename: 'uff-the-impact',
-        height: 500,
-        width: 1000,
-        scale: 1
-      }
+      displaylogo: false
     };
 
-    // Layout comum
-    const commonLayout = {
-      paper_bgcolor: 'rgba(0,0,0,0)',
-      plot_bgcolor: 'rgba(0,0,0,0)',
-      font: {
-        family: 'Inter, sans-serif',
-        color: '#1f2937'
-      },
-      margin: { t: 40, r: 30, b: 70, l: 60 },
-      hovermode: 'closest',
-      showlegend: true,
-      legend: {
-        orientation: 'h',
-        y: -0.25,
-        x: 0.5,
-        xanchor: 'center',
-        bgcolor: 'rgba(255, 255, 255, 0.9)',
-        bordercolor: 'rgba(0,0,0,0.1)',
-        borderwidth: 1
-      },
-      xaxis: {
-        fixedrange: true,
-        gridcolor: 'rgba(0,0,0,0.03)',
-        showgrid: true,
-        showline: true,
-        linecolor: 'rgba(0,0,0,0.1)',
-        linewidth: 1,
-        tickmode: 'linear',
-        tickformat: 'd',
-        dtick: 1,
-        tickfont: {
-          size: 10,
-          color: '#6b7280'
+    const temValor = v => v !== null && v !== undefined;
+    const numero = v => v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+    const inteiro = v => v.toLocaleString('pt-BR');
+
+    // Layout comum: cada gráfico recebe objetos próprios (o Plotly grava o range de volta neles)
+    function layoutBase(anos, compacto) {
+      const ticks = [];
+      for (let a = anos[0]; a <= anos[anos.length - 1]; a++) ticks.push(a);
+      return {
+        height: compacto ? 320 : 430,
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0)',
+        font: { family: FONTE, color: '#1f2937' },
+        margin: compacto ? { t: 10, r: 10, b: 30, l: 52 } : { t: 10, r: 18, b: 66, l: 62 },
+        hovermode: 'closest',
+        hoverlabel: { bgcolor: 'white', bordercolor: '#c9d8e2', font: { family: FONTE, size: 12, color: '#1f2937' } },
+        showlegend: !compacto,
+        legend: { orientation: 'h', x: 0.5, xanchor: 'center', y: -0.13, yanchor: 'top', font: { size: 12, color: '#374151' } },
+        xaxis: {
+          fixedrange: true,
+          showgrid: false,
+          showline: true,
+          linecolor: '#cbd5e1',
+          tickmode: 'array',
+          tickvals: ticks,
+          tickfont: { size: 11, color: CINZA },
+          range: [anos[0] - 0.5, anos[anos.length - 1] + 0.5]
         },
-        title: {
-          text: 'Ano',
-          font: {
-            size: 11,
-            color: '#6b7280'
-          }
+        yaxis: {
+          fixedrange: true,
+          gridcolor: 'rgba(16,50,74,0.07)',
+          zeroline: false,
+          tickfont: { size: 10, color: CINZA }
         }
-      },
-      yaxis: {
-        fixedrange: true,
-        gridcolor: 'rgba(0,0,0,0.03)',
-        showgrid: true,
-        showline: true,
-        linecolor: 'rgba(0,0,0,0.1)',
-        linewidth: 1,
-        tickfont: {
-          size: 10,
-          color: '#6b7280'
-        },
-        title: {
-          font: {
-            size: 11,
-            color: '#6b7280'
-          }
-        }
+      };
+    }
+
+    // Posição em barras: quanto melhor a colocação, maior a barra. O eixo Y é invertido, com o
+    // 1º lugar no topo, e as barras sobem de uma base logo abaixo da pior posição da série.
+    //   series: [{ nome, valores, cor, rotulos? }]
+    //     valores aceita número, null ou faixa aberta em texto ("151+"): a barra vai até o
+    //     início da faixa e fica hachurada.
+    //     rotulos: texto no lugar da posição (ex.: faixas "1201-1400").
+    //   opcoes.participantes { nome, anos, valores }: linha em faixa própria, acima das barras.
+    //     Tem escala independente e, por isso, os pontos trazem o valor.
+    //   opcoes.passo e opcoes.base: marcas do eixo e base das barras (padrão: automático)
+    //   opcoes.compacto: gráfico menor e sem legenda
+    function graficoPosicao(id, anos, series, opcoes = {}) {
+      const gd = document.getElementById(id);
+      const part = opcoes.participantes;
+      const varias = series.length > 1;
+      const aberta = v => typeof v === 'string';
+      const posicao = v => aberta(v) ? parseInt(v, 10) : v;
+
+      const pior = Math.max(...series.flatMap(s => s.valores).filter(temValor).map(posicao));
+      const passo = opcoes.passo || [1, 2, 5, 10, 20, 50, 100, 200, 500].find(p => pior / p <= 6);
+      let base = (Math.floor(pior / passo) + 1) * passo;
+      if (base - pior < base * 0.08) base += passo;
+      if (opcoes.base) base = opcoes.base;
+      const marcas = [1];
+      for (let m = passo; m <= base; m += passo) {
+        if (m - 1 >= passo * 0.6) marcas.push(m);
       }
-    };
+
+      const topo = part ? 0.7 : 0.91; // altura do 1º lugar no gráfico
+      const textos = []; // rótulos de cada série: na horizontal (faixa em 2 linhas) e na vertical
+      const traces = series.map(s => {
+        const idx = anos.map((_, i) => i).filter(i => temValor(s.valores[i]));
+        const rot = idx.map(i => s.rotulos ? s.rotulos[i] : aberta(s.valores[i]) ? s.valores[i] : s.valores[i] + 'º');
+        const total = i => {
+          const p = part ? part.anos.indexOf(anos[i]) : -1;
+          return p >= 0 ? ` de ${inteiro(part.valores[p])} universidades` : '';
+        };
+        textos.push({
+          h: rot.map(t => `<b>${t.replace('-', '-<br>')}</b>`),
+          v: rot.map(t => `<b>${t}</b>`),
+          letras: Math.max(...rot.map(t => Math.max(...t.split('-').map(p => p.length))))
+        });
+        return {
+          type: 'bar',
+          name: s.nome,
+          x: idx.map(i => anos[i]),
+          base: base,
+          y: idx.map(i => posicao(s.valores[i]) - base),
+          marker: {
+            color: s.cor,
+            pattern: { shape: idx.map(i => aberta(s.valores[i]) ? '/' : ''), solidity: 0.3, size: 6 }
+          },
+          text: textos[textos.length - 1].h,
+          textposition: 'outside',
+          textangle: 0,
+          constraintext: 'none',
+          cliponaxis: false,
+          textfont: { size: varias || s.rotulos ? 11 : 12, color: '#1f2937', family: FONTE },
+          customdata: idx.map((i, k) => rot[k] + total(i)),
+          hovertemplate: `<b>%{x}</b><br>${s.nome}: <b>%{customdata}</b><extra></extra>`
+        };
+      });
+
+      const layout = layoutBase(anos, opcoes.compacto);
+      layout.barmode = 'group';
+      layout.bargap = varias ? 0.2 : 0.35;
+      layout.bargroupgap = varias ? 0.08 : 0;
+      Object.assign(layout.yaxis, {
+        range: [base, base - (base - 1) / topo], // invertido
+        tickmode: 'array',
+        tickvals: marcas,
+        ticktext: marcas.map(m => m + 'º'),
+        title: { text: 'Posição (barra maior = melhor)', font: { size: 11, color: CINZA }, standoff: 8 }
+      });
+
+      if (part) {
+        const min = Math.min(...part.valores);
+        const escala = (Math.max(...part.valores) - min) / 0.11; // a linha ocupa de 80% a 91% da altura
+        layout.yaxis2 = {
+          overlaying: 'y', visible: false, fixedrange: true,
+          range: [min - 0.8 * escala, min + 0.2 * escala]
+        };
+        traces.push({
+          type: 'scatter',
+          mode: 'lines+markers+text',
+          name: part.nome,
+          x: part.anos,
+          y: part.valores,
+          yaxis: 'y2',
+          line: { color: LINHA, width: 2.5 },
+          marker: { color: LINHA, size: 7, line: { color: 'white', width: 1.5 } },
+          text: part.valores.map(inteiro),
+          textposition: 'top center',
+          textfont: { size: 11, color: LINHA, family: FONTE },
+          cliponaxis: false,
+          hovertemplate: `<b>%{x}</b><br>${part.nome}: <b>%{text}</b><extra></extra>`
+        });
+      }
+
+      Plotly.newPlot(gd, traces, layout, chartConfig);
+
+      // Espaço apertado (celular): posição na vertical e rótulos da linha alternados
+      const nBarras = series.length;
+      const ajustar = () => {
+        const eixo = gd._fullLayout.xaxis;
+        const pxPorAno = eixo._length / (eixo.range[1] - eixo.range[0]);
+        const espaco = varias ? pxPorAno * (1 - layout.bargap) / nBarras : pxPorAno;
+        const largura = Math.max(...textos.map(t => t.letras)) * traces[0].textfont.size * 0.6;
+        const angulo = espaco < largura ? -90 : 0;
+        if (gd.data[0].textangle !== angulo) {
+          Plotly.restyle(gd, { textangle: angulo, text: textos.map(t => angulo ? t.v : t.h) }, textos.map((_, i) => i));
+        }
+        if (!part) return;
+        const salto = Math.ceil((Math.max(...part.valores.map(v => inteiro(v).length)) * 6.6 + 3) / pxPorAno);
+        const n = part.valores.length;
+        const rotulos = part.valores.map((v, i) => (n - 1 - i) % salto === 0 ? inteiro(v) : ' '); // espaço: com '' o Plotly não redesenha o rótulo depois
+        if (rotulos.join() !== gd.data[nBarras].text.join()) Plotly.restyle(gd, { text: [rotulos] }, [nBarras]);
+      };
+      if (gd._ajustar) gd.removeListener('plotly_relayout', gd._ajustar);
+      gd._ajustar = ajustar;
+      gd.on('plotly_relayout', ajustar);
+      ajustar();
+    }
+
+    // Pontuação em linha, com o eixo de 0 a 100
+    function graficoPontuacao(id, anos, valores, cor, nome, opcoes = {}) {
+      const layout = layoutBase(anos, opcoes.compacto);
+      Object.assign(layout.yaxis, {
+        range: [0, 100],
+        tickmode: 'array',
+        tickvals: [0, 20, 40, 60, 80, 100]
+      });
+
+      // Um trecho por sequência de anos com dado: a linha e a área não atravessam anos vazios
+      const trechos = [];
+      valores.forEach((v, i) => {
+        if (!temValor(v)) return;
+        if (i === 0 || !temValor(valores[i - 1])) trechos.push([]);
+        trechos[trechos.length - 1].push(i);
+      });
+
+      // Rótulo acima do ponto; abaixo nos vales, para a linha não passar por cima dele
+      const posicaoRotulo = i => {
+        const vizinhos = [valores[i - 1], valores[i + 1]].filter(temValor);
+        const media = vizinhos.reduce((soma, v) => soma + v, 0) / vizinhos.length;
+        return vizinhos.length && media - valores[i] > 1.5 ? 'bottom center' : 'top center';
+      };
+
+      Plotly.newPlot(id, trechos.map((idx, t) => ({
+        type: 'scatter',
+        mode: 'lines+markers+text',
+        name: nome,
+        showlegend: t === 0,
+        x: idx.map(i => anos[i]),
+        y: idx.map(i => valores[i]),
+        line: { color: cor, width: 3 },
+        marker: { color: cor, size: 9, line: { color: 'white', width: 1.5 } },
+        fill: 'tozeroy',
+        fillcolor: cor + '1F',
+        text: idx.map(i => `<b>${numero(valores[i])}</b>`),
+        textposition: idx.map(posicaoRotulo),
+        textfont: { size: 12, color: '#1f2937', family: FONTE },
+        cliponaxis: false,
+        hovertemplate: `<b>%{x}</b><br>${nome}: %{text}<extra></extra>`
+      })), layout, chartConfig);
+    }
+
+    // As posições mundiais estão em data como ponto médio da faixa. O rótulo mostra a faixa
+    // ("401-600") e a barra vai até a melhor posição dela (401).
+    const faixa = v => temValor(v) ? data.worldPositionLabels[v] || String(v) : null;
+    const melhorDaFaixa = v => temValor(v) ? parseInt(faixa(v), 10) : null;
+    const rotuloMundo = v => temValor(v) ? (/^\d+$/.test(faixa(v)) ? faixa(v) + 'º' : faixa(v)) : null;
+
+    function serieMundial(nome, valores, cor) {
+      return { nome, cor, valores: valores.map(melhorDaFaixa), rotulos: valores.map(rotuloMundo) };
+    }
 
     // Inicializar gráficos
     function initCharts() {
-      // 1. Gráfico Posição no Brasil COM PARTICIPANTES
-      // Traço da linha (posição)
-      const brazilPosTrace = {
-        x: data.years,
-        y: data.brazilPosition,
-        type: 'scatter',
-        mode: 'lines+markers+text',
-        name: 'Posição da UFF  ',
-        line: {
-          color: colors.blue,
-          width: 4,
-          shape: 'spline'
-        },
-        marker: {
-          color: colors.blue,
-          size: 10,
-          line: {
-            color: 'white',
-            width: 2
-          }
-        },
-        text: data.brazilPosition.map(v => `${v}`),
-        textposition: 'bottom center',
-        textfont: {
-          size: 8,
-          color: colors.purple,
-          family: 'Inter, sans-serif',
-          weight: 'bold'
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Posição no Brasil:</b> %{y}º<extra></extra>',
-        yaxis: 'y1'
-      };
+      graficoPosicao('brazil-position-chart', data.years, [
+        { nome: 'Posição no Brasil', valores: data.brazilPosition, cor: colors.brasil }
+      ], { participantes: { nome: 'Universidades brasileiras', anos: data.years, valores: data.brazilParticipants } });
 
-      // Traço das barras (participantes brasileiros) - com números em cima
-      const brazilPartTrace = {
-        x: data.years,
-        y: data.brazilParticipants,
-        type: 'bar',
-        name: 'Universidades Brasileiras  ',
-        text: data.brazilParticipants.map(v => v.toString()),
-        textposition: 'outside',
-        textfont: {
-          size: 10,
-          color: colors.blue
-        },
-        marker: {
-          color: colors.lightBlue,
-          opacity: 0.4,
-          line: {
-            color: colors.blue,
-            width: 1
-          }
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Universidades Brasileiras:</b> %{y}<extra></extra>',
-        yaxis: 'y2'
-      };
+      graficoPosicao('world-position-chart', data.years, [
+        serieMundial('Posição no mundo', data.worldPosition, colors.mundo)
+      ], { passo: 200, participantes: { nome: 'Nº de universidades', anos: data.years, valores: data.worldParticipants } });
 
-      // Layout para gráfico combinado
-      const brazilLayout = {
-        ...commonLayout,
-        title: '',
-        yaxis: {
-          ...commonLayout.yaxis,
-          autorange: 'reversed',
-          title: 'Posição da UFF (menor = melhor)',
-          tickformat: 'd',
-          nticks: 5,
-          separatethousands: true,
-          side: 'left',
-          showgrid: false,
-          fixedrange: true,
-        },
-        yaxis2: {
-          fixedrange: true,
-          overlaying: 'y',
-          side: 'right',
-          tickformat: 'd',
-          nticks: 5,
-          gridcolor: 'rgba(0,0,0,0.03)',
-          showgrid: true,
-          linecolor: 'rgba(0,0,0,0.1)',
-          linewidth: 1,
-          tickfont: {
-            size: 10,
-            //color: colors.green
-          },
-          title: {
-            text: 'Nº de participantes (Brasil)',
-            font: {
-              //size: 11,
-              //color: colors.b
-            }
-          }
-        },
-        xaxis: {
-          ...commonLayout.xaxis,
-          range: [2019.5, 2025.5],
-           fixedrange: true
-        },
-        legend: {
-          ...commonLayout.legend,
-          y: -0.3
-        },
-        margin: {
-          ...commonLayout.margin,
-          r: 80,
-          t: 40,
-          b: 80
-        },
-        annotations: []
-      };
+      graficoPosicao('federais-position-chart', data.years, [
+        { nome: 'Posição entre as federais', valores: data.federaisPosition, cor: colors.federais }
+      ]);
 
-      Plotly.newPlot('brazil-position-chart', [brazilPosTrace, brazilPartTrace], brazilLayout, chartConfig);
+      graficoPontuacao('overall-score-chart', data.years, data.overallScore, colors.pontuacao, 'Pontuação geral');
 
-      // 2. Gráfico Posição no Mundo COM PARTICIPANTES MUNDIAIS
-      // Traço da linha (posição)
-      const worldPosTrace = {
-        x: data.years,
-        y: data.worldPosition,
-        type: 'scatter',
-        mode: 'lines+markers+text',
-        name: 'Posição Mundial  ',
-        line: {
-          color: colors.orange,
-          width: 4,
-          shape: 'spline'
-        },
-        marker: {
-          color: colors.orange,
-          size: 10,
-          line: {
-            color: 'white',
-            width: 2
-          }
-        },
-        text: data.worldPosition.map(v => data.worldPositionLabels[v] || v.toString()),
-        textposition: 'bottom center',
-        textfont: {
-          size: 7,
-          color: colors.red,
-          family: 'Inter, sans-serif',
-          weight: 'bold'
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Posição Mundial:</b> %{y}<extra></extra>',
-        yaxis: 'y1'
-      };
-
-      // Traço das barras (participantes mundiais) - com números em cima
-      const worldPartTrace = {
-        x: data.years,
-        y: data.worldParticipants,
-        type: 'bar',
-        name: 'Total de Universidades  ',
-        text: data.worldParticipants.map(v => v.toString()),
-        textposition: 'outside',
-        textfont: {
-          size: 10,
-          color: colors.orange
-        },
-        marker: {
-          color: colors.lightOrange,
-          opacity: 0.4,
-          line: {
-            color: colors.orange,
-            width: 1
-          }
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Total de Universidades:</b> %{y}<extra></extra>',
-        yaxis: 'y2'
-      };
-
-      // Layout para gráfico combinado
-      const worldLayout = {
-        ...commonLayout,
-        title: '',
-        yaxis: {
-          ...commonLayout.yaxis,
-          autorange: 'reversed',
-          title: 'Posição da UFF (menor = melhor)',
-          tickformat: 'd',
-          nticks: 5,
-          separatethousands: true,
-          side: 'left',
-          showgrid: false,
-          fixedrange: true,
-        },
-        yaxis2: {
-          fixedrange: true,
-          overlaying: 'y',
-          side: 'right',
-          tickformat: 'd',
-          nticks: 5,
-          gridcolor: 'rgba(0,0,0,0.03)',
-          showgrid: true,
-          linecolor: 'rgba(0,0,0,0.1)',
-          linewidth: 1,
-          tickfont: {
-            size: 10,
-            //color: colors.orange
-          },
-          title: {
-            text: 'Nº total de participantes',
-            font: {
-              //size: 11,
-              //color: colors.orange
-            }
-          }
-        },
-        xaxis: {
-          ...commonLayout.xaxis,
-          range: [2019.5, 2025.5],
-          fixedrange: true,
-        },
-        legend: {
-          ...commonLayout.legend,
-          y: -0.3
-        },
-        margin: {
-          ...commonLayout.margin,
-          r: 80,
-          t: 40,
-          b: 80
-        },
-        annotations: []
-      };
-
-      Plotly.newPlot('world-position-chart', [worldPosTrace, worldPartTrace], worldLayout, chartConfig);
-
-      // 3. Gráfico Posição entre Federais
-      const federaisTrace = {
-        x: data.years,
-        y: data.federaisPosition,
-        type: 'scatter',
-        mode: 'lines+markers+text',
-        name: 'Entre as Federais  ',
-        line: {
-          color: colors.orange,
-          width: 4,
-          shape: 'spline'
-        },
-        marker: {
-          color: colors.orange,
-          size: 10,
-          line: {
-            color: 'white',
-            width: 2
-          }
-        },
-        text: data.federaisPosition.map(v => `${v}`),
-        textposition: 'bottom center',
-        textfont: {
-          size: 8,
-          color: colors.red,
-          family: 'Inter, sans-serif',
-          weight: 'bold'
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Posição entre Federais:</b> %{y}º<extra></extra>'
-      };
-
-      Plotly.newPlot('federais-position-chart', [federaisTrace], {
-        ...commonLayout,
-        yaxis: {
-          ...commonLayout.yaxis,
-          autorange: 'reversed',
-          title: 'Posição (menor = melhor)',
-          tickformat: 'd',
-          nticks: 5
-        },
-        title: '',
-        margin: {
-          ...commonLayout.margin,
-          t: 40,
-          b: 80
-        },
-        annotations: []
-      }, chartConfig);
-
-      // 4. Gráfico Pontuação Geral
-      const scoreTrace = {
-        x: data.years,
-        y: data.overallScore,
-        type: 'scatter',
-        mode: 'lines+markers+text',
-        name: 'Pontuação Geral  ',
-        line: {
-          color: colors.blue,
-          width: 4,
-          shape: 'spline'
-        },
-        marker: {
-          color: colors.blue,
-          size: 10,
-          line: {
-            color: 'white',
-            width: 2
-          }
-        },
-        text: data.overallScore.map(v => v.toFixed(1)),
-        textposition: 'bottom center',
-        textfont: {
-          size: 8,
-          color: colors.purple,
-          family: 'Inter, sans-serif',
-          weight: 'bold'
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Pontuação Geral:</b> %{y}<extra></extra>'
-      };
-
-      Plotly.newPlot('overall-score-chart', [scoreTrace], {
-        ...commonLayout,
-        yaxis: {
-          ...commonLayout.yaxis,
-          title: 'Pontuação',
-          range: [55, 80],
-          tickformat: '.1f'
-        },
-        title: '',
-        margin: {
-          ...commonLayout.margin,
-          t: 40,
-          b: 80
-        },
-        annotations: []
-      }, chartConfig);
-
-      // 5. Inicializar gráficos ODS com os novos grupos
-      changeOdsChart('national-position', 'group1', 'national-ods-chart');
-      changeOdsChart('world-position', 'group1', 'world-ods-chart');
-      changeOdsChart('score', 'group1', 'score-ods-chart');
+      montarOds();
+      mostrarOds('ods1');
     }
 
-    // Função para criar gráfico de ODS
-    function createOdsChart(metric, group, chartId) {
-      const years = data.years;
-      const odsList = data.odsGroups[group];
-      let traces = [];
-      let yAxisTitle = '';
-      let layoutOptions = {};
-
-      // Cores para os ODS (2 cores diferentes para 2 ODS)
-      const colorsList = [colors.blue, colors.green, colors.orange];
-
-      if (metric === 'national-position') {
-        yAxisTitle = 'Posição no Brasil (menor = melhor)';
-        layoutOptions = {
-          yaxis: {
-            ...commonLayout.yaxis,
-            autorange: 'reversed',
-            title: yAxisTitle,
-            tickformat: 'd',
-            range: [0, 50]
-          }
-        };
-
-      } else if (metric === 'world-position') {
-        yAxisTitle = 'Posição Mundial (menor = melhor)';
-        layoutOptions = {
-          yaxis: {
-            ...commonLayout.yaxis,
-            autorange: 'reversed',
-            title: yAxisTitle,
-            tickformat: 'd',
-            range: [0, 1200]
-          }
-        };
-
-      } else if (metric === 'score') {
-        yAxisTitle = 'Pontuação';
-        layoutOptions = {
-          yaxis: {
-            ...commonLayout.yaxis,
-            title: yAxisTitle,
-            tickformat: '.1f',
-            range: [0, 100]
-          }
-        };
-      }
-
-      // Criar traços para cada ODS (2 ODS por grupo, exceto último com 1)
-      odsList.forEach((ods, index) => {
-        let odsData;
-        let label = data.odsLabels[ods];
-
-        if (metric === 'national-position') {
-          odsData = data.odsNationalPosition[ods];
-        } else if (metric === 'world-position') {
-          odsData = data.odsWorldPosition[ods];
-        } else if (metric === 'score') {
-          odsData = data.odsScore[ods];
-        }
-
-        // Preparar texto para exibir
-        let textArray = odsData.map((value, idx) => {
-          if (value === null) return '';
-
-          if (metric === 'world-position') {
-            return data.worldPositionLabels[value] || value.toString();
-          } else if (metric === 'national-position') {
-            return `${value}`;
-          } else if (metric === 'score') {
-            return value.toFixed(1);
-          }
-          return '';
-        });
-
-        traces.push({
-          x: years,
-          y: odsData,
-          type: 'scatter',
-          mode: 'lines+markers+text',
-          name: label,
-          text: textArray,
-          textposition: 'bottom center',
-          textfont: {
-            size: 8,
-            color: colorsList[index % colorsList.length],
-            family: 'Inter, sans-serif',
-            weight: 'bold'
-          },
-          line: {
-            color: colorsList[index % colorsList.length],
-            width: 3,
-            shape: 'spline',
-            dash: odsData.includes(null) ? 'dash' : 'solid'
-          },
-          marker: {
-            color: colorsList[index % colorsList.length],
-            size: 8,
-            line: {
-              color: 'white',
-              width: 1
-            }
-          },
-          connectgaps: false,
-          hovertemplate: `<b>${label}:</b> %{y}<br><b>Ano:</b> %{x}<extra></extra>`
-        });
-      });
-
-      // Layout final
-      const finalLayout = {
-        ...commonLayout,
-        ...layoutOptions,
-        title: '',
-        margin: {
-          ...commonLayout.margin,
-          b: 80,
-          t: 40
-        }
-      };
-
-      Plotly.newPlot(chartId, traces, finalLayout, chartConfig);
+    // Texto escuro sobre as cores claras dos ODS (amarelo, laranja, azul-claro...)
+    function corDoTexto(hex) {
+      const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+      return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? '#1f2937' : '#ffffff';
     }
 
-    // Função para trocar o gráfico ODS
-    function changeOdsChart(metric, group, chartId) {
-      // Atualizar botões da aba ativa
-      const tabButtons = document.querySelectorAll(`[onclick*="${chartId}"]`);
-      tabButtons.forEach(btn => {
-        if (btn.onclick.toString().includes(group)) {
-          btn.classList.add('active');
-        } else {
-          btn.classList.remove('active');
-        }
-      });
+    // Cards e botões dos 17 ODS, a partir de data.ods
+    function montarOds() {
+      const ultimo = data.years.length - 1;
+      document.getElementById('ods-cards').innerHTML = data.ods.map(o => `
+        <div class="indicator-card ods-card" style="--c: ${o.cor}">
+          <div class="card-body">
+            <div class="card-icon"><i class="fas ${o.icone}"></i></div>
+            <div class="ods-numero">ODS ${o.numero}</div>
+            <div class="ods-nome">${o.nome}</div>
+            <div class="indicator-value">${data.odsNationalPosition[o.id][ultimo]}º</div>
+            <p class="card-subtitle">no Brasil</p>
+          </div>
+        </div>`).join('');
 
-      // Criar o gráfico
-      createOdsChart(metric, group, chartId);
+      document.getElementById('ods-seletor').innerHTML = data.ods.map(o => `
+        <button type="button" class="ods-btn" data-ods="${o.id}" title="ODS ${o.numero}: ${o.nome}"
+          aria-label="ODS ${o.numero}: ${o.nome}" style="--c: ${o.cor}; --texto: ${corDoTexto(o.cor)}">${o.numero}</button>`).join('');
+      document.querySelectorAll('.ods-btn').forEach(btn => {
+        btn.addEventListener('click', () => mostrarOds(btn.dataset.ods));
+      });
+    }
+
+    // Mostra a evolução de um ODS. Os eixos são os mesmos para todos, para permitir a comparação.
+    function mostrarOds(id) {
+      const o = data.ods.find(item => item.id === id);
+      document.querySelectorAll('.ods-btn').forEach(btn => {
+        const ativo = btn.dataset.ods === id;
+        btn.classList.toggle('active', ativo);
+        btn.setAttribute('aria-pressed', ativo);
+      });
+      const titulo = document.getElementById('ods-atual');
+      titulo.style.setProperty('--c', o.cor);
+      titulo.innerHTML = `<i class="fas ${o.icone}"></i><span>ODS ${o.numero}: ${o.nome}</span>`;
+
+      graficoPosicao('national-ods-chart', data.years, [
+        { nome: 'Posição no Brasil', valores: data.odsNationalPosition[id], cor: o.cor }
+      ], { compacto: true, passo: 10, base: 50 });
+      graficoPosicao('world-ods-chart', data.years, [
+        serieMundial('Posição no mundo', data.odsWorldPosition[id], o.cor)
+      ], { compacto: true, passo: 200, base: 1200 });
+      graficoPontuacao('score-ods-chart', data.years, data.odsScore[id], o.cor, 'Pontuação', { compacto: true });
     }
 
     // Inicializar
     document.addEventListener('DOMContentLoaded', function () {
       initCharts();
     });
-  </script>
-
-  <!-- ===== Séries temporais responsivas: botão por gráfico (celular: desde 2021) ===== -->
-  <style>
-    .ts-toggle-wrap {
-      display: none; /* aparece apenas no celular (ver media query) */
-      text-align: center;
-      margin-top: 8px;
-    }
-    .ts-chart-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      border-radius: 50px;
-      background: #fff;
-      color: #374151;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.74rem;
-      font-weight: 600;
-      line-height: 1;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.10);
-      cursor: pointer;
-    }
-    .ts-chart-toggle:active { transform: scale(0.96); }
-    @media (max-width: 767.98px) {
-      .ts-toggle-wrap { display: block; }
-    }
-  </style>
-
-  <script>
-    // No celular cada gráfico de série temporal abre a partir de 2021;
-    // um botão no próprio card alterna aquele gráfico para a série completa.
-    // No desktop os gráficos ficam completos e o botão fica oculto.
-    // Não altera os dados — apenas a janela visível do eixo X (Plotly.relayout).
-    (function () {
-      const START_YEAR = 2021;
-      const MOBILE_MAX = 768; // px (breakpoint md do Bootstrap)
-
-      const isMobile = () => window.innerWidth < MOBILE_MAX;
-      const graphs = () => Array.from(document.querySelectorAll('.js-plotly-plot'));
-
-      // Considera "ano" um eixo X numérico entre 2000 e 2035.
-      function isYearArray(x) {
-        return Array.isArray(x) && x.length > 0 &&
-          x.every(v => typeof v === 'number' && isFinite(v) && v >= 2000 && v <= 2035);
-      }
-
-      // Aplica a janela do eixo X de um gráfico e atualiza o rótulo do botão.
-      function render(gd, compact) {
-        const upd = compact
-          ? { 'xaxis.range': [START_YEAR - 0.5, gd._tsMaxYear + 0.5] }
-          : (gd._tsFullRange
-              ? { 'xaxis.range': gd._tsFullRange.slice() }
-              : { 'xaxis.autorange': true });
-        Plotly.relayout(gd, upd);
-        const btn = gd._tsBtn;
-        if (btn) {
-          btn.querySelector('span').textContent = compact ? 'Completo' : 'Desde 2021';
-          btn.querySelector('i').className = compact
-            ? 'fa-solid fa-expand'
-            : 'fa-solid fa-compress';
-          btn.setAttribute('aria-pressed', compact ? 'false' : 'true');
-        }
-      }
-
-      // Lê o range "cheio" original do gráfico (por gráfico, não compartilhado).
-      function originalRange(gd) {
-        const fl = gd._fullLayout && gd._fullLayout.xaxis && gd._fullLayout.xaxis.range;
-        if (fl && fl.length === 2) return fl.slice();
-        const ul = gd.layout && gd.layout.xaxis && gd.layout.xaxis.range;
-        if (ul && ul.length === 2) return ul.slice();
-        return null; // sem range conhecido -> autorange
-      }
-
-      function buildButton(gd) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'ts-chart-toggle';
-        btn.innerHTML = '<i class="fa-solid fa-expand"></i><span>Completo</span>';
-        btn.addEventListener('click', () => {
-          gd._tsManual = true;
-          gd._tsCompact = !gd._tsCompact;
-          render(gd, gd._tsCompact);
-        });
-        const wrap = document.createElement('div');
-        wrap.className = 'ts-toggle-wrap';
-        wrap.appendChild(btn);
-        gd.parentNode.insertBefore(wrap, gd.nextSibling);
-        gd._tsBtn = btn;
-      }
-
-      function setup() {
-        const gs = graphs();
-        if (gs.length === 0) { setTimeout(setup, 120); return; }
-
-        // PASSADA 1 — detecta eixo de anos e captura o range original de TODOS
-        // os gráficos antes de mexer em qualquer um (evita ler um range já
-        // compactado quando os layouts compartilham o mesmo objeto xaxis).
-        gs.forEach(gd => {
-          if (gd._tsIndexed) return;
-          gd._tsIndexed = true;
-          let minYear = Infinity, maxYear = -Infinity, hasYear = false;
-          (gd.data || []).forEach(tr => {
-            if (isYearArray(tr.x)) {
-              hasYear = true;
-              minYear = Math.min(minYear, Math.min.apply(null, tr.x));
-              maxYear = Math.max(maxYear, Math.max.apply(null, tr.x));
-            }
-          });
-          // Só faz sentido compactar se a série tem dados ANTES de 2021.
-          // Gráficos que já começam em 2021+ ficam como estão (sem botão).
-          if (!hasYear || minYear >= START_YEAR) return;
-          gd._tsYear = true;
-          gd._tsMaxYear = maxYear;
-          gd._tsFullRange = originalRange(gd);
-        });
-
-        // PASSADA 2 — cria o botão e aplica o estado inicial.
-        gs.forEach(gd => {
-          if (!gd._tsYear || gd._tsBtn) return;
-          gd._tsManual = false;
-          gd._tsCompact = isMobile();
-          buildButton(gd);
-          render(gd, gd._tsCompact);
-        });
-
-        window.addEventListener('resize', () => {
-          graphs().forEach(gd => {
-            if (!gd._tsBtn) return; // só os de série temporal
-            if (!isMobile()) {
-              render(gd, false); // desktop sempre completo
-            } else {
-              if (!gd._tsManual) gd._tsCompact = true;
-              render(gd, gd._tsCompact);
-            }
-          });
-        });
-      }
-
-      // Roda depois do initCharts() já existente no arquivo.
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => setTimeout(setup, 60));
-      } else {
-        setTimeout(setup, 60);
-      }
-    })();
   </script>
 
   <!-- Bootstrap JS -->

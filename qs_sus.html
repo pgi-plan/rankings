@@ -236,7 +236,7 @@
 
       <div class="col-lg-6">
         <div class="chart-container">
-          <h4 class="chart-title">Posição mundial</h4>
+          <h4 class="chart-title">Posição mundial e nº de participantes</h4>
           <div id="chart-world"></div>
         </div>
       </div>
@@ -250,14 +250,14 @@
 
       <div class="col-lg-6">
         <div class="chart-container">
-          <h4 class="chart-title">Posição no Brasil e entre as federais</h4>
+          <h4 class="chart-title">Posição no Brasil, entre as federais e nº de participantes</h4>
           <div id="chart-brazil"></div>
         </div>
       </div>
 
       <div class="col-lg-6">
         <div class="chart-container">
-          <h4 class="chart-title">Posição nas Américas</h4>
+          <h4 class="chart-title">Posição nas Américas e nº de participantes</h4>
           <div id="chart-americas"></div>
         </div>
       </div>
@@ -310,7 +310,6 @@
           </div>
           <div id="chart-bars"></div>
         </div>
-      </div>
       </div>
     </div>
 
@@ -569,12 +568,12 @@
       const P = data.position, N = data.participants, R = data.regional;
       const k = R.years.length - 1;
       const cards = [
-        { icon: 'fa-earth-americas', title: 'Posição mundial', value: ord(P.world[LAST]), sub: `de ${fmtInt(N.world[LAST])} instituições`, c: '#14532d' },
-        { icon: 'fa-globe', title: 'Posição nas Américas', value: ord(P.americas[LAST]), sub: `de ${fmtInt(N.americas[LAST])} instituições`, c: '#0f766e' },
-        { icon: 'fa-map-location-dot', title: R.names[k], value: ord(data.rankRegional.overall[k]), sub: `de ${fmtInt(R.n[k])} instituições`, c: '#15803d' },
-        { icon: 'fa-flag', title: 'Posição no Brasil', value: ord(P.brazil[LAST]), sub: `de ${fmtInt(N.brazil[LAST])} instituições`, c: '#4d7c0f' },
-        { icon: 'fa-building-columns', title: 'Entre as federais', value: ord(P.federais[LAST]), sub: 'universidades federais', c: '#059669' },
-        { icon: 'fa-star', title: 'Pontuação geral', value: fmt1(data.scores.overall[LAST]), sub: 'de 100 pontos', c: '#166534' }
+        { icon: 'fa-earth-americas', title: 'Posição mundial', value: ord(P.world[LAST]), sub: `de ${fmtInt(N.world[LAST])} instituições`, c: colors.world },
+        { icon: 'fa-globe', title: 'Posição nas Américas', value: ord(P.americas[LAST]), sub: `de ${fmtInt(N.americas[LAST])} instituições`, c: colors.americas },
+        { icon: 'fa-map-location-dot', title: R.names[k], value: ord(data.rankRegional.overall[k]), sub: `de ${fmtInt(R.n[k])} instituições`, c: colors.regional },
+        { icon: 'fa-flag', title: 'Posição no Brasil', value: ord(P.brazil[LAST]), sub: `de ${fmtInt(N.brazil[LAST])} instituições`, c: colors.brazil },
+        { icon: 'fa-building-columns', title: 'Entre as federais', value: ord(P.federais[LAST]), sub: 'universidades federais', c: colors.federais },
+        { icon: 'fa-star', title: 'Pontuação geral', value: fmt1(data.scores.overall[LAST]), sub: 'de 100 pontos', c: colors.overall }
       ];
 
       document.getElementById('kpi-cards').innerHTML = cards.map(card => `
@@ -593,44 +592,80 @@
     // =====================================================================
     // 2. POSIÇÃO
     // =====================================================================
-    function positionYAxis(title, extra = {}) {
-      return axis(Object.assign({ autorange: 'reversed', title: { text: title, font: { size: 11, color: colors.tick } }, nticks: 5, tickformat: 'd', separatethousands: true }, extra));
+    // Escala das posições: 1º lugar em uma ponta e base logo além da pior posição da série,
+    // para que a melhor colocação tenha sempre a maior barra.
+    function rankScale(values, maxTicks) {
+      const worst = Math.max(...values);
+      const step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500].find(p => worst / p <= maxTicks);
+      let base = (Math.floor(worst / step) + 1) * step;
+      if (base - worst < base * 0.08) base += step;
+      const ticks = [1];
+      for (let t = step; t <= base; t += step) if (t - 1 >= step * 0.6) ticks.push(t);
+      return { base, ticks };
     }
 
-    // Barras de participantes (eixo da direita), desenhadas atrás da linha de posição
-    function participantsBar(n, color, label) {
-      return {
-        x: Y, y: n, yaxis: 'y2', type: 'bar', name: label,
-        marker: { color: hexToRgba(color, 0.14), line: { color: hexToRgba(color, 0.35), width: 1 } },
-        width: 0.5,
-        text: n.map(fmtInt), textposition: 'inside', insidetextanchor: 'start', textangle: 0,
-        textfont: { size: isMobile() ? 9 : 10, color: '#6b7280', family: 'Inter, sans-serif' },
-        hovertemplate: `<b>%{x}</b><br>${label}: <b>%{y:,}</b><extra></extra>`
-      };
-    }
+    // Posição em barras e nº de participantes em linha. A linha fica em faixa própria, acima das
+    // barras: tem escala independente e, por isso, todos os pontos trazem o valor.
+    // series: [{ name, color, rank, n? }] · participants: { name, n }
+    function renderRank(id, series, participants) {
+      const { base, ticks } = rankScale(series.flatMap(s => s.rank), 5);
+      const m = isMobile();
+      const traces = series.map(s => ({
+        type: 'bar',
+        name: s.name,
+        x: Y,
+        base: base,
+        y: s.rank.map(v => v - base),
+        marker: { color: s.color },
+        text: s.rank.map(v => `<b>${ord(v)}</b>`),
+        textposition: 'outside',
+        textangle: 0,
+        constraintext: 'none',
+        textfont: { size: m ? 12 : 14, color: '#1f2937', family: 'Inter, sans-serif' },
+        customdata: s.rank.map((v, i) => ord(v) + (s.n ? ` de ${fmtInt(s.n[i])} instituições` : '')),
+        hovertemplate: `<b>%{x}</b><br>${s.name}: <b>%{customdata}</b><extra></extra>`
+      }));
+      const several = series.length > 1;
 
-    function participantsAxis(n) {
-      return axis({
-        overlaying: 'y', side: 'right', showgrid: false, showline: false,
-        range: [0, Math.max(...n) * 1.7], nticks: 4, tickformat: ',d',
-        title: { text: 'Nº de participantes', font: { size: 11, color: colors.tick } }
+      const n = participants.n, minN = Math.min(...n);
+      const span = (Math.max(...n) - minN) / 0.11; // a linha ocupa de 80% a 91% da altura
+      const line = '#334155';
+      traces.push({
+        type: 'scatter', mode: 'lines+markers+text',
+        name: participants.name,
+        x: Y, y: n, yaxis: 'y2',
+        line: { color: line, width: 2.5 },
+        marker: { color: line, size: 8, line: { color: 'white', width: 1.5 } },
+        text: n.map(fmtInt),
+        textposition: 'top center',
+        textfont: { size: m ? 11 : 12, color: line, family: 'Inter, sans-serif' },
+        cliponaxis: false,
+        hovertemplate: `<b>%{x}</b><br>${participants.name}: <b>%{text}</b><extra></extra>`
       });
+
+      Plotly.newPlot(id, traces, baseLayout({
+        height: 420,
+        barmode: 'group',
+        bargap: several ? 0.25 : 0.45,
+        bargroupgap: 0.08,
+        showlegend: true,
+        legend: { orientation: 'h', y: -0.12, x: 0.5, xanchor: 'center', font: { size: 11 } },
+        margin: { t: 10, r: 15, b: 62, l: 58 },
+        xaxis: Object.assign(yearAxis(null), { range: [Y[0] - 0.5, Y[LAST] + 0.5], tickfont: { size: 12, color: '#374151' } }),
+        yaxis: axis({
+          range: [base, base - (base - 1) / 0.7], // invertido: 1º lugar a 70% da altura, abaixo da linha
+          showline: false,
+          tickmode: 'array', tickvals: ticks, ticktext: ticks.map(ord),
+          title: { text: 'Posição (barra maior = melhor)', font: { size: 11, color: colors.tick }, standoff: 8 }
+        }),
+        yaxis2: { overlaying: 'y', visible: false, fixedrange: true, range: [minN - 0.8 * span, minN + 0.2 * span] }
+      }), chartConfig);
     }
 
     function renderWorld() {
-      const p = data.position.world, n = data.participants.world;
-      const t = lineTrace(p, 'Posição da UFF', colors.world, {
-        text: p.map(ord),
-        customdata: n.map(fmtInt),
-        hovertemplate: '<b>%{x}</b><br>Posição mundial: <b>%{y}º</b><br>de %{customdata} instituições<extra></extra>'
-      });
-      Plotly.newPlot('chart-world', [participantsBar(n, colors.world, 'Nº de participantes'), t], baseLayout({
-        showlegend: true,
-        margin: { t: 20, r: 70, b: 60, l: 60 },
-        xaxis: yearAxis(null),
-        yaxis2: participantsAxis(n),
-        yaxis: positionYAxis('Posição (menor = melhor)', { autorange: false, range: [Math.max(...p) + 40, Math.min(...p) - 50] })
-      }), chartConfig);
+      renderRank('chart-world', [
+        { name: 'Posição mundial', color: colors.world, rank: data.position.world, n: data.participants.world }
+      ], { name: 'Instituições no mundo', n: data.participants.world });
     }
 
     function renderPercentile() {
@@ -655,49 +690,25 @@
       Plotly.newPlot('chart-percentile', traces, baseLayout({
         showlegend: true,
         annotations: pAnn,
-        margin: { t: 20, r: 55, b: 60, l: 60 },
+        height: 420,
+        margin: { t: 20, r: 55, b: 62, l: 60 },
+        legend: { orientation: 'h', y: -0.12, x: 0.5, xanchor: 'center', font: { size: 11 } },
         xaxis: yearAxis(null),
-        yaxis: axis({ autorange: false, range: [50, 0], title: { text: 'Top % (menor = melhor)', font: { size: 11, color: colors.tick } }, ticksuffix: '%', dtick: 10 })
+        yaxis: axis({ autorange: false, range: [50, 0], title: { text: 'Top % (mais alto = melhor)', font: { size: 11, color: colors.tick } }, ticksuffix: '%', dtick: 10 })
       }), chartConfig);
     }
 
     function renderBrazil() {
-      const b = data.position.brazil, f = data.position.federais, n = data.participants.brazil;
-      const traces = [
-        lineTrace(b, 'Brasil', colors.brazil, {
-          text: b.map(ord), textposition: 'bottom center',
-          customdata: n.map(fmtInt),
-          hovertemplate: '<b>%{x}</b><br>No Brasil: <b>%{y}º</b> de %{customdata}<extra></extra>'
-        }),
-        lineTrace(f, 'Entre as federais', colors.federais, {
-          text: f.map(ord), textposition: 'top center',
-          hovertemplate: '<b>%{x}</b><br>Entre as federais: <b>%{y}º</b><extra></extra>'
-        })
-      ];
-      const maxV = Math.max(...b, ...f);
-      Plotly.newPlot('chart-brazil', [participantsBar(n, colors.brazil, 'Participantes no Brasil'), ...traces], baseLayout({
-        showlegend: true,
-        margin: { t: 20, r: 70, b: 60, l: 60 },
-        xaxis: yearAxis(null),
-        yaxis2: participantsAxis(n),
-        yaxis: positionYAxis('Posição (menor = melhor)', { autorange: false, range: [maxV + 1.5, 0.5], dtick: 1 })
-      }), chartConfig);
+      renderRank('chart-brazil', [
+        { name: 'Brasil', color: colors.brazil, rank: data.position.brazil, n: data.participants.brazil },
+        { name: 'Entre as federais', color: colors.federais, rank: data.position.federais }
+      ], { name: 'Instituições no Brasil', n: data.participants.brazil });
     }
 
     function renderAmericas() {
-      const p = data.position.americas, n = data.participants.americas;
-      const t = lineTrace(p, 'Posição da UFF', colors.americas, {
-        text: p.map(ord),
-        customdata: n.map(fmtInt),
-        hovertemplate: '<b>%{x}</b><br>Nas Américas: <b>%{y}º</b><br>de %{customdata} instituições<extra></extra>'
-      });
-      Plotly.newPlot('chart-americas', [participantsBar(n, colors.americas, 'Nº de participantes'), t], baseLayout({
-        showlegend: true,
-        margin: { t: 20, r: 70, b: 60, l: 60 },
-        xaxis: yearAxis(null),
-        yaxis2: participantsAxis(n),
-        yaxis: positionYAxis('Posição (menor = melhor)', { autorange: false, range: [Math.max(...p) + 12, Math.min(...p) - 15] })
-      }), chartConfig);
+      renderRank('chart-americas', [
+        { name: 'Posição nas Américas', color: colors.americas, rank: data.position.americas, n: data.participants.americas }
+      ], { name: 'Instituições nas Américas', n: data.participants.americas });
     }
 
     // =====================================================================
@@ -798,6 +809,8 @@
       const ramp = yearRamp.slice(yearRamp.length - cols.length); // mais recente = mais escuro
       const labels = data.indicators.map(rowLabel);
       const m = isMobile();
+      const allRanks = data.indicators.flatMap(i => R[i.key].map(rankNum)).filter(v => v !== null);
+      const { base, ticks } = rankScale(allRanks, m ? 4 : 7);
 
       // Edição mais recente primeiro (2027, 2026, 2025, 2024); a cor continua presa ao ano
       const order = cols.map((_, c) => c).reverse();
@@ -805,7 +818,8 @@
         type: 'bar', orientation: 'h',
         name: col,
         y: labels,
-        x: data.indicators.map(i => rankNum(R[i.key][c])),
+        base: base, // da base até a posição: barra mais longa = melhor colocação
+        x: data.indicators.map(i => { const v = rankNum(R[i.key][c]); return v === null ? null : v - base; }),
         marker: { color: ramp[c], line: { width: 0 } },
         text: data.indicators.map(i => (R[i.key][c] === null || R[i.key][c] === undefined) ? '' : ord(R[i.key][c])),
         textposition: 'outside',
@@ -815,7 +829,6 @@
         hovertemplate: `<b>%{customdata[0]}</b> (%{customdata[1]})<br>${col}: <b>%{customdata[2]}</b> de %{customdata[3]}<extra></extra>`
       }; });
 
-      const maxV = Math.max(...data.indicators.flatMap(i => R[i.key].map(rankNum)).filter(v => v !== null));
       Plotly.newPlot('chart-bars', traces, baseLayout({
         barmode: 'group',
         bargap: 0.28,
@@ -824,7 +837,7 @@
         height: m ? 900 : 760,
         margin: { t: 40, r: 30, b: 50, l: m ? 125 : 210 },
         legend: { orientation: 'h', y: 1.02, yanchor: 'bottom', x: 0.5, xanchor: 'center', font: { size: 11 }, traceorder: 'normal' },
-        xaxis: axis({ range: [0, maxV * 1.12], tickformat: 'd', separatethousands: true, title: { text: 'Posição (menor = melhor)', font: { size: 11, color: colors.tick } } }),
+        xaxis: axis({ range: [base, 1 - (base - 1) * 0.07], tickmode: 'array', tickvals: ticks, ticktext: ticks.map(ord), title: { text: 'Posição (barra maior = melhor)', font: { size: 11, color: colors.tick } } }),
         yaxis: axis({ autorange: 'reversed', showgrid: false, showline: false, ticksuffix: '  ', tickfont: { size: m ? 9.5 : 11, color: '#374151' } })
       }), chartConfig);
     }

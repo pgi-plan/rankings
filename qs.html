@@ -20,8 +20,8 @@
 
   <style>
     :root {
-      --light-bg: #f8fafc;
-      --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --light-bg: #f4f7fc;
+      --card-shadow: 0 4px 12px rgba(15, 39, 94, 0.08);
       --border-radius: 10px;
       --transition: all 0.3s ease;
     }
@@ -47,7 +47,8 @@
 
     /* Header */
     .dashboard-header {
-      background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+      background: linear-gradient(135deg, #0f275e 0%, #1d4ed8 70%, #3b82f6 100%);
+      border-bottom: 4px solid #fbbf24;
       border-radius: var(--border-radius);
       box-shadow: var(--card-shadow);
       margin-bottom: 30px;
@@ -126,101 +127,22 @@
       opacity: 0.9;
     }
 
-    /* Cores únicas para cada card */
-    .card-1 {
-      border-top-color: #3B82F6;
+    /* Cor de cada recorte (as mesmas dos gráficos, nas duas seções) */
+    .card-brasil { --c: #1D4ED8; }
+    .card-federais { --c: #0D9488; }
+    .card-latam { --c: #D65F1E; }
+    .card-mundo { --c: #6D28D9; }
+    .card-sul { --c: #A3195B; }
+    .card-conesul { --c: #B7791F; }
+
+    .indicator-card {
+      background: white;
+      border-top-color: var(--c);
     }
 
-    .card-1 .indicator-value {
-      color: #3B82F6;
-    }
-
-    .card-1 .card-icon {
-      color: #3B82F6;
-    }
-
-    .card-2 {
-      border-top-color: #10B981;
-    }
-
-    .card-2 .indicator-value {
-      color: #10B981;
-    }
-
-    .card-2 .card-icon {
-      color: #10B981;
-    }
-
-    .card-3 {
-      border-top-color: #F59E0B;
-    }
-
-    .card-3 .indicator-value {
-      color: #F59E0B;
-    }
-
-    .card-3 .card-icon {
-      color: #F59E0B;
-    }
-
-    .card-4 {
-      border-top-color: #EF4444;
-    }
-
-    .card-4 .indicator-value {
-      color: #EF4444;
-    }
-
-    .card-4 .card-icon {
-      color: #EF4444;
-    }
-
-    .card-5 {
-      border-top-color: #8B5CF6;
-    }
-
-    .card-5 .indicator-value {
-      color: #8B5CF6;
-    }
-
-    .card-5 .card-icon {
-      color: #8B5CF6;
-    }
-
-    .card-6 {
-      border-top-color: #EC4899;
-    }
-
-    .card-6 .indicator-value {
-      color: #EC4899;
-    }
-
-    .card-6 .card-icon {
-      color: #EC4899;
-    }
-
-    .card-7 {
-      border-top-color: #06D6A0;
-    }
-
-    .card-7 .indicator-value {
-      color: #06D6A0;
-    }
-
-    .card-7 .card-icon {
-      color: #06D6A0;
-    }
-
-    .card-8 {
-      border-top-color: #118AB2;
-    }
-
-    .card-8 .indicator-value {
-      color: #118AB2;
-    }
-
-    .card-8 .card-icon {
-      color: #118AB2;
+    .indicator-card .indicator-value,
+    .indicator-card .card-icon {
+      color: var(--c);
     }
 
     /* Section Headers */
@@ -229,16 +151,15 @@
       border-radius: var(--border-radius);
       box-shadow: var(--card-shadow);
       padding: 20px;
-      margin-bottom: 20px;
       border-left: 4px solid;
     }
 
     .world-section {
-      border-left-color: #1e40af;
+      border-left-color: #1D4ED8;
     }
 
     .latam-section {
-      border-left-color: #059669;
+      border-left-color: #D65F1E;
     }
 
     .section-title {
@@ -255,11 +176,11 @@
     }
 
     .world-icon {
-      color: #1e40af;
+      color: #1D4ED8;
     }
 
     .latam-icon {
-      color: #059669;
+      color: #D65F1E;
     }
 
     /* Charts */
@@ -279,14 +200,6 @@
       margin-bottom: 15px;
       padding-bottom: 10px;
       border-bottom: 1px solid #e5e7eb;
-    }
-
-    .chart-notes {
-      font-size: 0.85rem;
-      color: #6b7280;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid #f3f4f6;
     }
 
     /* Tabs */
@@ -321,12 +234,12 @@
 
     .tab-btn.active {
       background: white;
-      color: #1e40af;
+      color: #1D4ED8;
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
     }
 
     .latam-tab.active {
-      color: #059669;
+      color: #C2410C;
     }
 
     /* Footer */
@@ -362,6 +275,12 @@
       .section-title {
         font-size: 1.2rem;
       }
+
+      .tab-btn {
+        min-width: 0;
+        padding: 8px 4px;
+        font-size: 0.85rem;
+      }
     }
   </style>
 </head>
@@ -377,23 +296,18 @@
       </div>
     </div>
 
-    <!-- Cards QS World -->
-    <div class="row mb-4">
+    <!-- QS World -->
+    <div class="row mb-3">
       <div class="col-12 mb-3">
         <div class="section-header world-section">
-          <h2 class="section-title">
-            <i class="fas fa-globe-americas section-icon world-icon"></i>QS World University Ranking
-          </h2>
+          <h2 class="section-title"><i class="fas fa-globe-americas section-icon world-icon"></i>QS World University Ranking</h2>
         </div>
       </div>
 
-      <!-- Card 1: Posição no Brasil (QS World) -->
       <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-1">
+        <div class="indicator-card card-brasil">
           <div class="card-body text-center">
-            <div class="card-icon">
-              <i class="fas fa-flag"></i>
-            </div>
+            <div class="card-icon"><i class="fas fa-flag"></i></div>
             <h5 class="card-title">Posição no Brasil</h5>
             <div class="indicator-value">14º</div>
             <p class="card-subtitle">2027 | QS World</p>
@@ -401,13 +315,10 @@
         </div>
       </div>
 
-      <!-- Card 2: Entre as Federais (QS World) -->
       <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-2">
+        <div class="indicator-card card-federais">
           <div class="card-body text-center">
-            <div class="card-icon">
-              <i class="fas fa-university"></i>
-            </div>
+            <div class="card-icon"><i class="fas fa-university"></i></div>
             <h5 class="card-title">Entre as Federais</h5>
             <div class="indicator-value">9º</div>
             <p class="card-subtitle">2027 | QS World</p>
@@ -415,13 +326,10 @@
         </div>
       </div>
 
-      <!-- Card 3: Posição na América Latina (QS World) -->
       <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-4">
+        <div class="indicator-card card-latam">
           <div class="card-body text-center">
-            <div class="card-icon">
-              <i class="fas fa-map-marked-alt"></i>
-            </div>
+            <div class="card-icon"><i class="fas fa-map-marked-alt"></i></div>
             <h5 class="card-title">Posição América Latina</h5>
             <div class="indicator-value">72º</div>
             <p class="card-subtitle">2027 | QS World</p>
@@ -429,13 +337,10 @@
         </div>
       </div>
 
-      <!-- Card 4: Posição Mundial (QS World) -->
       <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-3">
+        <div class="indicator-card card-mundo">
           <div class="card-body text-center">
-            <div class="card-icon">
-              <i class="fas fa-globe"></i>
-            </div>
+            <div class="card-icon"><i class="fas fa-globe"></i></div>
             <h5 class="card-title">Posição Mundial</h5>
             <div class="indicator-value">1201-1400</div>
             <p class="card-subtitle">2027 | QS World</p>
@@ -443,129 +348,98 @@
         </div>
       </div>
 
-
     </div>
 
     <!-- Gráficos QS World -->
-    <div class="row mb-5">
-      <div class="col-lg-6 mb-3">
+    <div class="row mb-4">
+      <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Posição da UFF no Brasil - QS World</h4>
+          <h4 class="chart-title">Posição no Brasil</h4>
           <div id="world-brazil-chart"></div>
-          <!-- <div class="chart-notes">
-            <i class="fas fa-info-circle me-1"></i>
-            Quanto menor a posição, melhor o desempenho
-          </div> -->
         </div>
       </div>
 
-      <div class="col-lg-6 mb-3">
+      <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Posição entre as Federais - QS World</h4>
+          <h4 class="chart-title">Posição entre as Federais</h4>
           <div id="world-federais-chart"></div>
-          <!-- <div class="chart-notes">
-            <i class="fas fa-info-circle me-1"></i>
-            Dados disponíveis a partir de 2022
-          </div> -->
         </div>
       </div>
 
-      <!-- Gráfico Posição na América Latina (QS World) -->
-      <div class="col-lg-6 mb-3">
+      <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Posição na América Latina - QS World</h4>
+          <h4 class="chart-title">Posição na América Latina</h4>
           <div id="world-latam-chart"></div>
-          <!-- <div class="chart-notes">
-            <i class="fas fa-info-circle me-1"></i>
-            Dados disponíveis a partir de 2022
-          </div> -->
         </div>
       </div>
 
-      <!-- Indicadores QS World -->
-      <div class="col-lg-6 mb-3">
+      <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Indicadores QS World</h4>
-          <div class="chart-tabs mb-3">
+          <h4 class="chart-title">Posição no Mundo</h4>
+          <div id="world-world-chart"></div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 mb-4">
+        <div class="chart-container">
+          <h4 class="chart-title">Pontuação por Indicador (0 a 100)</h4>
+          <div class="chart-tabs">
             <button type="button" class="tab-btn active" data-tab="main" onclick="changeWorldIndicatorsTab('main')">Principais</button>
             <button type="button" class="tab-btn" data-tab="academic" onclick="changeWorldIndicatorsTab('academic')">Acadêmicos</button>
             <button type="button" class="tab-btn" data-tab="international" onclick="changeWorldIndicatorsTab('international')">Internacional</button>
           </div>
           <div id="world-indicators-chart"></div>
-          <!-- <div class="chart-notes">
-            <i class="fas fa-info-circle me-1"></i>
-            Principais indicadores do QS World University Ranking
-          </div> -->
         </div>
       </div>
 
-      <!-- Classificação no Brasil por indicador (QS World) -->
-      <div class="col-12 mb-3">
+      <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Classificação da UFF no Brasil por Indicador - QS World</h4>
-          <div class="chart-tabs mb-3">
-            <button type="button" class="tab-btn active" data-tab="main" onclick="changeWorldBrIndTab('main', this)">Principais</button>
-            <button type="button" class="tab-btn" data-tab="academic" onclick="changeWorldBrIndTab('academic', this)">Acadêmicos</button>
-            <button type="button" class="tab-btn" data-tab="international" onclick="changeWorldBrIndTab('international', this)">Internacional</button>
+          <h4 class="chart-title">Posição no Brasil por Indicador</h4>
+          <div class="chart-tabs">
+            <button type="button" class="tab-btn active" data-tab="main" onclick="changeWorldBrIndTab('main')">Principais</button>
+            <button type="button" class="tab-btn" data-tab="academic" onclick="changeWorldBrIndTab('academic')">Acadêmicos</button>
+            <button type="button" class="tab-btn" data-tab="international" onclick="changeWorldBrIndTab('international')">Internacional</button>
           </div>
           <div id="world-br-indicators-chart"></div>
         </div>
       </div>
 
-      <!-- Gráfico Posição no Mundo (faixas) -->
-      <div class="col-12 mb-3">
-        <div class="chart-container">
-          <h4 class="chart-title">Posição da UFF no Mundo - QS World</h4>
-          <div id="world-world-chart"></div>
-        </div>
-      </div>
     </div>
 
-    <!-- Cards QS Latin America -->
-    <div class="row mb-4">
+    <!-- QS Latin America -->
+    <div class="row mb-3">
       <div class="col-12 mb-3">
         <div class="section-header latam-section">
-          <h2 class="section-title">
-            <i class="fas fa-flag section-icon latam-icon"></i>QS Latin America &amp; The Caribbean
-          </h2>
+          <h2 class="section-title"><i class="fas fa-map-marked-alt section-icon latam-icon"></i>QS Latin America &amp; The Caribbean</h2>
         </div>
       </div>
 
-      <!-- Card 5: Posição América Latina (QS Latin America) -->
       <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-5">
+        <div class="indicator-card card-latam">
           <div class="card-body text-center">
-            <div class="card-icon">
-              <i class="fas fa-map-marked-alt"></i>
-            </div>
+            <div class="card-icon"><i class="fas fa-map-marked-alt"></i></div>
             <h5 class="card-title">Posição América Latina</h5>
             <div class="indicator-value">70º</div>
-            <p class="card-subtitle">2027 | QS Latin America</p>
+            <p class="card-subtitle">2027 | de 517 universidades</p>
           </div>
         </div>
       </div>
 
-      <!-- Card 6: Posição no Brasil (QS Latin America) -->
       <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-6">
+        <div class="indicator-card card-brasil">
           <div class="card-body text-center">
-            <div class="card-icon">
-              <i class="fas fa-landmark"></i>
-            </div>
+            <div class="card-icon"><i class="fas fa-flag"></i></div>
             <h5 class="card-title">Posição no Brasil</h5>
             <div class="indicator-value">16º</div>
-            <p class="card-subtitle">2027 | QS Latin America</p>
+            <p class="card-subtitle">2027 | de 137 universidades</p>
           </div>
         </div>
       </div>
 
-      <!-- Card 7: Posição América do Sul (QS Latin America) -->
       <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-7">
+        <div class="indicator-card card-sul">
           <div class="card-body text-center">
-            <div class="card-icon">
-              <i class="fas fa-globe-americas"></i>
-            </div>
+            <div class="card-icon"><i class="fas fa-globe-americas"></i></div>
             <h5 class="card-title">Posição América do Sul</h5>
             <div class="indicator-value">55º</div>
             <p class="card-subtitle">2027 | QS Latin America</p>
@@ -573,80 +447,59 @@
         </div>
       </div>
 
-      <!-- Card 8: Posição no Cone Sul (QS Latin America) -->
       <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-8">
+        <div class="indicator-card card-conesul">
           <div class="card-body text-center">
-            <div class="card-icon">
-              <i class="fas fa-star"></i>
-            </div>
+            <div class="card-icon"><i class="fas fa-star"></i></div>
             <h5 class="card-title">Posição no Cone Sul</h5>
             <div class="indicator-value">40º</div>
             <p class="card-subtitle">2027 | QS Latin America</p>
           </div>
         </div>
       </div>
+
     </div>
 
     <!-- Gráficos QS Latin America -->
     <div class="row mb-4">
-      <!-- Gráfico Posição na América Latina com Participantes -->
-      <div class="col-lg-6 mb-3">
+      <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Posição na América Latina e Nº de Participantes</h4>
+          <h4 class="chart-title">Posição na América Latina e Nº de Universidades</h4>
           <div id="latam-position-chart"></div>
-          <!-- <div class="chart-notes">
-            <i class="fas fa-info-circle me-1"></i>
-            Linha: Posição da UFF (eixo esquerdo) | Barras: Nº de universidades no ranking (eixo direito)
-          </div> -->
         </div>
       </div>
 
-      <!-- Gráfico Posição no Brasil com Participantes Brasileiros -->
-      <div class="col-lg-6 mb-3">
+      <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Posição no Brasil e Nº de Participantes Brasileiros</h4>
+          <h4 class="chart-title">Posição no Brasil e Nº de Universidades Brasileiras</h4>
           <div id="latam-brazil-chart"></div>
-          <!-- <div class="chart-notes">
-            <i class="fas fa-info-circle me-1"></i>
-            Linha: Posição da UFF (eixo esquerdo) | Barras: Universidades brasileiras no ranking (eixo direito)
-          </div> -->
         </div>
       </div>
 
-      <!-- Indicadores QS Latin America -->
-      <div class="col-lg-6 mb-3">
+      <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Indicadores QS Latin America</h4>
-          <div class="chart-tabs mb-3">
+          <h4 class="chart-title">Pontuação por Indicador (0 a 100)</h4>
+          <div class="chart-tabs">
             <button type="button" class="tab-btn latam-tab active" data-tab="main" onclick="changeLatamIndicatorsTab('main')">Principais</button>
             <button type="button" class="tab-btn latam-tab" data-tab="academic" onclick="changeLatamIndicatorsTab('academic')">Acadêmicos</button>
             <button type="button" class="tab-btn latam-tab" data-tab="research" onclick="changeLatamIndicatorsTab('research')">Pesquisa</button>
           </div>
           <div id="latam-indicators-chart"></div>
-          <!-- <div class="chart-notes">
-            <i class="fas fa-info-circle me-1"></i>
-            Principais indicadores do QS Latin America Ranking
-          </div> -->
         </div>
       </div>
 
-      <!-- Classificação na América Latina por indicador (QS Latin America) -->
-      <div class="col-lg-6 mb-3">
+      <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Classificação da UFF na América Latina por Indicador</h4>
-          <div class="chart-tabs mb-3">
+          <h4 class="chart-title">Posição na América Latina por Indicador</h4>
+          <div class="chart-tabs">
             <button type="button" class="tab-btn latam-tab active" data-tab="main" onclick="changeLatamPosIndTab('main')">Principais</button>
             <button type="button" class="tab-btn latam-tab" data-tab="academic" onclick="changeLatamPosIndTab('academic')">Acadêmicos</button>
             <button type="button" class="tab-btn latam-tab" data-tab="research" onclick="changeLatamPosIndTab('research')">Pesquisa</button>
           </div>
           <div id="latam-pos-indicators-chart"></div>
-          <div class="chart-notes">
-            <i class="fas fa-info-circle me-1"></i>
-            Faixas abertas (151+, 201+) são plotadas no limite inferior, com marcador vazado.
-          </div>
         </div>
       </div>
+
     </div>
 
     <!-- Footer -->
@@ -756,747 +609,361 @@
       return i >= 0 ? data.latamPosition[i] : null;
     });
 
-    // Cores vibrantes para gráficos
+    // Uma cor por recorte, igual nos cards e nos gráficos das duas seções
     const colors = {
-      blue: '#3B82F6',
-      green: '#10B981',
-      orange: '#F59E0B',
-      red: '#EF4444',
-      purple: '#8B5CF6',
-      pink: '#EC4899',
-      cyan: '#06D6A0',
-      teal: '#118AB2',
-      indigo: '#6366F1',
-      yellow: '#EAB308',
-      gray: '#9CA3AF',
-      black: '#374151',
-      lightBlue: '#93C5FD',
-      lightGreen: '#86EFAC'
+      brasil: '#1D4ED8',
+      federais: '#0D9488',
+      latam: '#D65F1E',
+      mundo: '#6D28D9'
     };
+
+    // Cores dos indicadores, na ordem em que aparecem em cada aba
+    const coresIndicadores = ['#1D4ED8', '#D65F1E', '#0D9488', '#A3195B'];
+
+    const FONTE = 'Inter, sans-serif';
+    const CINZA = '#6b7280';
+    const LINHA = '#334155'; // linha do nº de universidades
 
     // Configurações do gráfico
     const chartConfig = {
       responsive: true,
       displayModeBar: false,
-      displaylogo: false,
-      modeBarButtonsToRemove: ['lasso2d', 'select2d'],
-      toImageButtonOptions: {
-        format: 'png',
-        filename: 'uff-qs-ranking',
-        height: 500,
-        width: 1000,
-        scale: 1
-      }
+      displaylogo: false
     };
 
-    // Função para formatar valores
-    function formatValue(val) {
-      if (val === null || val === undefined) return '';
-      return Number.isInteger(val) ? val.toString() : val.toFixed(1);
-    }
+    const temValor = v => v !== null && v !== undefined;
+    const numero = v => v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
-    // Layout comum - eixos menos destacados
-    const commonLayout = {
-      paper_bgcolor: 'rgba(0,0,0,0)',
-      plot_bgcolor: 'rgba(0,0,0,0)',
-      font: {
-        family: 'Inter, sans-serif',
-        color: '#1f2937'
-      },
-      margin: { t: 30, r: 30, b: 60, l: 60 },
-      hovermode: 'closest',
-      showlegend: true,
-      legend: {
-        orientation: 'h',
-        y: -0.25,
-        x: 0.5,
-        xanchor: 'center',
-        bgcolor: 'rgba(255, 255, 255, 0.9)',
-        bordercolor: 'rgba(0,0,0,0.1)',
-        borderwidth: 1
-      },
-      xaxis: {
-        fixedrange: true,
-        gridcolor: 'rgba(0,0,0,0.03)', // Grid muito sutil
-        showgrid: true,
-        showline: true,
-        linecolor: 'rgba(0,0,0,0.1)', // Linha do eixo sutil
-        linewidth: 1,
-        tickmode: 'linear',
-        tickformat: 'd', // Força anos inteiros
-        dtick: 1, // Intervalo de 1 ano
-        tickfont: {
-          size: 10,
-          color: '#6b7280'
-        },
-        title: {
-          font: {
-            size: 11,
-            color: '#6b7280'
-          }
-        }
-      },
-      yaxis: {
-        fixedrange: true,
-        gridcolor: 'rgba(0,0,0,0.03)', // Grid muito sutil
-        showgrid: true,
-        showline: true,
-        linecolor: 'rgba(0,0,0,0.1)', // Linha do eixo sutil
-        linewidth: 1,
-        tickfont: {
-          size: 10,
-          color: '#6b7280'
-        },
-        title: {
-          font: {
-            size: 11,
-            color: '#6b7280'
-          }
-        }
-      }
-    };
-
-    // Layout para gráficos de posição - Simplificado
-    const positionLayout = {
-      ...commonLayout,
-      yaxis: {
-        ...commonLayout.yaxis,
-        autorange: 'reversed',
-        title: 'Posição (menor = melhor)',
-        tickformat: 'd', // Força valores inteiros
-        nticks: 5, // Apenas 5 ticks para não poluir
-        separatethousands: true
-      }
-    };
-
-    // Layout para gráficos de linha
-    const lineLayout = {
-      ...commonLayout,
-      yaxis: {
-        ...commonLayout.yaxis,
-        title: 'Pontuação',
-        tickformat: '.1f', // Uma casa decimal para indicadores
-        nticks: 5 // Apenas 5 ticks para não poluir
-      }
-    };
-
-    // Layout dedicado para os gráficos de indicadores.
-    // Importante: o spread (...) é raso, então commonLayout.xaxis/yaxis seriam
-    // o MESMO objeto em todos os gráficos - e o Plotly grava o range calculado
-    // de volta nele. Isso fazia os indicadores herdarem a janela de anos de
-    // outro gráfico (ex.: 2015+). Aqui cada gráfico recebe eixos próprios e
-    // range explícito.
-    function indicatorLayout(firstYear, lastYear) {
+    // Layout comum: cada gráfico recebe objetos próprios (o Plotly grava o range de volta neles)
+    function layoutBase(anos) {
+      const ticks = [];
+      for (let a = anos[0]; a <= anos[anos.length - 1]; a++) ticks.push(a);
       return {
-        ...lineLayout,
-        title: '',
+        height: 430,
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0)',
+        font: { family: FONTE, color: '#1f2937' },
+        margin: { t: 10, r: 18, b: 66, l: 62 },
+        hovermode: 'closest',
+        hoverlabel: { bgcolor: 'white', bordercolor: '#c7d5f2', font: { family: FONTE, size: 12, color: '#1f2937' } },
+        showlegend: true,
+        legend: { orientation: 'h', x: 0.5, xanchor: 'center', y: -0.13, yanchor: 'top', font: { size: 12, color: '#374151' } },
         xaxis: {
-          ...commonLayout.xaxis,
-          autorange: false,
-          range: [firstYear - 0.5, lastYear + 0.5]
+          fixedrange: true,
+          showgrid: false,
+          showline: true,
+          linecolor: '#cbd5e1',
+          tickmode: 'array',
+          tickvals: ticks,
+          tickfont: { size: 11, color: CINZA },
+          range: [anos[0] - 0.5, anos[anos.length - 1] + 0.5]
         },
-        yaxis: { ...lineLayout.yaxis }
+        yaxis: {
+          fixedrange: true,
+          gridcolor: 'rgba(15,39,94,0.07)',
+          zeroline: false,
+          tickfont: { size: 10, color: CINZA }
+        }
       };
     }
+
+    // Posição em barras: quanto melhor a colocação, maior a barra. O eixo Y é invertido, com o
+    // 1º lugar no topo, e as barras sobem de uma base logo abaixo da pior posição da série.
+    //   series: [{ nome, valores, cor, rotulos? }]
+    //     valores aceita número, null ou faixa aberta em texto ("151+"): a barra vai até o
+    //     início da faixa e fica hachurada.
+    //     rotulos: texto no lugar da posição (ex.: faixas "1201-1400").
+    //   opcoes.participantes { nome, anos, valores }: linha em faixa própria, acima das barras.
+    //     Tem escala independente e, por isso, os pontos trazem o valor.
+    //   opcoes.passo: intervalo das marcas do eixo (padrão: automático)
+    function graficoPosicao(id, anos, series, opcoes = {}) {
+      const gd = document.getElementById(id);
+      const part = opcoes.participantes;
+      const varias = series.length > 1;
+      const aberta = v => typeof v === 'string';
+      const posicao = v => aberta(v) ? parseInt(v, 10) : v;
+
+      const pior = Math.max(...series.flatMap(s => s.valores).filter(temValor).map(posicao));
+      const passo = opcoes.passo || [1, 2, 5, 10, 20, 50, 100, 200, 500].find(p => pior / p <= 6);
+      let base = (Math.floor(pior / passo) + 1) * passo;
+      if (base - pior < base * 0.08) base += passo;
+      const marcas = [1];
+      for (let m = passo; m <= base; m += passo) {
+        if (m - 1 >= passo * 0.6) marcas.push(m);
+      }
+
+      const topo = part ? 0.7 : 0.91; // altura do 1º lugar no gráfico
+      const textos = []; // rótulos de cada série: na horizontal (faixa em 2 linhas) e na vertical
+      const traces = series.map(s => {
+        const idx = anos.map((_, i) => i).filter(i => temValor(s.valores[i]));
+        const rot = idx.map(i => s.rotulos ? s.rotulos[i] : aberta(s.valores[i]) ? s.valores[i] : s.valores[i] + 'º');
+        const total = i => {
+          const p = part ? part.anos.indexOf(anos[i]) : -1;
+          return p >= 0 ? ` de ${part.valores[p]} universidades` : '';
+        };
+        textos.push({
+          h: rot.map(t => `<b>${t.replace('-', '-<br>')}</b>`),
+          v: rot.map(t => `<b>${t}</b>`),
+          letras: Math.max(...rot.map(t => Math.max(...t.split('-').map(p => p.length))))
+        });
+        return {
+          type: 'bar',
+          name: s.nome,
+          x: idx.map(i => anos[i]),
+          base: base,
+          y: idx.map(i => posicao(s.valores[i]) - base),
+          marker: {
+            color: s.cor,
+            pattern: { shape: idx.map(i => aberta(s.valores[i]) ? '/' : ''), solidity: 0.3, size: 6 }
+          },
+          text: textos[textos.length - 1].h,
+          textposition: 'outside',
+          textangle: 0,
+          constraintext: 'none',
+          cliponaxis: false,
+          textfont: { size: varias || s.rotulos ? 11 : 12, color: '#1f2937', family: FONTE },
+          customdata: idx.map((i, k) => rot[k] + total(i)),
+          hovertemplate: `<b>%{x}</b><br>${s.nome}: <b>%{customdata}</b><extra></extra>`
+        };
+      });
+
+      const layout = layoutBase(anos);
+      layout.barmode = 'group';
+      layout.bargap = varias ? 0.2 : 0.35;
+      layout.bargroupgap = varias ? 0.08 : 0;
+      Object.assign(layout.yaxis, {
+        range: [base, base - (base - 1) / topo], // invertido
+        tickmode: 'array',
+        tickvals: marcas,
+        ticktext: marcas.map(m => m + 'º'),
+        title: { text: 'Posição (barra maior = melhor)', font: { size: 11, color: CINZA }, standoff: 8 }
+      });
+
+      if (part) {
+        const min = Math.min(...part.valores);
+        const escala = (Math.max(...part.valores) - min) / 0.11; // a linha ocupa de 80% a 91% da altura
+        layout.yaxis2 = {
+          overlaying: 'y', visible: false, fixedrange: true,
+          range: [min - 0.8 * escala, min + 0.2 * escala]
+        };
+        traces.push({
+          type: 'scatter',
+          mode: 'lines+markers+text',
+          name: part.nome,
+          x: part.anos,
+          y: part.valores,
+          yaxis: 'y2',
+          line: { color: LINHA, width: 2.5 },
+          marker: { color: LINHA, size: 7, line: { color: 'white', width: 1.5 } },
+          text: part.valores.map(String),
+          textposition: 'top center',
+          textfont: { size: 11, color: LINHA, family: FONTE },
+          cliponaxis: false,
+          hovertemplate: `<b>%{x}</b><br>${part.nome}: <b>%{y}</b><extra></extra>`
+        });
+      }
+
+      Plotly.newPlot(gd, traces, layout, chartConfig);
+
+      // Espaço apertado (celular): posição na vertical e rótulos da linha alternados
+      const nBarras = series.length;
+      const ajustar = () => {
+        const eixo = gd._fullLayout.xaxis;
+        const pxPorAno = eixo._length / (eixo.range[1] - eixo.range[0]);
+        const espaco = varias ? pxPorAno * (1 - layout.bargap) / nBarras : pxPorAno;
+        const largura = Math.max(...textos.map(t => t.letras)) * traces[0].textfont.size * 0.6;
+        const angulo = espaco < largura ? -90 : 0;
+        if (gd.data[0].textangle !== angulo) {
+          Plotly.restyle(gd, { textangle: angulo, text: textos.map(t => angulo ? t.v : t.h) }, textos.map((_, i) => i));
+        }
+        if (!part) return;
+        const salto = Math.ceil((Math.max(...part.valores.map(v => String(v).length)) * 6.6 + 3) / pxPorAno);
+        const n = part.valores.length;
+        const rotulos = part.valores.map((v, i) => (n - 1 - i) % salto === 0 ? String(v) : ' '); // espaço: com '' o Plotly não redesenha o rótulo depois
+        if (rotulos.join() !== gd.data[nBarras].text.join()) Plotly.restyle(gd, { text: [rotulos] }, [nBarras]);
+      };
+      if (gd._ajustar) gd.removeListener('plotly_relayout', gd._ajustar);
+      gd._ajustar = ajustar;
+      gd.on('plotly_relayout', ajustar);
+      ajustar();
+    }
+
+    // Pontuação: uma faixa por indicador, cada uma com escala própria (de 0 ao seu maior valor),
+    // para os indicadores altos não achatarem os baixos. Todos os pontos trazem o valor.
+    // series: [{ nome, valores, cor }]
+    function graficoPontuacao(id, anos, series) {
+      const layout = layoutBase(anos);
+      const n = series.length;
+      layout.showlegend = false; // o nome do indicador está em cada faixa
+      layout.margin = { t: 6, r: 18, b: 34, l: 18 };
+      layout.annotations = [];
+      delete layout.yaxis;
+
+      const traces = series.map((s, i) => {
+        const eixo = i ? `y${i + 1}` : 'y';
+        const fim = 1 - i / n;
+        layout[i ? `yaxis${i + 1}` : 'yaxis'] = {
+          domain: [1 - (i + 1) / n, fim - 0.02],
+          range: [0, Math.max(...s.valores.filter(temValor)) / 0.55], // o maior valor fica a 55% da faixa
+          fixedrange: true,
+          showgrid: false,
+          zeroline: true,
+          zerolinecolor: '#dbe3f0',
+          showticklabels: false
+        };
+        layout.annotations.push({
+          xref: 'paper', yref: 'paper', x: 0, y: fim - 0.015, xanchor: 'left', yanchor: 'top',
+          text: `<b>${s.nome}</b>`, showarrow: false, font: { size: 12, color: s.cor, family: FONTE }
+        });
+        return {
+          type: 'scatter',
+          mode: 'lines+markers+text',
+          name: s.nome,
+          x: anos,
+          y: s.valores,
+          yaxis: eixo,
+          line: { color: s.cor, width: 2.5 },
+          marker: { color: s.cor, size: 8, line: { color: 'white', width: 1.5 } },
+          fill: 'tozeroy',
+          fillcolor: s.cor + '14',
+          text: s.valores.map(v => temValor(v) ? `<b>${numero(v)}</b>` : ''),
+          textposition: 'top center',
+          textfont: { size: 11, color: '#1f2937', family: FONTE },
+          cliponaxis: false,
+          hovertemplate: `<b>%{x}</b><br>${s.nome}: %{text}<extra></extra>`
+        };
+      });
+      layout.xaxis.anchor = n > 1 ? `y${n}` : 'y';
+
+      Plotly.newPlot(id, traces, layout, chartConfig);
+    }
+
+    // Monta as séries de uma aba a partir de pares [nome, valores]
+    const montar = pares => pares.map(([nome, valores], i) => ({ nome, valores, cor: coresIndicadores[i] }));
 
     // Inicializar gráficos
     function initCharts() {
-      // 1. Gráfico QS World - Posição no Brasil
-      const worldBrazilTrace = {
-        x: data.yearsWorldBrazil,
-        y: data.worldBrazilPosition,
-        type: 'scatter',
-        mode: 'lines+markers+text',
-        name: 'Posição no Brasil',
-        line: {
-          color: colors.blue,
-          width: 4,
-          shape: 'spline'
-        },
-        marker: {
-          color: colors.blue,
-          size: 10,
-          line: {
-            color: 'white',
-            width: 2
-          }
-        },
-        text: data.worldBrazilPosition.map(v => v.toString()),
-        textposition: 'top center',
-        textfont: {
-          size: 8,
-          color: colors.blue,
-          family: 'Inter, sans-serif'
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Posição no Brasil:</b> %{y}º<extra></extra>'
-      };
+      // QS World
+      graficoPosicao('world-brazil-chart', data.yearsWorldBrazil, [
+        { nome: 'Posição no Brasil', valores: data.worldBrazilPosition, cor: colors.brasil }
+      ]);
+      graficoPosicao('world-federais-chart', data.yearsWorldShort, [
+        { nome: 'Posição entre as federais', valores: data.worldFederaisPosition, cor: colors.federais }
+      ]);
+      graficoPosicao('world-latam-chart', data.yearsWorldShort, [
+        { nome: 'Posição na América Latina', valores: data.worldLatamPosition, cor: colors.latam }
+      ]);
+      graficoPosicao('world-world-chart', data.worldWorldYears, [
+        { nome: 'Faixa no mundo', valores: data.worldWorldLow, rotulos: data.worldWorldLabel, cor: colors.mundo }
+      ], { passo: 200 });
 
-      Plotly.newPlot('world-brazil-chart', [worldBrazilTrace], {
-        ...positionLayout,
-        title: '',
-        xaxis: { ...commonLayout.xaxis },
-        yaxis: { ...positionLayout.yaxis }
-      }, chartConfig);
+      // QS Latin America
+      graficoPosicao('latam-position-chart', data.yearsLatam, [
+        { nome: 'Posição na América Latina', valores: data.latamPosition, cor: colors.latam }
+      ], { participantes: { nome: 'Nº de universidades', anos: data.participantsYears, valores: data.totalParticipants } });
+      graficoPosicao('latam-brazil-chart', data.yearsLatamBrazil, [
+        { nome: 'Posição no Brasil', valores: data.latamBrazilPosition, cor: colors.brasil }
+      ], { participantes: { nome: 'Universidades brasileiras', anos: data.participantsYears, valores: data.brazilParticipants } });
 
-      // 2. Gráfico QS World - Posição entre as Federais
-      const federaisTrace = {
-        x: data.yearsWorldShort,
-        y: data.worldFederaisPosition,
-        type: 'scatter',
-        mode: 'lines+markers+text',
-        name: 'Entre as Federais',
-        line: {
-          color: colors.green,
-          width: 4,
-          shape: 'spline'
-        },
-        marker: {
-          color: colors.green,
-          size: 10,
-          line: {
-            color: 'white',
-            width: 2
-          }
-        },
-        text: data.worldFederaisPosition.map(v => v.toString()),
-        textposition: 'top center',
-        textfont: {
-          size: 8,
-          color: colors.green,
-          family: 'Inter, sans-serif'
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Posição entre Federais:</b> %{y}º<extra></extra>'
-      };
-
-      Plotly.newPlot('world-federais-chart', [federaisTrace], {
-        ...positionLayout,
-        title: '',
-        xaxis: { ...commonLayout.xaxis },
-        yaxis: { ...positionLayout.yaxis }
-      }, chartConfig);
-
-      // 3. Gráfico QS World - Posição na América Latina
-      const worldLatamTrace = {
-        x: data.yearsWorldShort,
-        y: data.worldLatamPosition,
-        type: 'scatter',
-        mode: 'lines+markers+text',
-        name: 'América Latina (QS World)',
-        line: {
-          color: colors.red,
-          width: 4,
-          shape: 'spline'
-        },
-        marker: {
-          color: colors.red,
-          size: 10,
-          line: {
-            color: 'white',
-            width: 2
-          }
-        },
-        text: data.worldLatamPosition.map(v => v.toString()),
-        textposition: 'top center',
-        textfont: {
-          size: 8,
-          color: colors.red,
-          family: 'Inter, sans-serif'
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Posição América Latina:</b> %{y}º<extra></extra>'
-      };
-
-      Plotly.newPlot('world-latam-chart', [worldLatamTrace], {
-        ...positionLayout,
-        title: '',
-        xaxis: { ...commonLayout.xaxis },
-        yaxis: { ...positionLayout.yaxis }
-      }, chartConfig);
-
-      // 3b. Gráfico QS World - Posição da UFF no Mundo (linha na média da faixa, rótulo = faixa)
-      const worldWorldMid = data.worldWorldHigh.map((h, i) => (h + data.worldWorldLow[i]) / 2);
-      const worldWorldTrace = {
-        type: 'scatter',
-        mode: 'lines+markers',
-        x: data.worldWorldYears,
-        y: worldWorldMid,
-        name: 'Posição no mundo',
-        line: {
-          color: colors.indigo,
-          width: 4,
-          shape: 'spline'
-        },
-        marker: {
-          color: colors.indigo,
-          size: 10,
-          line: { color: 'white', width: 2 }
-        },
-        customdata: data.worldWorldLabel,
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Faixa no mundo:</b> %{customdata}<extra></extra>'
-      };
-
-      // Rótulos das faixas como annotations verticais (scatter não suporta
-      // textangle; annotations sim). Uma annotation por ponto, acima do marcador.
-      const worldWorldAnnotations = data.worldWorldYears.map((year, i) => ({
-        x: year,
-        y: worldWorldMid[i],
-        text: data.worldWorldLabel[i],
-        textangle: -90, // vertical (lê-se de baixo para cima); use 90 p/ inverter
-        showarrow: false,
-        yanchor: 'bottom',
-        yshift: 10, // afasta do marcador (pixels, sempre p/ cima na tela)
-        font: {
-          size: 9,
-          color: colors.black,
-          family: 'Inter, sans-serif'
-        }
-      }));
-
-      const worldWorldLayout = {
-        ...positionLayout,
-        title: '',
-        showlegend: false,
-        annotations: worldWorldAnnotations,
-        yaxis: {
-          ...positionLayout.yaxis,
-          autorange: false,
-          range: [1480, 540], // invertido: menor (melhor) no topo (respiro p/ rótulo vertical)
-          title: 'Posição no mundo (menor = melhor)',
-          tickmode: 'array',
-          tickvals: [650, 700, 800, 1000, 1200, 1400],
-          separatethousands: true
-        },
-        xaxis: {
-          ...commonLayout.xaxis,
-          range: [2012.3, 2027.7]
-        }
-      };
-
-      Plotly.newPlot('world-world-chart', [worldWorldTrace], worldWorldLayout, chartConfig);
-
-      // 4. Gráfico QS Latin America - Posição na América Latina COM PARTICIPANTES
-      // Traço da linha (posição)
-      const latamPositionTrace = {
-        x: data.yearsLatam,
-        y: data.latamPosition,
-        type: 'scatter',
-        mode: 'lines+markers+text',
-        name: 'Posição da UFF',
-        line: {
-          color: colors.purple,
-          width: 4,
-          shape: 'spline'
-        },
-        marker: {
-          color: colors.purple,
-          size: 10,
-          line: {
-            color: 'white',
-            width: 2
-          }
-        },
-        text: data.latamPosition.map(v => v.toString()),
-        textposition: 'bottom center',
-        textfont: {
-          size: 8,
-          color: colors.purple,
-          family: 'Inter, sans-serif'
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Posição:</b> %{y}º<extra></extra>',
-        yaxis: 'y1'
-      };
-
-      // Traço das barras (participantes totais) - apenas para os anos disponíveis
-      const totalParticipantsTrace = {
-        x: data.participantsYears,
-        y: data.totalParticipants,
-        text: data.totalParticipants.map(v => formatValue(v)),
-        textposition: 'outside',
-        textfont: {
-          size: 10,
-          color: colors.blue,
-          family: 'Inter, sans-serif'
-        },
-        type: 'bar',
-        name: 'Nº de Universidades  ',
-        marker: {
-          color: colors.lightBlue,
-          opacity: 0.4,
-          line: {
-            color: colors.blue,
-            width: 1
-          }
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Nº de Universidades:</b> %{y}<extra></extra>',
-        yaxis: 'y2'
-      };
-
-      // Layout para gráfico combinado (linha + barra)
-      const latamPositionLayout = {
-        ...commonLayout,
-        title: '',
-        yaxis: {
-          ...commonLayout.yaxis,
-          autorange: 'reversed',
-          title: 'Posição da UFF (menor = melhor)',
-          tickformat: 'd',
-          nticks: 6,
-          separatethousands: true,
-          side: 'left',
-          showgrid: false // Remove grid do eixo esquerdo para não poluir
-        },
-        yaxis2: {
-          fixedrange: true,
-          title: 'Nº de participantes (total)',
-          overlaying: 'y',
-          side: 'right',
-          tickformat: 'd',
-          nticks: 5,
-          gridcolor: 'rgba(0,0,0,0.03)',
-          showgrid: true,
-          linecolor: 'rgba(0,0,0,0.1)',
-          linewidth: 1,
-          tickfont: {
-            size: 10,
-            color: colors.blue
-          },
-        },
-        xaxis: {
-          ...commonLayout.xaxis,
-          range: [2012.5, 2027.5] // Ajusta para mostrar todas as barras
-        },
-        legend: {
-          ...commonLayout.legend,
-          y: -0.3 // Ajusta para dar espaço ao eixo secundário
-        },
-        margin: {
-          ...commonLayout.margin,
-          r: 80  // Aumenta a margem direita para dar mais espaço
-        }
-      };
-
-      Plotly.newPlot('latam-position-chart', [totalParticipantsTrace, latamPositionTrace], latamPositionLayout, chartConfig);
-
-      // 5. Gráfico QS Latin America - Posição no Brasil COM PARTICIPANTES BRASILEIROS
-      // Traço da linha (posição no Brasil)
-      const latamBrazilTrace = {
-        x: data.yearsLatamBrazil,
-        y: data.latamBrazilPosition,
-        type: 'scatter',
-        mode: 'lines+markers+text',
-        name: 'Posição da UFF no Brasil',
-        line: {
-          color: colors.pink,
-          width: 4,
-          shape: 'spline'
-        },
-        marker: {
-          color: colors.pink,
-          size: 10,
-          line: {
-            color: 'white',
-            width: 2
-          }
-        },
-        text: data.latamBrazilPosition.map(v => v.toString()),
-        textposition: 'bottom center',
-        textfont: {
-          size: 8,
-          color: colors.pink,
-          family: 'Inter, sans-serif'
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Posição no Brasil:</b> %{y}º<extra></extra>',
-        yaxis: 'y1'
-      };
-
-      // Traço das barras (participantes brasileiros)
-      const brazilParticipantsTrace = {
-        x: data.participantsYears,
-        y: data.brazilParticipants,
-        text: data.brazilParticipants.map(v => formatValue(v)),
-        textposition: 'outside',
-        textfont: {
-          size: 10,
-          color: colors.green,
-          family: 'Inter, sans-serif'
-        },
-        type: 'bar',
-        name: 'Universidades Brasileiras  ',
-        marker: {
-          color: colors.lightGreen,
-          opacity: 0.4,
-          line: {
-            color: colors.green,
-            width: 1
-          }
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Universidades Brasileiras:</b> %{y}<extra></extra>',
-        yaxis: 'y2'
-      };
-
-      // Layout para gráfico combinado (linha + barra)
-      const latamBrazilLayout = {
-        ...commonLayout,
-        title: '',
-        yaxis: {
-          ...commonLayout.yaxis,
-          autorange: 'reversed',
-          title: 'Posição da UFF no Brasil (menor = melhor)',
-          tickformat: 'd',
-          nticks: 5,
-          separatethousands: true,
-          side: 'left',
-          showgrid: false // Remove grid do eixo esquerdo para não poluir
-        },
-        yaxis2: {
-          fixedrange: true,
-          overlaying: 'y',
-          side: 'right',
-          tickformat: 'd',
-          nticks: 5,
-          gridcolor: 'rgba(0,0,0,0.03)',
-          showgrid: true,
-          linecolor: 'rgba(0,0,0,0.1)',
-          linewidth: 1,
-          tickfont: {
-            size: 10,
-            color: colors.green
-          },
-          title: {
-            text: 'Nº de participantes (Brasil)',
-
-          }
-        },
-        xaxis: {
-          ...commonLayout.xaxis,
-          range: [2017.5, 2027.5] // Ajusta para mostrar todas as barras
-        },
-        legend: {
-          ...commonLayout.legend,
-          y: -0.3 // Ajusta para dar espaço ao eixo secundário
-        },
-        margin: {
-          ...commonLayout.margin,
-          r: 80  // Aumenta a margem direita para dar mais espaço
-        }
-      };
-
-      Plotly.newPlot('latam-brazil-chart', [brazilParticipantsTrace, latamBrazilTrace], latamBrazilLayout, chartConfig);
-
-      // 6. Gráficos de indicadores
+      // Indicadores
       createWorldIndicatorsChart('main');
       createWorldBrIndicatorsChart('main');
       createLatamIndicatorsChart('main');
       createLatamPosIndicatorsChart('main');
     }
 
-    // Função para criar gráfico de indicadores QS World
+    // Pontuação por indicador - QS World
     function createWorldIndicatorsChart(tab) {
-      const years = data.worldIndicatorsYears;
-      let traces = [];
-
-      if (tab === 'main') {
-        // Principais indicadores - COM SUSTENTABILIDADE
-        traces = [
-          createTrace(years, data.worldOverall, 'Pontuação Geral', colors.purple, 4),
-          createTrace(years, data.worldAcademicRep, 'Reputação Acadêmica', colors.blue, 4),
-          createTrace(years, data.worldEmployerRep, 'Reputação Empregadores', colors.orange, 4),
-          //createTrace(years, data.worldFacultyStudentRatio, 'Razão Professor/Aluno', colors.green, 4),
-          createTrace(years, data.worldSustainability, 'Sustentabilidade', colors.cyan, 4)
-        ];
-      } else if (tab === 'academic') {
-        // Indicadores acadêmicos
-        traces = [
-          createTrace(years, data.worldFacultyStudentRatio, 'Razão Professor/Aluno', colors.green, 3),
-          createTrace(years, data.worldCitationsPerFaculty, 'Citações por Professor', colors.purple, 3),
-          createTrace(years, data.worldEmploymentOutcomes, 'Resultados de Emprego', colors.red, 3)
-        ];
-      } else if (tab === 'international') {
-        // Internacionalização
-        traces = [
-          createTrace(years, data.worldIntFacultyRatio, 'Professores Internacionais', colors.pink, 3),
-          createTrace(years, data.worldIntStudentsRatio, 'Estudantes Internacionais', colors.yellow, 3),
-          createTrace(years, data.worldResearchNetwork, 'Rede de Pesquisa', colors.indigo, 3),
-          createTrace(years, data.worldStudentDiversity, 'Diversidade Estudantil', colors.teal, 3)
-        ];
-      }
-
-      Plotly.newPlot('world-indicators-chart', traces, indicatorLayout(years[0], years[years.length - 1]), chartConfig);
-    }
-
-    // Traço de posição (eixo invertido). Aceita número ou faixa aberta em texto ("151+"):
-    // a faixa é plotada no limite inferior com marcador vazado e rotulada como veio.
-    function createPositionTrace(years, values, name, color, width, scopeLabel) {
-      const isBand = v => typeof v === 'string';
-      const yNum = values.map(v => (v === null || v === undefined) ? null : (isBand(v) ? parseInt(v, 10) : v));
-      const labels = values.map(v => (v === null || v === undefined) ? '' : (isBand(v) ? v : v + 'º'));
-      const t = createTrace(years, yNum, name, color, width);
-      t.line.shape = 'spline';
-      t.text = labels;
-      t.customdata = labels;
-      t.marker.symbol = values.map(v => isBand(v) ? 'circle-open' : 'circle');
-      t.marker.line = { color: color, width: 2 };
-      t.hovertemplate = `<b>${name}:</b> %{customdata} ${scopeLabel}<br><b>Ano:</b> %{x}<extra></extra>`;
-      return t;
-    }
-
-    // Classificação da UFF no Brasil por indicador (posição, eixo invertido)
-    function createWorldBrIndicatorsChart(tab) {
-      const years = data.worldBrIndYears;
-      const mk = (y, name, color, w) => createPositionTrace(years, y, name, color, w, 'no Brasil');
-
-      let traces = [];
-      if (tab === 'main') {
-        traces = [
-          mk(data.brOverall, 'Geral', colors.purple, 4),
-          mk(data.brAcademicRep, 'Reputação Acadêmica', colors.blue, 4),
-          mk(data.brEmployerRep, 'Reputação Empregadores', colors.orange, 4),
-          mk(data.brSustainability, 'Sustentabilidade', colors.cyan, 4)
-        ];
-      } else if (tab === 'academic') {
-        traces = [
-          mk(data.brFacultyStudentRatio, 'Razão Professor/Aluno', colors.green, 3),
-          mk(data.brCitationsPerFaculty, 'Citações por Professor', colors.purple, 3),
-          mk(data.brEmploymentOutcomes, 'Resultados de Emprego', colors.red, 3)
-        ];
-      } else if (tab === 'international') {
-        traces = [
-          mk(data.brIntFacultyRatio, 'Professores Internacionais', colors.pink, 3),
-          mk(data.brIntStudentsRatio, 'Estudantes Internacionais', colors.yellow, 3),
-          mk(data.brResearchNetwork, 'Rede de Pesquisa', colors.indigo, 3)
-        ];
-      }
-
-      Plotly.newPlot('world-br-indicators-chart', traces, {
-        ...positionLayout,
-        title: '',
-        xaxis: {
-          ...commonLayout.xaxis,
-          autorange: false,
-          range: [years[0] - 0.5, years[years.length - 1] + 0.5] // antes fixo em 2026.5: cortava 2027
-        },
-        yaxis: {
-          ...positionLayout.yaxis,
-          title: 'Posição no Brasil (menor = melhor)',
-          nticks: 6
-        }
-      }, chartConfig);
-    }
-
-    function changeWorldBrIndTab(tab) {
-      updateTabButtons('world-br-indicators-chart', tab);
-      createWorldBrIndicatorsChart(tab);
-    }
-
-    // Função para criar gráfico de indicadores QS Latin America
-    function createLatamIndicatorsChart(tab) {
-      const years = data.latamIndicatorsYears;
-      let traces = [];
-
-      if (tab === 'main') {
-        // Principais indicadores
-        traces = [
-          createTrace(years, data.latamOverall, 'Pontuação Geral', colors.purple, 4),
-          createTrace(years, data.latamAcademicRep, 'Reputação Acadêmica', colors.blue, 4),
-          createTrace(years, data.latamEmployerRep, 'Reputação Empregadores', colors.orange, 4),
-          //createTrace(years, data.latamFacultyStudentRatio, 'Razão Professor/Aluno', colors.green, 4)
-        ];
-      } else if (tab === 'academic') {
-        // Indicadores acadêmicos
-        traces = [
-          createTrace(years, data.latamFacultyStudentRatio, 'Razão Professor/Aluno', colors.green, 3),
-          createTrace(years, data.latamFacultyWithPhD, 'Professores com Doutorado', colors.purple, 3),
-          createTrace(years, data.latamWebImpact, 'Impacto Web', colors.yellow, 3)
-        ];
-      } else if (tab === 'research') {
-        // Indicadores de pesquisa
-        traces = [
-          createTrace(years, data.latamPapersPerFaculty, 'Artigos por Professor', colors.pink, 3),
-          createTrace(years, data.latamCitationsPerPaper, 'Citações por Artigo', colors.red, 3),
-          createTrace(years, data.latamResearchNetwork, 'Rede de Pesquisa', colors.indigo, 3),
-          //createTrace(years, data.latamWebImpact, 'Impacto Web', colors.yellow, 3)
-        ];
-      }
-
-      Plotly.newPlot('latam-indicators-chart', traces, indicatorLayout(years[0], years[years.length - 1]), chartConfig);
-    }
-
-    // Classificação da UFF na América Latina por indicador (posição, eixo invertido)
-    function createLatamPosIndicatorsChart(tab) {
-      const years = data.latamIndicatorsYears;
-      const mk = (y, name, color, w) => createPositionTrace(years, y, name, color, w, 'na América Latina');
-
-      let traces = [];
-      if (tab === 'main') {
-        traces = [
-          mk(data.latamOverallPosition, 'Geral', colors.purple, 4),
-          mk(data.latamAcademicRepPosition, 'Reputação Acadêmica', colors.blue, 4),
-          mk(data.latamEmployerRepPosition, 'Reputação Empregadores', colors.orange, 4)
-        ];
-      } else if (tab === 'academic') {
-        traces = [
-          mk(data.latamFacultyStudentRatioPosition, 'Razão Professor/Aluno', colors.green, 3),
-          mk(data.latamFacultyWithPhDPosition, 'Professores com Doutorado', colors.purple, 3),
-          mk(data.latamWebImpactPosition, 'Impacto Web', colors.yellow, 3)
-        ];
-      } else if (tab === 'research') {
-        traces = [
-          mk(data.latamPapersPerFacultyPosition, 'Artigos por Professor', colors.pink, 3),
-          mk(data.latamCitationsPerPaperPosition, 'Citações por Artigo', colors.red, 3),
-          mk(data.latamResearchNetworkPosition, 'Rede de Pesquisa', colors.indigo, 3)
-        ];
-      }
-
-      Plotly.newPlot('latam-pos-indicators-chart', traces, {
-        ...positionLayout,
-        title: '',
-        xaxis: {
-          ...commonLayout.xaxis,
-          autorange: false,
-          range: [years[0] - 0.5, years[years.length - 1] + 0.5] // mesma janela do gráfico ao lado
-        },
-        yaxis: {
-          ...positionLayout.yaxis,
-          title: 'Posição na América Latina (menor = melhor)',
-          nticks: 6
-        }
-      }, chartConfig);
-    }
-
-    function changeLatamPosIndTab(tab) {
-      updateTabButtons('latam-pos-indicators-chart', tab);
-      createLatamPosIndicatorsChart(tab);
-    }
-
-    // Função auxiliar para criar traços com cores vivas
-    function createTrace(x, y, name, color, width) {
-      return {
-        x: x,
-        y: y,
-        type: 'scatter',
-        mode: 'lines+markers+text',
-        name: name,
-        line: {
-          color: color,
-          width: width,
-          shape: 'spline'
-        },
-        marker: {
-          color: color,
-          size: 8,
-          line: {
-            color: 'white',
-            width: 1
-          }
-        },
-        text: y.map(v => formatValue(v)),
-        textposition: 'top center',
-        textfont: {
-          size: 8,
-          color: color,
-          family: 'Inter, sans-serif'
-        },
-        hovertemplate: `<b>${name}:</b> %{y}<br><b>Ano:</b> %{x}<extra></extra>`
+      const abas = {
+        main: [
+          ['Pontuação Geral', data.worldOverall],
+          ['Reputação Acadêmica', data.worldAcademicRep],
+          ['Reputação Empregadores', data.worldEmployerRep],
+          ['Sustentabilidade', data.worldSustainability]
+        ],
+        academic: [
+          ['Razão Professor/Aluno', data.worldFacultyStudentRatio],
+          ['Citações por Professor', data.worldCitationsPerFaculty],
+          ['Resultados de Emprego', data.worldEmploymentOutcomes]
+        ],
+        international: [
+          ['Professores Internacionais', data.worldIntFacultyRatio],
+          ['Estudantes Internacionais', data.worldIntStudentsRatio],
+          ['Rede de Pesquisa', data.worldResearchNetwork],
+          ['Diversidade Estudantil', data.worldStudentDiversity]
+        ]
       };
+      graficoPontuacao('world-indicators-chart', data.worldIndicatorsYears, montar(abas[tab]));
+    }
+
+    // Posição no Brasil por indicador - QS World
+    function createWorldBrIndicatorsChart(tab) {
+      const abas = {
+        main: [
+          ['Geral', data.brOverall],
+          ['Reputação Acadêmica', data.brAcademicRep],
+          ['Reputação Empregadores', data.brEmployerRep],
+          ['Sustentabilidade', data.brSustainability]
+        ],
+        academic: [
+          ['Razão Professor/Aluno', data.brFacultyStudentRatio],
+          ['Citações por Professor', data.brCitationsPerFaculty],
+          ['Resultados de Emprego', data.brEmploymentOutcomes]
+        ],
+        international: [
+          ['Professores Internacionais', data.brIntFacultyRatio],
+          ['Estudantes Internacionais', data.brIntStudentsRatio],
+          ['Rede de Pesquisa', data.brResearchNetwork]
+        ]
+      };
+      graficoPosicao('world-br-indicators-chart', data.worldBrIndYears, montar(abas[tab]));
+    }
+
+    // Pontuação por indicador - QS Latin America
+    function createLatamIndicatorsChart(tab) {
+      const abas = {
+        main: [
+          ['Pontuação Geral', data.latamOverall],
+          ['Reputação Acadêmica', data.latamAcademicRep],
+          ['Reputação Empregadores', data.latamEmployerRep]
+        ],
+        academic: [
+          ['Razão Professor/Aluno', data.latamFacultyStudentRatio],
+          ['Professores com Doutorado', data.latamFacultyWithPhD],
+          ['Impacto Web', data.latamWebImpact]
+        ],
+        research: [
+          ['Artigos por Professor', data.latamPapersPerFaculty],
+          ['Citações por Artigo', data.latamCitationsPerPaper],
+          ['Rede de Pesquisa', data.latamResearchNetwork]
+        ]
+      };
+      graficoPontuacao('latam-indicators-chart', data.latamIndicatorsYears, montar(abas[tab]));
+    }
+
+    // Posição na América Latina por indicador - QS Latin America
+    function createLatamPosIndicatorsChart(tab) {
+      const abas = {
+        main: [
+          ['Geral', data.latamOverallPosition],
+          ['Reputação Acadêmica', data.latamAcademicRepPosition],
+          ['Reputação Empregadores', data.latamEmployerRepPosition]
+        ],
+        academic: [
+          ['Razão Professor/Aluno', data.latamFacultyStudentRatioPosition],
+          ['Professores com Doutorado', data.latamFacultyWithPhDPosition],
+          ['Impacto Web', data.latamWebImpactPosition]
+        ],
+        research: [
+          ['Artigos por Professor', data.latamPapersPerFacultyPosition],
+          ['Citações por Artigo', data.latamCitationsPerPaperPosition],
+          ['Rede de Pesquisa', data.latamResearchNetworkPosition]
+        ]
+      };
+      // A posição por indicador só existe a partir de 2023 (a geral de antes está no gráfico de posição)
+      const ini = data.latamIndicatorsYears.indexOf(2023);
+      graficoPosicao('latam-pos-indicators-chart', data.latamIndicatorsYears.slice(ini),
+        montar(abas[tab]).map(s => ({ ...s, valores: s.valores.slice(ini) })));
     }
 
     // Funções para trocar abas
@@ -1505,9 +972,19 @@
       createWorldIndicatorsChart(tab);
     }
 
+    function changeWorldBrIndTab(tab) {
+      updateTabButtons('world-br-indicators-chart', tab);
+      createWorldBrIndicatorsChart(tab);
+    }
+
     function changeLatamIndicatorsTab(tab) {
       updateTabButtons('latam-indicators-chart', tab);
       createLatamIndicatorsChart(tab);
+    }
+
+    function changeLatamPosIndTab(tab) {
+      updateTabButtons('latam-pos-indicators-chart', tab);
+      createLatamPosIndicatorsChart(tab);
     }
 
     function updateTabButtons(chartId, activeTab) {
