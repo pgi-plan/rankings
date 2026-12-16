@@ -521,7 +521,7 @@
           color: '#6b7280'
         },
         title: {
-          text: 'Posição (barra menor = melhor)',
+          text: 'Posição (barra maior = melhor)',
           font: {
             size: 12,
             color: '#6b7280'
@@ -530,13 +530,25 @@
       }
     };
 
-    // Cria um gráfico de barras de posição. O eixo Y parte do zero, então a altura
-    // da barra é proporcional à posição: barra mais baixa = melhor colocação.
+    // Cria um gráfico de barras de posição: quanto melhor a colocação, maior a barra
+    // (1º lugar > 3º lugar). O eixo Y é invertido, com o 1º lugar no topo, e as barras
+    // sobem a partir de uma base logo abaixo da pior posição da série.
     function graficoBarras(id, valores, cor, rotulo) {
-      const maximo = Math.max(...valores.filter(v => v !== null));
+      const pior = Math.max(...valores.filter(v => v !== null));
+      const passo = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find(p => pior / p <= 6);
+      const base = (Math.floor(pior / passo) + 1) * passo;
 
+      // Marcas do eixo: 1º lugar e múltiplos do passo até a base
+      const marcas = [1];
+      for (let m = passo; m <= base; m += passo) {
+        if (m - 1 >= passo * 0.6) marcas.push(m);
+      }
+
+      const p = pontos(valores);
       const trace = {
-        ...pontos(valores),
+        ...p,
+        base: base,
+        y: p.y.map(v => v - base), // da base até a posição
         type: 'bar',
         name: rotulo,
         marker: { color: cor },
@@ -547,7 +559,7 @@
           color: '#374151',
           family: 'Inter, sans-serif'
         },
-        hovertemplate: '<b>Ano:</b> %{customdata}<br><b>' + rotulo + ':</b> %{y}º<extra></extra>'
+        hovertemplate: '<b>Ano:</b> %{customdata}<br><b>' + rotulo + ':</b> %{text}º<extra></extra>'
       };
 
       const layout = {
@@ -557,9 +569,11 @@
         xaxis: { ...commonLayout.xaxis, showgrid: false },
         yaxis: {
           ...commonLayout.yaxis,
-          range: [0, maximo * 1.12], // folga para o rótulo da barra mais alta
-          tickformat: 'd',
-          nticks: 7
+          range: [base, 1 - base * 0.08], // invertido; folga no topo para o rótulo
+          zeroline: false,
+          tickmode: 'array',
+          tickvals: marcas,
+          ticktext: marcas.map(m => m + 'º')
         }
       };
 
