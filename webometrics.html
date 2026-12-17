@@ -84,7 +84,6 @@
       box-shadow: var(--card-shadow);
       transition: var(--transition);
       height: 100%;
-      margin-bottom: 20px;
       overflow: hidden;
       border-top: 4px solid;
     }
@@ -126,53 +125,15 @@
       opacity: 0.9;
     }
 
-    /* Cores únicas para cada card */
-    .card-1 {
-      border-top-color: #3B82F6;
+    /* Uma cor por recorte (--c), igual nos cards e nos gráficos */
+    .indicator-card {
+      background: white;
+      border-top-color: var(--c);
     }
 
-    .card-1 .indicator-value {
-      color: #3B82F6;
-    }
-
-    .card-1 .card-icon {
-      color: #3B82F6;
-    }
-
-    .card-2 {
-      border-top-color: #10B981;
-    }
-
-    .card-2 .indicator-value {
-      color: #10B981;
-    }
-
-    .card-2 .card-icon {
-      color: #10B981;
-    }
-
-    .card-3 {
-      border-top-color: #F59E0B;
-    }
-
-    .card-3 .indicator-value {
-      color: #F59E0B;
-    }
-
-    .card-3 .card-icon {
-      color: #F59E0B;
-    }
-
-    .card-4 {
-      border-top-color: #EF4444;
-    }
-
-    .card-4 .indicator-value {
-      color: #EF4444;
-    }
-
-    .card-4 .card-icon {
-      color: #EF4444;
+    .indicator-card .indicator-value,
+    .indicator-card .card-icon {
+      color: var(--c);
     }
 
     /* Section Headers */
@@ -181,7 +142,6 @@
       border-radius: var(--border-radius);
       box-shadow: var(--card-shadow);
       padding: 20px;
-      margin-bottom: 20px;
       border-left: 4px solid;
     }
 
@@ -211,8 +171,7 @@
       background: white;
       border-radius: var(--border-radius);
       box-shadow: var(--card-shadow);
-      padding: 20px;
-      margin-bottom: 25px;
+      padding: 20px 20px 16px;
       height: 100%;
     }
 
@@ -230,7 +189,7 @@
       font-size: 0.75rem;
       line-height: 1.4;
       color: #6b7280;
-      margin: 10px 0 0;
+      margin: 6px 0 0;
     }
 
     .chart-note a,
@@ -302,7 +261,7 @@
     </div>
 
     <!-- Cards Classificações Webometrics -->
-    <div class="row mb-4">
+    <div class="row mb-2">
       <div class="col-12 mb-3">
         <div class="section-header ranking-section">
           <h2 class="section-title">
@@ -311,23 +270,8 @@
         </div>
       </div>
 
-      <!-- Card 1: Entre as Federais (2026.2) -->
       <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-1">
-          <div class="card-body text-center">
-            <div class="card-icon">
-              <i class="fas fa-university"></i>
-            </div>
-            <h5 class="card-title">Entre as Federais</h5>
-            <div class="indicator-value">7º</div>
-            <p class="card-subtitle">2026.2 | Webometrics</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 2: Posição no Brasil (2026.2) -->
-      <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-2">
+        <div class="indicator-card" style="--c: #15803D">
           <div class="card-body text-center">
             <div class="card-icon">
               <i class="fas fa-flag"></i>
@@ -339,9 +283,21 @@
         </div>
       </div>
 
-      <!-- Card 3: Posição na América Latina (2026.2) -->
       <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-3">
+        <div class="indicator-card" style="--c: #1D6FB8">
+          <div class="card-body text-center">
+            <div class="card-icon">
+              <i class="fas fa-university"></i>
+            </div>
+            <h5 class="card-title">Entre as Federais</h5>
+            <div class="indicator-value">7º</div>
+            <p class="card-subtitle">2026.2 | Webometrics</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 mb-3">
+        <div class="indicator-card" style="--c: #C2620A">
           <div class="card-body text-center">
             <div class="card-icon">
               <i class="fas fa-map-marked-alt"></i>
@@ -353,14 +309,13 @@
         </div>
       </div>
 
-      <!-- Card 4: Posição Mundial (2026.2) -->
       <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-4">
+        <div class="indicator-card" style="--c: #B42318">
           <div class="card-body text-center">
             <div class="card-icon">
               <i class="fas fa-globe"></i>
             </div>
-            <h5 class="card-title">Posição Mundial da UFF</h5>
+            <h5 class="card-title">Posição Mundial</h5>
             <div class="indicator-value">487º</div>
             <p class="card-subtitle">2026.2 | Webometrics</p>
           </div>
@@ -369,51 +324,47 @@
     </div>
 
     <!-- Gráficos de Evolução -->
-    <div class="row mb-5">
-      <div class="col-lg-6 p-3">
+    <div class="row">
+      <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Posição da UFF entre as Federais (2013-2026)</h4>
-          <div id="federais-chart"></div>
-          <p class="chart-note">
-            <strong>Nota:</strong> 2026.1 e 2026.2 são as duas edições de 2026, obtidas no site atual
-            (<a href="https://www.webometrics.org/" target="_blank" rel="noopener">webometrics.org</a>). Os dados até 2025 vêm do
-            antigo site oficial, hoje desativado, e podem diferir dos valores exibidos no site atual. Não há posição entre as federais para 2026.1.
-          </p>
-        </div>
-      </div>
-
-      <div class="col-lg-6 p-3 mb-3">
-        <div class="chart-container">
-          <h4 class="chart-title">Posição da UFF no Brasil (2013-2026)</h4>
+          <h4 class="chart-title">Posição no Brasil</h4>
           <div id="brasil-chart"></div>
           <p class="chart-note">
-            <strong>Nota:</strong> 2026.1 e 2026.2 são as duas edições de 2026, obtidas no site atual
-            (<a href="https://www.webometrics.org/" target="_blank" rel="noopener">webometrics.org</a>). Os dados até 2025 vêm do
-            antigo site oficial, hoje desativado, e podem diferir dos valores exibidos no site atual.
+            <strong>Nota:</strong> dados de 2026 do site atual (<a href="https://www.webometrics.org/" target="_blank" rel="noopener">webometrics.org</a>).
+            Os anteriores vêm do antigo site oficial, hoje desativado, e podem diferir dos exibidos no site atual.
           </p>
         </div>
       </div>
 
-      <div class="col-lg-6 mb-3">
+      <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Posição da UFF na América Latina (2013-2026)</h4>
+          <h4 class="chart-title">Posição entre as Federais</h4>
+          <div id="federais-chart"></div>
+          <p class="chart-note">
+            <strong>Nota:</strong> dados de 2026 do site atual (<a href="https://www.webometrics.org/" target="_blank" rel="noopener">webometrics.org</a>).
+            Os anteriores vêm do antigo site oficial, hoje desativado, e podem diferir dos exibidos no site atual. Sem posição em 2026.1.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-6 mb-4">
+        <div class="chart-container">
+          <h4 class="chart-title">Posição na América Latina</h4>
           <div id="latam-chart"></div>
           <p class="chart-note">
-            <strong>Nota:</strong> 2026.1 e 2026.2 são as duas edições de 2026, obtidas no site atual
-            (<a href="https://www.webometrics.org/" target="_blank" rel="noopener">webometrics.org</a>). Os dados até 2025 vêm do
-            antigo site oficial, hoje desativado, e podem diferir dos valores exibidos no site atual. Não há posição na América Latina para 2025.
+            <strong>Nota:</strong> dados de 2026 do site atual (<a href="https://www.webometrics.org/" target="_blank" rel="noopener">webometrics.org</a>).
+            Os anteriores vêm do antigo site oficial, hoje desativado, e podem diferir dos exibidos no site atual. Sem posição em 2025.
           </p>
         </div>
       </div>
 
-      <div class="col-lg-6 mb-3">
+      <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Posição Mundial da UFF (2013-2026)</h4>
+          <h4 class="chart-title">Posição Mundial</h4>
           <div id="mundo-chart"></div>
           <p class="chart-note">
-            <strong>Nota:</strong> 2026.1 e 2026.2 são as duas edições de 2026, obtidas no site atual
-            (<a href="https://www.webometrics.org/" target="_blank" rel="noopener">webometrics.org</a>). Os dados até 2025 vêm do
-            antigo site oficial, hoje desativado, e podem diferir dos valores exibidos no site atual.
+            <strong>Nota:</strong> dados de 2026 do site atual (<a href="https://www.webometrics.org/" target="_blank" rel="noopener">webometrics.org</a>).
+            Os anteriores vêm do antigo site oficial, hoje desativado, e podem diferir dos exibidos no site atual.
           </p>
         </div>
       </div>
@@ -448,150 +399,100 @@
     // Assim 2026.1 e 2026.2 ficam com o mesmo espaçamento das demais; o rótulo vem de data.edicoes.
     data.posX = data.edicoes.map((_, i) => 2013 + i);
 
-    // Pontos de uma série, ignorando edições sem dado (null)
-    function pontos(valores) {
-      const idx = valores.map((_, i) => i).filter(i => valores[i] !== null);
-      return {
-        x: idx.map(i => data.posX[i]),
-        y: idx.map(i => valores[i]),
-        text: idx.map(i => valores[i].toString()),
-        customdata: idx.map(i => data.edicoes[i])
-      };
-    }
-
-    // Cores para gráficos
+    // Uma cor por recorte, igual nos cards e nos gráficos
     const colors = {
-      azul: '#3B82F6',
-      verde: '#10B981',
-      laranja: '#F59E0B',
-      vermelho: '#EF4444'
+      brasil: '#15803D',
+      federais: '#1D6FB8',
+      latam: '#C2620A',
+      mundo: '#B42318'
     };
 
-    // Configurações do gráfico
-    const chartConfig = {
-      responsive: true,
-      displayModeBar: false,
-      displaylogo: false,
-      modeBarButtonsToRemove: ['lasso2d', 'select2d']
-    };
+    const chartConfig = { responsive: true, displayModeBar: false, displaylogo: false };
+    const FONTE = 'Inter, sans-serif';
 
-    // Layout comum
-    const commonLayout = {
-      paper_bgcolor: 'rgba(0,0,0,0)',
-      plot_bgcolor: 'rgba(0,0,0,0)',
-      font: {
-        family: 'Inter, sans-serif',
-        color: '#1f2937'
-      },
-      margin: { t: 40, r: 30, b: 60, l: 60 },
-      hovermode: 'closest',
-      showlegend: false,
-      xaxis: {
-        fixedrange: true,
-        gridcolor: 'rgba(0,0,0,0.05)',
-        showgrid: true,
-        showline: true,
-        linecolor: 'rgba(0,0,0,0.1)',
-        linewidth: 1,
-        tickmode: 'array',
-        tickvals: data.posX,
-        ticktext: data.edicoes,
-        tickangle: 45,
-        tickfont: {
-          size: 10,
-          color: '#6b7280'
-        },
-        title: {
-          text: 'Ano',
-          font: {
-            size: 12,
-            color: '#6b7280'
-          }
-        }
-      },
-      yaxis: {
-        fixedrange: true,
-        gridcolor: 'rgba(0,0,0,0.05)',
-        showgrid: true,
-        showline: true,
-        linecolor: 'rgba(0,0,0,0.1)',
-        linewidth: 1,
-        tickfont: {
-          size: 10,
-          color: '#6b7280'
-        },
-        title: {
-          text: 'Posição (barra maior = melhor)',
-          font: {
-            size: 12,
-            color: '#6b7280'
-          }
-        }
-      }
-    };
+    // Posição em barras: quanto melhor a colocação, maior a barra. O eixo Y é invertido e as barras
+    // sobem de uma base logo abaixo da pior posição da série. Todas as edições trazem o valor
+    // escrito; por isso não há marcas no eixo Y. Edição sem dado (null) fica vazia.
+    function graficoBarras(id, valores, cor, nome) {
+      const gd = document.getElementById(id);
+      const idx = valores.map((_, i) => i).filter(i => valores[i] !== null);
+      const rotulos = idx.map(i => valores[i] + 'º');
 
-    // Cria um gráfico de barras de posição: quanto melhor a colocação, maior a barra
-    // (1º lugar > 3º lugar). O eixo Y é invertido, com o 1º lugar no topo, e as barras
-    // sobem a partir de uma base logo abaixo da pior posição da série.
-    function graficoBarras(id, valores, cor, rotulo) {
-      const pior = Math.max(...valores.filter(v => v !== null));
-      const passo = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find(p => pior / p <= 6);
-      const base = (Math.floor(pior / passo) + 1) * passo;
+      const pior = Math.max(...idx.map(i => valores[i]));
+      const melhor = Math.min(...idx.map(i => valores[i]));
+      const passo = [1, 2, 5, 10, 20, 50, 100, 200, 500].find(p => pior / p <= 6);
+      let base = (Math.floor(pior / passo) + 1) * passo;
+      if (base - pior < base * 0.08) base += passo; // folga para a pior posição não virar um traço
 
-      // Marcas do eixo: 1º lugar e múltiplos do passo até a base
-      const marcas = [1];
-      for (let m = passo; m <= base; m += passo) {
-        if (m - 1 >= passo * 0.6) marcas.push(m);
-      }
+      // Sobra espaço acima da maior barra para o rótulo
+      const faixa = angulo => [base, base + (melhor - base) / (angulo ? 0.84 : 0.9)];
 
-      const p = pontos(valores);
-      const trace = {
-        ...p,
-        base: base,
-        y: p.y.map(v => v - base), // da base até a posição
+      Plotly.newPlot(gd, [{
         type: 'bar',
-        name: rotulo,
+        name: nome,
+        x: idx.map(i => data.posX[i]),
+        base: base,
+        y: idx.map(i => valores[i] - base),
         marker: { color: cor },
+        text: rotulos.map(t => `<b>${t}</b>`),
         textposition: 'outside',
         textangle: 0,
-        textfont: {
-          size: 11,
-          color: '#374151',
-          family: 'Inter, sans-serif'
-        },
-        hovertemplate: '<b>Ano:</b> %{customdata}<br><b>' + rotulo + ':</b> %{text}º<extra></extra>'
-      };
-
-      const layout = {
-        ...commonLayout,
-        title: '',
-        bargap: 0.35,
-        xaxis: { ...commonLayout.xaxis, showgrid: false },
-        yaxis: {
-          ...commonLayout.yaxis,
-          range: [base, 1 - base * 0.08], // invertido; folga no topo para o rótulo
+        constraintext: 'none',
+        cliponaxis: false,
+        textfont: { size: 12, color: '#1f2937', family: FONTE },
+        customdata: idx.map(i => data.edicoes[i]),
+        hovertemplate: `<b>%{customdata}</b><br>${nome}: %{text}<extra></extra>`
+      }], {
+        height: 320,
+        bargap: 0.28,
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0)',
+        font: { family: FONTE, color: '#1f2937' },
+        margin: { t: 6, r: 8, b: 46, l: 8 },
+        hovermode: 'closest',
+        hoverlabel: { bgcolor: 'white', bordercolor: '#cfe3d6', font: { family: FONTE, size: 12, color: '#1f2937' } },
+        showlegend: false,
+        xaxis: {
+          fixedrange: true,
+          showgrid: false,
           zeroline: false,
+          showline: true,
+          linecolor: '#d1d5db',
           tickmode: 'array',
-          tickvals: marcas,
-          ticktext: marcas.map(m => m + 'º')
+          tickvals: data.posX,
+          ticktext: data.edicoes,
+          tickangle: 0,
+          tickfont: { size: 11, color: '#6b7280' },
+          range: [data.posX[0] - 0.5, data.posX[data.posX.length - 1] + 0.5]
+        },
+        yaxis: { fixedrange: true, visible: false, range: faixa(0) }
+      }, chartConfig);
+
+      // Espaço apertado (celular): rótulos e edições na vertical
+      const letras = Math.max(...rotulos.map(t => t.length));
+      const ajustar = () => {
+        const eixo = gd._fullLayout.xaxis;
+        const pxPorEdicao = eixo._length / (eixo.range[1] - eixo.range[0]);
+        const angulo = pxPorEdicao < letras * 7.2 ? -90 : 0;
+        const anguloEdicoes = pxPorEdicao < 39 ? -90 : 0; // largura de "2026.1"
+        if (gd.data[0].textangle !== angulo || gd.layout.xaxis.tickangle !== anguloEdicoes) {
+          Plotly.update(gd, { textangle: angulo }, { 'yaxis.range': faixa(angulo), 'xaxis.tickangle': anguloEdicoes });
         }
       };
-
-      Plotly.newPlot(id, [trace], layout, chartConfig);
+      gd.on('plotly_relayout', ajustar);
+      ajustar();
     }
 
     // Inicializar gráficos
     function initCharts() {
-      graficoBarras('federais-chart', data.federais, colors.azul, 'Posição entre Federais'); // sem 2026.1
-      graficoBarras('brasil-chart', data.brasil, colors.verde, 'Posição no Brasil');
-      graficoBarras('latam-chart', data.latam, colors.laranja, 'Posição América Latina'); // sem 2025
-      graficoBarras('mundo-chart', data.mundo, colors.vermelho, 'Posição Mundial');
+      graficoBarras('brasil-chart', data.brasil, colors.brasil, 'Posição no Brasil');
+      graficoBarras('federais-chart', data.federais, colors.federais, 'Entre as federais'); // sem 2026.1
+      graficoBarras('latam-chart', data.latam, colors.latam, 'Posição na América Latina'); // sem 2025
+      graficoBarras('mundo-chart', data.mundo, colors.mundo, 'Posição mundial');
     }
 
     // Inicializar
-    document.addEventListener('DOMContentLoaded', function () {
-      initCharts();
-    });
+    document.addEventListener('DOMContentLoaded', initCharts);
   </script>
 
   <!-- ===== Séries temporais responsivas: botão por gráfico (celular: desde 2021) ===== -->
