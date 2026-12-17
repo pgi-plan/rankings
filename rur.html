@@ -85,7 +85,6 @@
       box-shadow: var(--card-shadow);
       transition: var(--transition);
       height: 100%;
-      margin-bottom: 20px;
       overflow: hidden;
       border-top: 4px solid;
     }
@@ -130,7 +129,7 @@
     /* Cor de cada card (as mesmas dos gráficos) */
     .card-1 { --c: #1E3A8A; } /* Posição no Brasil */
     .card-2 { --c: #2563EB; } /* Posição Mundial */
-    .card-3 { --c: #1E3A8A; } /* Pontuação */
+    .card-3 { --c: #B7801A; } /* Pontuação */
     .card-4 { --c: #0E7490; } /* Entre as federais */
     .card-5 { --c: #0D9488; } /* Teaching */
     .card-6 { --c: #7C4DCC; } /* Research */
@@ -153,7 +152,6 @@
       border-radius: var(--border-radius);
       box-shadow: var(--card-shadow);
       padding: 20px;
-      margin-bottom: 20px;
       border-left: 4px solid;
     }
 
@@ -192,7 +190,6 @@
       border-radius: var(--border-radius);
       box-shadow: var(--card-shadow);
       padding: 20px;
-      margin-bottom: 25px;
       height: 100%;
     }
 
@@ -203,14 +200,6 @@
       margin-bottom: 15px;
       padding-bottom: 10px;
       border-bottom: 1px solid #e6eaf3;
-    }
-
-    .chart-notes {
-      font-size: 0.85rem;
-      color: #6b7280;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid #f3f4f6;
     }
 
     /* Tabs */
@@ -226,8 +215,7 @@
 
     .tab-btn {
       flex: 1;
-      min-width: 100px;
-      padding: 8px 12px;
+      padding: 8px 6px;
       background: transparent;
       border: none;
       border-radius: 6px;
@@ -249,25 +237,26 @@
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
     }
 
-    /* A aba ativa usa a cor do indicador */
-    .indicators-tab.active {
-      color: var(--c);
+    /* Um quadro por indicador, embaixo do seu card */
+    .quadros {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
     }
 
-    /* Três gráficos do indicador dentro do mesmo card */
-    .sub-chart {
-      height: 100%;
+    .quadro {
+      min-width: 0;
+      padding: 10px 8px 2px;
       border: 1px solid #e6eaf3;
+      border-top: 3px solid var(--c);
       border-radius: 8px;
-      padding: 14px 12px 6px;
     }
 
-    .sub-chart h5 {
-      font-size: 0.95rem;
+    .quadro h5 {
+      margin: 0;
+      padding: 0 4px;
+      font-size: 0.9rem;
       font-weight: 600;
-      color: #374151;
-      text-align: center;
-      margin-bottom: 4px;
     }
 
     /* Footer */
@@ -285,6 +274,12 @@
     }
 
     /* Responsive */
+    @media (max-width: 1199.98px) {
+      .quadros {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     @media (max-width: 992px) {
       .dashboard-header {
         padding: 25px;
@@ -300,6 +295,16 @@
     }
 
     @media (max-width: 768px) {
+      .quadros {
+        grid-template-columns: 1fr;
+      }
+
+      .tab-btn {
+        padding: 8px 4px;
+        font-size: 0.8rem;
+        line-height: 1.25;
+      }
+
       .dashboard-header h1 {
         font-size: 1.6rem;
       }
@@ -323,7 +328,7 @@
     </div>
 
     <!-- Cards RUR World -->
-    <div class="row mb-4">
+    <div class="row mb-2">
       <div class="col-12 mb-3">
         <div class="section-header world-section">
           <h2 class="section-title">
@@ -382,7 +387,7 @@
               <i class="fas fa-star"></i>
             </div>
             <h5 class="card-title">Pontuação</h5>
-            <div class="indicator-value">52.063</div>
+            <div class="indicator-value">52,063</div>
             <p class="card-subtitle">2026 | RUR World</p>
           </div>
         </div>
@@ -390,38 +395,31 @@
     </div>
 
     <!-- Gráficos RUR World -->
-    <div class="row mb-5">
-      <div class="col-lg-6 p-3">
+    <div class="row mb-3">
+      <div class="col-lg-4 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Posição da UFF no Brasil - RUR World</h4>
+          <h4 class="chart-title">Posição no Brasil</h4>
           <div id="world-brazil-chart"></div>
         </div>
       </div>
 
-      <div class="col-lg-6 p-3">
+      <div class="col-lg-4 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Posição Mundial da UFF - RUR World</h4>
+          <h4 class="chart-title">Posição Mundial</h4>
           <div id="world-world-chart"></div>
         </div>
       </div>
 
-      <div class="col-lg-6 p-3">
+      <div class="col-lg-4 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Pontuação da UFF - RUR World</h4>
+          <h4 class="chart-title">Pontuação</h4>
           <div id="world-score-chart"></div>
-        </div>
-      </div>
-
-      <div class="col-lg-6 p-3">
-        <div class="chart-container">
-          <h4 class="chart-title">Comparação de Rankings RUR (2026)</h4>
-          <div id="world-rankings-chart"></div>
         </div>
       </div>
     </div>
 
     <!-- Cards RUR Indicators -->
-    <div class="row mb-4">
+    <div class="row mb-2">
       <div class="col-12 mb-3">
         <div class="section-header indicators-section">
           <h2 class="section-title">
@@ -487,36 +485,19 @@
       </div>
     </div>
 
-    <!-- Gráficos RUR Indicators -->
-    <div class="row mb-4">
+    <!-- Um quadro por indicador; as abas trocam o que eles mostram (ver mostrarQuadros) -->
+    <div class="row">
       <div class="col-12 mb-3">
         <div class="chart-container">
           <h4 class="chart-title">Evolução por Indicador</h4>
-          <div class="chart-tabs mb-3" id="indicator-tabs">
-            <button type="button" class="tab-btn indicators-tab active" data-tab="teaching" style="--c: #0D9488">Teaching</button>
-            <button type="button" class="tab-btn indicators-tab" data-tab="research" style="--c: #7C4DCC">Research</button>
-            <button type="button" class="tab-btn indicators-tab" data-tab="international" style="--c: #D65F1E">International Diversity</button>
-            <button type="button" class="tab-btn indicators-tab" data-tab="financial" style="--c: #A3195B">Financial Sustainability</button>
+          <div class="chart-tabs" id="quadros-abas">
+            <button type="button" class="tab-btn" data-aba="brasil">Posição no Brasil</button>
+            <button type="button" class="tab-btn" data-aba="mundo">Posição Mundial</button>
+            <button type="button" class="tab-btn" data-aba="nota">Pontuação</button>
           </div>
-          <div class="row g-3">
-            <div class="col-lg-4">
-              <div class="sub-chart">
-                <h5>Posição no Brasil</h5>
-                <div id="indicators-brazil-chart"></div>
-              </div>
-            </div>
-            <div class="col-lg-4">
-              <div class="sub-chart">
-                <h5>Posição Mundial</h5>
-                <div id="indicators-world-chart"></div>
-              </div>
-            </div>
-            <div class="col-lg-4">
-              <div class="sub-chart">
-                <h5>Pontuação</h5>
-                <div id="indicators-score-chart"></div>
-              </div>
-            </div>
+          <div class="quadros" id="quadros"></div>
+          <div class="ts-toggle-wrap">
+            <button type="button" class="ts-chart-toggle" id="quadros-botao"><i></i><span></span></button>
           </div>
         </div>
       </div>
@@ -566,52 +547,68 @@
     const financialWorld = [493, 646, 103, 371, 904, 911, 885];
     const financialScore = [53.981, 44.492, 81.402, 65.917, 28.402, 31.869, 36.446];
 
-    // Uma cor por série/indicador, igual nos cards, nas abas e nos gráficos
+    // Uma cor por série/indicador, igual nos cards e nos gráficos
     const colors = {
       brasil: '#1E3A8A',
       mundo: '#2563EB',
-      pontuacao: '#1E3A8A'
+      pontuacao: '#B7801A'
     };
 
-    const indicadores = {
-      teaching: { nome: 'Teaching', cor: '#0D9488', brasil: teachingBrazil, mundo: teachingWorld, nota: teachingScore },
-      research: { nome: 'Research', cor: '#7C4DCC', brasil: researchBrazil, mundo: researchWorld, nota: researchScore },
-      international: { nome: 'Internat.<br>Diversity', cor: '#D65F1E', brasil: intdivBrazil, mundo: intdivWorld, nota: intdivScore },
-      financial: { nome: 'Financial<br>Sustain.', cor: '#A3195B', brasil: financialBrazil, mundo: financialWorld, nota: financialScore }
-    };
+    const indicadores = [
+      { nome: 'Teaching', cor: '#0D9488', brasil: teachingBrazil, mundo: teachingWorld, nota: teachingScore },
+      { nome: 'Research', cor: '#7C4DCC', brasil: researchBrazil, mundo: researchWorld, nota: researchScore },
+      { nome: 'International Diversity', cor: '#D65F1E', brasil: intdivBrazil, mundo: intdivWorld, nota: intdivScore },
+      { nome: 'Financial Sustainability', cor: '#A3195B', brasil: financialBrazil, mundo: financialWorld, nota: financialScore }
+    ];
 
     // Configurações do gráfico
-    const chartConfig = {
-      responsive: true,
-      displayModeBar: false,
-      displaylogo: false,
-      modeBarButtonsToRemove: ['lasso2d', 'select2d'],
-      toImageButtonOptions: {
-        format: 'png',
-        filename: 'uff-rur-ranking',
-        height: 500,
-        width: 1000,
-        scale: 1
-      }
-    };
+    const chartConfig = { responsive: true, displayModeBar: false, displaylogo: false };
 
-    const CINZA = '#6b7280';
-    const TEXTO = '#374151';
     const FONTE = 'Inter, sans-serif';
+    const INICIO_CELULAR = 2021; // no celular os gráficos abrem desde 2021 (ver script no fim do arquivo)
 
-    // Anos sem dado no meio da série (2020): o espaço fica vazio e identificado
-    const todosAnos = Array.from({ length: years[years.length - 1] - years[0] + 1 }, (_, i) => years[0] + i);
-    const semDado = todosAnos.filter(a => !years.includes(a));
+    const ordinal = v => v + 'º';
+    const decimal = v => v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-    // Layout comum (a cada chamada, objetos novos: o Plotly grava ranges de volta no layout)
-    function layoutBase(gd, altura) {
-      const inicio = gd._tsCompact ? 2021 : years[0]; // mantém a janela escolhida no celular ao trocar de aba
-      return {
-        height: altura,
+    // ===== Gráficos em barras =====
+    // Todos os anos trazem o valor escrito; por isso não há marcas no eixo Y.
+    //   opcoes: { nome, cor, tipo, escala?, compacto? }
+    //     tipo 'pontos'  - barras a partir do zero;
+    //     tipo 'posicao' - quanto melhor a colocação, maior a barra: o eixo é invertido e as
+    //                      barras sobem de uma base logo abaixo da pior posição.
+    //     escala: limites comuns a mais de um gráfico, para permitir a comparação entre eles.
+    //     compacto: versão menor, para os quadros.
+    function graficoBarras(id, valores, opcoes) {
+      const gd = document.getElementById(id);
+      const fonte = opcoes.compacto ? 10.5 : 12;
+      const posicao = opcoes.tipo === 'posicao';
+      const rotulos = valores.map(posicao ? ordinal : decimal);
+      const { base, topo } = opcoes.escala || calcularEscala(opcoes.tipo, valores);
+
+      // Sobra espaço acima da maior barra para o rótulo
+      const faixa = angulo => [base, base + (topo - base) / (angulo ? 0.76 : 0.88)];
+
+      Plotly.newPlot(gd, [{
+        type: 'bar',
+        name: opcoes.nome,
+        x: years,
+        base: base,
+        y: valores.map(v => v - base),
+        marker: { color: opcoes.cor },
+        text: rotulos.map(t => `<b>${t}</b>`),
+        textposition: 'outside',
+        textangle: 0,
+        constraintext: 'none',
+        cliponaxis: false,
+        textfont: { size: fonte, color: '#1f2937', family: FONTE },
+        hovertemplate: `<b>%{x}</b><br>${opcoes.nome}: %{text}<extra></extra>`
+      }], {
+        height: opcoes.compacto ? 210 : 320,
+        bargap: 0.28,
         paper_bgcolor: 'rgba(0,0,0,0)',
         plot_bgcolor: 'rgba(0,0,0,0)',
         font: { family: FONTE, color: '#1f2937' },
-        margin: { t: 16, r: 14, b: 34, l: 58 },
+        margin: { t: 6, r: 8, b: 34, l: 8 },
         hovermode: 'closest',
         hoverlabel: { bgcolor: 'white', bordercolor: '#d5dcec', font: { family: FONTE, size: 12, color: '#1f2937' } },
         showlegend: false,
@@ -621,175 +618,95 @@
           showline: true,
           linecolor: '#cbd5e1',
           tickmode: 'array',
-          tickvals: todosAnos,
-          tickfont: { size: 11, color: CINZA },
-          range: [inicio - 0.5, years[years.length - 1] + 0.5]
+          tickvals: years,
+          tickangle: 0,
+          tickfont: { size: 11, color: '#6b7280' },
+          range: [(gd._tsCompact ? INICIO_CELULAR : years[0]) - 0.5, years[years.length - 1] + 0.5] // ao trocar de aba, mantém a janela
         },
-        yaxis: {
-          fixedrange: true,
-          gridcolor: 'rgba(15,31,75,0.06)',
-          zeroline: false,
-          tickfont: { size: 10, color: CINZA },
-          title: { font: { size: 11, color: CINZA }, standoff: 8 }
-        },
-        annotations: semDado.map(ano => ({
-          x: ano, xref: 'x', y: 0.02, yref: 'paper', yanchor: 'bottom',
-          text: 'sem<br>dado', showarrow: false, font: { size: 9, color: '#9ca3af' }
-        }))
+        yaxis: { fixedrange: true, visible: false, range: faixa(0) }
+      }, chartConfig);
+
+      // Espaço apertado (celular): rótulos e anos na vertical
+      const maisLongo = arr => Math.max(...arr.map(t => t.length));
+      const ajustar = () => {
+        const eixo = gd._fullLayout.xaxis;
+        const pxPorAno = eixo._length / (eixo.range[1] - eixo.range[0]);
+        const angulo = pxPorAno < maisLongo(rotulos) * fonte * 0.6 ? -90 : 0;
+        const anguloAnos = pxPorAno < 28 ? -90 : 0;
+        if (gd.data[0].textangle !== angulo || gd.layout.xaxis.tickangle !== anguloAnos) {
+          Plotly.update(gd, { textangle: angulo }, { 'yaxis.range': faixa(angulo), 'xaxis.tickangle': anguloAnos }, [0]);
+        }
       };
+      if (gd._ajustar) gd.removeListener('plotly_relayout', gd._ajustar); // gráfico com abas
+      gd._ajustar = ajustar;
+      gd.on('plotly_relayout', ajustar);
+      ajustar();
     }
 
-    // Escala das posições: 1º lugar no topo e base logo abaixo da pior posição da série
-    function escalaPosicao(valores, passos) {
-      const pior = Math.max(...valores);
-      const passo = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find(p => pior / p <= passos);
-      let base = (Math.floor(pior / passo) + 1) * passo;
-      if (base - pior < base * 0.08) base += passo;
-      const marcas = [1];
-      for (let m = passo; m <= base; m += passo) {
-        if (m - 1 >= passo * 0.6) marcas.push(m);
-      }
-      return {
-        base,
-        eixo: folga => ({
-          range: [base, base - (base - 1) * (1 + folga)], // invertido
-          tickmode: 'array',
-          tickvals: marcas,
-          ticktext: marcas.map(m => m + 'º')
-        })
-      };
+    function calcularEscala(tipo, ...series) {
+      const valores = series.flat();
+      const maior = Math.max(...valores);
+      if (tipo === 'pontos') return { base: 0, topo: maior };
+      const passo = [1, 2, 5, 10, 20, 50, 100, 200, 500].find(p => maior / p <= 6);
+      let base = (Math.floor(maior / passo) + 1) * passo;
+      if (base - maior < base * 0.08) base += passo;
+      return { base, topo: Math.min(...valores) };
     }
 
-    // Posição em barras: quanto melhor a colocação, maior a barra
-    function graficoPosicao(id, valores, cor, rotulo, altura) {
-      const gd = document.getElementById(id);
-      const escala = escalaPosicao(valores, 6);
-      const layout = layoutBase(gd, altura);
-      layout.bargap = 0.38;
-      Object.assign(layout.yaxis, escala.eixo(0.08));
-      layout.yaxis.title.text = 'Posição (barra maior = melhor)';
+    const celular = () => window.innerWidth < 768;
+    const quadros = { aba: 'brasil', resumido: celular() };
 
-      Plotly.newPlot(gd, [{
-        type: 'bar',
-        x: years,
-        base: escala.base,
-        y: valores.map(v => v - escala.base),
-        marker: { color: cor },
-        text: valores.map(v => v + 'º'),
-        textposition: 'outside',
-        textangle: 0,
-        textfont: { size: 12, color: TEXTO, family: FONTE },
-        hovertemplate: `<b>%{x}</b><br>${rotulo}: <b>%{text}</b><extra></extra>`
-      }], layout, chartConfig);
-    }
+    // Os quatro indicadores de uma vez, na mesma escala. A aba escolhe a série: brasil, mundo ou nota
+    function mostrarQuadros() {
+      const { aba, resumido } = quadros;
+      const tipo = aba === 'nota' ? 'pontos' : 'posicao';
+      const escala = calcularEscala(tipo, ...indicadores.map(i => i[aba]));
 
-    // Pontuação em linha; o trecho sobre anos sem dado fica pontilhado
-    function graficoPontuacao(id, valores, cor, altura) {
-      const gd = document.getElementById(id);
-      const layout = layoutBase(gd, altura);
-      const min = Math.min(...valores), max = Math.max(...valores);
-      const passo = max - min > 30 ? 20 : max - min > 12 ? 10 : 5;
-      Object.assign(layout.yaxis, {
-        range: [Math.floor(min / passo - 0.4) * passo, Math.min(100, Math.ceil(max / passo + 0.3) * passo)],
-        dtick: passo
+      document.querySelectorAll('#quadros-abas .tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.aba === aba);
+        btn.setAttribute('aria-pressed', btn.dataset.aba === aba);
       });
-      layout.yaxis.title.text = 'Pontuação (escala de 0 a 100)';
-
-      const nota = ano => years.includes(ano) ? valores[years.indexOf(ano)] : null;
-      const lado = todosAnos.map(ano => {
-        const i = years.indexOf(ano);
-        if (i < 0) return 'top center';
-        const ant = valores[i - 1], prox = valores[i + 1], v = valores[i];
-        if (ant === undefined) return v > prox ? 'top center' : 'bottom center';
-        if (prox === undefined) return v >= ant ? 'top center' : 'bottom center';
-        if (v >= ant && v >= prox) return 'top center';
-        if (v <= ant && v <= prox) return 'bottom center';
-        return Math.abs(prox - ant) < (max - min) * 0.2 ? 'top center' : prox > ant ? 'top left' : 'top right';
+      indicadores.forEach((i, k) => {
+        const gd = document.getElementById('quadro-' + (k + 1));
+        gd._tsIndexed = true; // sem botão em cada quadro (script do fim do arquivo)
+        gd._tsCompact = resumido;
+        graficoBarras(gd.id, i[aba], { nome: i.nome, cor: i.cor, tipo, escala, compacto: true });
       });
 
-      const pontilhado = {
-        type: 'scatter', mode: 'lines', x: years, y: valores, hoverinfo: 'skip',
-        line: { color: cor, width: 2, dash: 'dot' }, opacity: 0.5
-      };
-      const linha = {
-        type: 'scatter',
-        mode: 'lines+markers+text',
-        x: todosAnos,
-        y: todosAnos.map(nota),
-        connectgaps: false,
-        line: { color: cor, width: 3 },
-        marker: { color: cor, size: 9, line: { color: 'white', width: 2 } },
-        text: todosAnos.map(a => nota(a) === null ? '' : nota(a).toFixed(2)),
-        textposition: lado,
-        textfont: { size: 11, color: TEXTO, family: FONTE },
-        cliponaxis: false,
-        hovertemplate: '<b>%{x}</b><br>Pontuação: <b>%{y:.3f}</b><extra></extra>'
-      };
-      Plotly.newPlot(gd, [pontilhado, linha], layout, chartConfig);
+      const botao = document.getElementById('quadros-botao');
+      botao.querySelector('span').textContent = resumido ? 'Completo' : `Desde ${INICIO_CELULAR}`;
+      botao.querySelector('i').className = resumido ? 'fa-solid fa-expand' : 'fa-solid fa-compress';
+      botao.setAttribute('aria-pressed', !resumido);
     }
 
-    // Comparação dos rankings na última edição: Brasil e Mundo em painéis, pois as escalas são diferentes
-    function graficoComparacao(id, altura) {
-      const ultimo = lista => lista[lista.length - 1];
-      const itens = [
-        { nome: 'World', cor: colors.brasil, brasil: worldBrazilPosition, mundo: worldWorldPosition },
-        ...Object.values(indicadores)
-      ];
-      const layout = layoutBase(document.getElementById(id), altura);
-      layout.bargap = 0.45;
-      layout.annotations = [];
-      layout.xaxis = {
-        fixedrange: true, showgrid: false, showline: true, linecolor: '#cbd5e1', anchor: 'y2',
-        tickangle: 0, tickfont: { size: window.innerWidth < 768 ? 9 : 11, color: TEXTO }
-      };
-      layout.margin.b = 44;
-
-      const traces = [['brasil', 'Brasil', 'y', [0.56, 1]], ['mundo', 'Mundo', 'y2', [0, 0.44]]].map(([chave, titulo, eixo, domain]) => {
-        const valores = itens.map(i => ultimo(i[chave]));
-        const escala = escalaPosicao(valores, 3);
-        layout[eixo === 'y' ? 'yaxis' : 'yaxis2'] = {
-          ...layout.yaxis, ...escala.eixo(0.2), domain,
-          title: { ...layout.yaxis.title, text: `<b>${titulo}</b>` }
-        };
-        return {
-          type: 'bar',
-          x: itens.map(i => i.nome),
-          base: escala.base,
-          y: valores.map(v => v - escala.base),
-          yaxis: eixo,
-          marker: { color: itens.map(i => i.cor) },
-          text: valores.map(v => v + 'º'),
-          textposition: 'outside',
-          textangle: 0,
-          textfont: { size: 12, color: TEXTO, family: FONTE },
-          hovertemplate: `<b>%{x}</b><br>${titulo}: <b>%{text}</b><extra></extra>`
-        };
+    function montarQuadros() {
+      document.getElementById('quadros').innerHTML = indicadores.map((i, k) => `
+        <div class="quadro" style="--c: ${i.cor}">
+          <h5>${i.nome}</h5>
+          <div id="quadro-${k + 1}"></div>
+        </div>`).join('');
+      document.querySelectorAll('#quadros-abas .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => { quadros.aba = btn.dataset.aba; mostrarQuadros(); });
       });
-      Plotly.newPlot(id, traces, layout, chartConfig);
-    }
-
-    // Gráficos do indicador escolhido na aba
-    function mostrarIndicador(chave) {
-      const ind = indicadores[chave];
-      document.querySelectorAll('#indicator-tabs .tab-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === chave);
+      document.getElementById('quadros-botao').addEventListener('click', () => {
+        quadros.resumido = !quadros.resumido;
+        mostrarQuadros();
       });
-      graficoPosicao('indicators-brazil-chart', ind.brasil, ind.cor, 'Posição no Brasil', 320);
-      graficoPosicao('indicators-world-chart', ind.mundo, ind.cor, 'Posição Mundial', 320);
-      graficoPontuacao('indicators-score-chart', ind.nota, ind.cor, 320);
+      let eraCelular = celular();
+      window.addEventListener('resize', () => {
+        if (celular() === eraCelular) return; // só reage ao cruzar o limite do celular
+        eraCelular = quadros.resumido = celular();
+        mostrarQuadros();
+      });
+      mostrarQuadros();
     }
 
     // Inicializar gráficos
     function initCharts() {
-      graficoPosicao('world-brazil-chart', worldBrazilPosition, colors.brasil, 'Posição no Brasil', 360);
-      graficoPosicao('world-world-chart', worldWorldPosition, colors.mundo, 'Posição Mundial', 360);
-      graficoPontuacao('world-score-chart', worldScore, colors.pontuacao, 380);
-      graficoComparacao('world-rankings-chart', 380);
-
-      document.querySelectorAll('#indicator-tabs .tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => mostrarIndicador(btn.dataset.tab));
-      });
-      mostrarIndicador('teaching');
+      graficoBarras('world-brazil-chart', worldBrazilPosition, { nome: 'Posição no Brasil', cor: colors.brasil, tipo: 'posicao' });
+      graficoBarras('world-world-chart', worldWorldPosition, { nome: 'Posição mundial', cor: colors.mundo, tipo: 'posicao' });
+      graficoBarras('world-score-chart', worldScore, { nome: 'Pontuação', cor: colors.pontuacao, tipo: 'pontos' });
+      montarQuadros();
     }
 
     // Inicializar

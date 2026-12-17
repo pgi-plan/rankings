@@ -120,113 +120,15 @@
       opacity: 0.9;
     }
 
-    /* Cores únicas para cada card */
-    .card-1 {
-      border-top-color: #3B82F6;
+    /* Uma cor por indicador (--c), igual nos cards e nos gráficos */
+    .indicator-card {
+      background: white;
+      border-top-color: var(--c);
     }
 
-    .card-1 .indicator-value {
-      color: #3B82F6;
-    }
-
-    .card-1 .card-icon {
-      color: #3B82F6;
-    }
-
-    .card-2 {
-      border-top-color: #10B981;
-    }
-
-    .card-2 .indicator-value {
-      color: #10B981;
-    }
-
-    .card-2 .card-icon {
-      color: #10B981;
-    }
-
-    .card-3 {
-      border-top-color: #F59E0B;
-    }
-
-    .card-3 .indicator-value {
-      color: #F59E0B;
-    }
-
-    .card-3 .card-icon {
-      color: #F59E0B;
-    }
-
-    .card-4 {
-      border-top-color: #8B5CF6;
-    }
-
-    .card-4 .indicator-value {
-      color: #8B5CF6;
-    }
-
-    .card-4 .card-icon {
-      color: #8B5CF6;
-    }
-
-    .card-5 {
-      border-top-color: #EC4899;
-    }
-
-    .card-5 .indicator-value {
-      color: #EC4899;
-    }
-
-    .card-5 .card-icon {
-      color: #EC4899;
-    }
-
-    .card-6 {
-      border-top-color: #06D6A0;
-    }
-
-    .card-6 .indicator-value {
-      color: #06D6A0;
-    }
-
-    .card-6 .card-icon {
-      color: #06D6A0;
-    }
-
-    .card-7 {
-      border-top-color: #118AB2;
-    }
-
-    .card-7 .indicator-value {
-      color: #118AB2;
-    }
-
-    .card-7 .card-icon {
-      color: #118AB2;
-    }
-
-    .card-8 {
-      border-top-color: #EF4444;
-    }
-
-    .card-8 .indicator-value {
-      color: #EF4444;
-    }
-
-    .card-8 .card-icon {
-      color: #EF4444;
-    }
-
-    .card-9 {
-      border-top-color: #8B4513;
-    }
-
-    .card-9 .indicator-value {
-      color: #8B4513;
-    }
-
-    .card-9 .card-icon {
-      color: #8B4513;
+    .indicator-card .indicator-value,
+    .indicator-card .card-icon {
+      color: var(--c);
     }
 
     /* Section Headers */
@@ -235,20 +137,19 @@
       border-radius: var(--border-radius);
       box-shadow: var(--card-shadow);
       padding: 20px;
-      margin-bottom: 20px;
       border-left: 4px solid;
     }
 
     .world-section {
-      border-left-color: #1a237e;
+      border-left-color: #9B1C1C;
     }
 
     .latam-section {
-      border-left-color: #059669;
+      border-left-color: #047857;
     }
 
     .subject-section {
-      border-left-color: #7C3AED;
+      border-left-color: #6D28D9;
     }
 
     .section-title {
@@ -265,15 +166,15 @@
     }
 
     .world-icon {
-      color: #1a237e;
+      color: #9B1C1C;
     }
 
     .latam-icon {
-      color: #059669;
+      color: #047857;
     }
 
     .subject-icon {
-      color: #7C3AED;
+      color: #6D28D9;
     }
 
     /* Charts - Aumentar espaçamento */
@@ -295,161 +196,116 @@
       border-bottom: 1px solid #e5e7eb;
     }
 
-    .chart-notes {
-      font-size: 0.85rem;
-      color: #6b7280;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid #f3f4f6;
-    }
-
-    /* Tabs */
-    .chart-tabs {
-      background: #f9fafb;
-      border-radius: 8px;
-      padding: 4px;
-      margin-bottom: 15px;
+    /* Legenda ao lado do título */
+    .chart-title.com-legenda {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2px 12px;
     }
 
-    .tab-btn {
-      flex: 1;
-      min-width: 100px;
-      padding: 8px 12px;
-      background: transparent;
-      border: none;
-      border-radius: 6px;
-      font-weight: 600;
-      font-size: 0.9rem;
+    .legenda {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 500;
       color: #6b7280;
-      transition: var(--transition);
-      text-align: center;
     }
 
-    .tab-btn:hover {
-      background: #e5e7eb;
-      color: #374151;
+    .legendas {
+      display: inline-flex;
+      gap: 12px;
     }
 
-    .tab-btn.active {
-      background: white;
-      color: #1a237e;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    .legenda i {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--c);
     }
 
-    .latam-tab.active {
-      color: #059669;
+    .legenda i.linha {
+      width: 18px;
+      height: 3px;
     }
 
-    .subject-tab.active {
-      color: #7C3AED;
+    /* Um quadro por indicador: três em cima e dois embaixo */
+    .quadros {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
     }
 
-    /* Subject Table */
-    .subject-table {
+    .quadro {
+      grid-column: span 2;
+      min-width: 0;
+      padding: 10px 8px 2px;
+      border: 1px solid #e5e7eb;
+      border-top: 3px solid var(--c);
+      border-radius: 8px;
+    }
+
+    .quadro:nth-child(n + 4) {
+      grid-column: span 3;
+    }
+
+    .quadro h5 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2px 12px;
+      min-height: 22px;
+      margin: 0 0 4px;
+      padding: 0 4px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .quadro .legenda {
+      font-weight: 600;
+      color: #1f2937;
+    }
+
+    /* Áreas x edições */
+    .areas-rolagem {
+      overflow-x: auto;
+    }
+
+    .areas {
       width: 100%;
-      border-collapse: collapse;
+      border-collapse: separate;
+      border-spacing: 3px;
       font-size: 0.9rem;
     }
 
-    .subject-table th {
-      background-color: #f9fafb;
-      padding: 12px 15px;
-      text-align: left;
-      font-weight: 600;
-      color: #374151;
-      border-bottom: 2px solid #e5e7eb;
-    }
-
-    .subject-table td {
-      padding: 12px 15px;
-      border-bottom: 1px solid #e5e7eb;
-    }
-
-    .subject-table tr:hover {
-      background-color: #f9fafb;
-    }
-
-    /* Overall Table */
-    .overall-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.95rem;
-    }
-
-    .overall-table th {
-      background-color: #f8fafc;
-      padding: 14px 16px;
+    .areas thead th {
+      padding: 4px 6px 8px;
       text-align: center;
       font-weight: 600;
-      color: #374151;
-      border-bottom: 2px solid #e5e7eb;
-      border-top: 1px solid #e5e7eb;
+      color: #6b7280;
     }
 
-    .overall-table td {
-      padding: 14px 16px;
+    .areas tbody th {
+      padding: 9px 12px 9px 4px;
+      font-weight: 500;
+      background: white;
+    }
+
+    .areas td {
+      width: 12.5%;
+      padding: 9px 6px;
+      border-radius: 6px;
       text-align: center;
-      border-bottom: 1px solid #e5e7eb;
-    }
-
-    .overall-table tr:hover {
-      background-color: #f9fafb;
-    }
-
-    .overall-table .year-col {
       font-weight: 600;
-      color: #1a237e;
-      background-color: #f0f9ff;
+      white-space: nowrap;
     }
 
-    .overall-table .score-col {
-      font-weight: 600;
-      color: #8B5CF6;
-    }
-
-    .rank-cell {
-      font-weight: 600;
-      text-align: center;
-      border-radius: 4px;
-      padding: 4px 8px;
-    }
-
-    .rank-1 {
-      background-color: #e0f2fe;
-      color: #0369a1;
-    }
-
-    .rank-2 {
-      background-color: #f0f9ff;
-      color: #0ea5e9;
-    }
-
-    .rank-3 {
-      background-color: #fef3c7;
-      color: #d97706;
-    }
-
-    .rank-4 {
-      background-color: #fef3c7;
-      color: #d97706;
-    }
-
-    .rank-5 {
-      background-color: #fef3c7;
-      color: #d97706;
-    }
-
-    .rank-6 {
-      background-color: #fef3c7;
-      color: #d97706;
-    }
-
-    /* Espaço adicional entre card e tabela */
-    .subject-card-space {
-      margin-bottom: 30px;
+    .areas td i {
+      margin-left: 6px;
+      font-size: 0.72em;
+      opacity: 0.8;
     }
 
     /* Footer */
@@ -485,6 +341,15 @@
       .chart-row-spacing {
         margin-bottom: 20px;
       }
+
+      .quadro,
+      .quadro:nth-child(n + 4) {
+        grid-column: span 3;
+      }
+
+      .quadro:last-child {
+        grid-column: 1 / -1;
+      }
     }
 
     @media (max-width: 768px) {
@@ -496,10 +361,25 @@
         font-size: 1.2rem;
       }
 
-      .overall-table th,
-      .overall-table td {
-        padding: 10px 12px;
-        font-size: 0.9rem;
+      .quadro,
+      .quadro:nth-child(n + 4) {
+        grid-column: 1 / -1;
+      }
+
+      .areas {
+        font-size: 0.8rem;
+      }
+
+      .areas td,
+      .areas tbody th {
+        padding: 8px 4px;
+      }
+
+      .areas tbody th {
+        position: sticky; /* o nome da área fica parado quando a tabela rola */
+        left: 0;
+        min-width: 104px;
+        line-height: 1.25;
       }
 
     }
@@ -518,7 +398,7 @@
     </div>
 
     <!-- Cards THE World University Rankings -->
-    <div class="row mb-4">
+    <div class="row mb-2">
       <div class="col-12 mb-3">
         <div class="section-header world-section">
           <h2 class="section-title">
@@ -527,9 +407,8 @@
         </div>
       </div>
 
-      <!-- Card 1: Posição no Brasil (THE World) -->
       <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-1">
+        <div class="indicator-card" style="--c: #9B1C1C">
           <div class="card-body text-center">
             <div class="card-icon">
               <i class="fas fa-flag"></i>
@@ -541,9 +420,8 @@
         </div>
       </div>
 
-      <!-- Card 2: Entre as Federais (THE World) -->
       <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-2">
+        <div class="indicator-card" style="--c: #0F766E">
           <div class="card-body text-center">
             <div class="card-icon">
               <i class="fas fa-university"></i>
@@ -555,83 +433,83 @@
         </div>
       </div>
 
-      <!-- Card 3: Posição Mundial (THE World) -->
       <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-3">
+        <div class="indicator-card" style="--c: #2563EB">
           <div class="card-body text-center">
             <div class="card-icon">
               <i class="fas fa-globe"></i>
             </div>
             <h5 class="card-title">Posição Mundial</h5>
-            <div class="indicator-value">1601º - 1800º</div>
+            <div class="indicator-value">1601º – 1800º</div>
             <p class="card-subtitle">2027 | THE World</p>
           </div>
         </div>
       </div>
 
-      <!-- Card 4: Pontuação Geral (THE World) - COM INTERVALO -->
       <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-4">
+        <div class="indicator-card" style="--c: #B7801A">
           <div class="card-body text-center">
             <div class="card-icon">
               <i class="fas fa-star"></i>
             </div>
             <h5 class="card-title">Pontuação Geral</h5>
-            <div class="indicator-value">24.2 - 27.1</div>
+            <div class="indicator-value">24,2 – 27,1</div>
             <p class="card-subtitle">2027 | THE World</p>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Gráficos THE World - COM MAIS ESPAÇAMENTO -->
-    <div class="row chart-row-spacing">
-      <!-- Gráfico Posição no Brasil com participantes -->
-      <div class="col-lg-6 mb-3">
+    <!-- Gráficos THE World -->
+    <div class="row">
+      <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Posição da UFF no Brasil</h4>
+          <h4 class="chart-title com-legenda">Posição no Brasil
+            <span class="legenda" style="--c: #6b7280"><i class="linha"></i>Universidades brasileiras no ranking</span>
+          </h4>
           <div id="world-brazil-chart"></div>
         </div>
       </div>
 
-      <div class="col-lg-6 mb-3">
+      <div class="col-lg-6 mb-4">
         <div class="chart-container">
           <h4 class="chart-title">Posição entre as Federais</h4>
           <div id="world-federais-chart"></div>
         </div>
       </div>
-    </div>
 
-    <div class="row chart-row-spacing">
-      <!-- Gráfico Posição Mundial (THE World) -->
-      <div class="col-lg-6 mb-3">
+      <div class="col-lg-6 mb-4">
         <div class="chart-container">
           <h4 class="chart-title">Posição Mundial</h4>
           <div id="world-global-chart"></div>
         </div>
       </div>
 
-      <!-- Indicadores THE World - COM OVERALL NA ÚLTIMA ABA -->
-      <div class="col-lg-6 mb-3">
+      <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Indicadores THE World</h4>
-          <div class="chart-tabs mb-3">
-            <button class="tab-btn active" onclick="changeWorldIndicatorsTab('teaching')">Ensino</button>
-            <button class="tab-btn" onclick="changeWorldIndicatorsTab('research')">Pesquisa</button>
-            <button class="tab-btn" onclick="changeWorldIndicatorsTab('citations')">Citações</button>
-            <button class="tab-btn" onclick="changeWorldIndicatorsTab('industry')">Indústria</button>
-            <button class="tab-btn" onclick="changeWorldIndicatorsTab('international')">Internacional</button>
-            <button class="tab-btn" onclick="changeWorldIndicatorsTab('overall')">Pontuação Geral</button>
-          </div>
-          <div id="world-indicators-chart">
-            <!-- Conteúdo dinâmico - gráfico para Ensino, tabela para Overall -->
+          <h4 class="chart-title com-legenda">Pontuação Geral (Intervalo)
+            <span class="legendas"><span class="legenda" style="--c: #B7801A"><i></i>Mínimo</span><span class="legenda" style="--c: #EBCB8B"><i></i>Máximo</span></span>
+          </h4>
+          <div id="world-overall-chart"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Um quadro por indicador (ver montarQuadros) -->
+    <div class="row chart-row-spacing">
+      <div class="col-12">
+        <div class="chart-container">
+          <h4 class="chart-title">Pontuação por Indicador</h4>
+          <div class="quadros" id="quadros-world"></div>
+          <div class="ts-toggle-wrap">
+            <button type="button" class="ts-chart-toggle" id="botao-world"><i></i><span></span></button>
           </div>
         </div>
       </div>
     </div>
 
     <!-- Cards THE Latin America University Rankings -->
-    <div class="row mb-4">
+    <div class="row mb-2">
       <div class="col-12 mb-3">
         <div class="section-header latam-section">
           <h2 class="section-title">
@@ -640,9 +518,8 @@
         </div>
       </div>
 
-      <!-- Card 5: Posição América Latina (THE Latin America) -->
       <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-5">
+        <div class="indicator-card" style="--c: #047857">
           <div class="card-body text-center">
             <div class="card-icon">
               <i class="fas fa-map-marked-alt"></i>
@@ -654,9 +531,8 @@
         </div>
       </div>
 
-      <!-- Card 6: Melhor Posição (THE Latin America) -->
       <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-6">
+        <div class="indicator-card" style="--c: #047857">
           <div class="card-body text-center">
             <div class="card-icon">
               <i class="fas fa-trophy"></i>
@@ -668,29 +544,27 @@
         </div>
       </div>
 
-      <!-- Card 7: Pontuação Geral (THE Latin America) -->
       <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-7">
+        <div class="indicator-card" style="--c: #B7801A">
           <div class="card-body text-center">
             <div class="card-icon">
               <i class="fas fa-star"></i>
             </div>
-            <h5 class="card-title">Pontuação Geral 2026</h5>
-            <div class="indicator-value">26.3</div>
+            <h5 class="card-title">Pontuação Geral</h5>
+            <div class="indicator-value">26,3</div>
             <p class="card-subtitle">2026 | THE Latin America</p>
           </div>
         </div>
       </div>
 
-      <!-- Card 8: Ensino (THE Latin America) -->
       <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-8">
+        <div class="indicator-card" style="--c: #0E7490">
           <div class="card-body text-center">
             <div class="card-icon">
               <i class="fas fa-chalkboard-teacher"></i>
             </div>
             <h5 class="card-title">Pontuação em Ensino</h5>
-            <div class="indicator-value">27.9</div>
+            <div class="indicator-value">27,9</div>
             <p class="card-subtitle">2026 | THE Latin America</p>
           </div>
         </div>
@@ -698,36 +572,37 @@
     </div>
 
     <!-- Gráficos THE Latin America -->
-    <div class="row chart-row-spacing">
-      <!-- Gráfico Posição na América Latina -->
-      <div class="col-lg-6 mb-3">
+    <div class="row">
+      <div class="col-lg-6 mb-4">
         <div class="chart-container">
           <h4 class="chart-title">Posição na América Latina</h4>
           <div id="latam-position-chart"></div>
         </div>
       </div>
 
-      <!-- Gráfico Pontuações THE Latin America - AGORA COM ABA INTERNACIONAL -->
-      <div class="col-lg-6 mb-3">
+      <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Pontuações THE Latin America</h4>
-          <div class="chart-tabs mb-3">
-            <button class="tab-btn latam-tab active" onclick="changeLatamIndicatorsTab('teaching')">Ensino</button>
-            <button class="tab-btn latam-tab" onclick="changeLatamIndicatorsTab('research')">Pesquisa</button>
-            <button class="tab-btn latam-tab" onclick="changeLatamIndicatorsTab('citations')">Citações</button>
-            <button class="tab-btn latam-tab" onclick="changeLatamIndicatorsTab('industry')">Indústria</button>
-            <button class="tab-btn latam-tab" onclick="changeLatamIndicatorsTab('international')">Internacional</button>
-            <button class="tab-btn latam-tab" onclick="changeLatamIndicatorsTab('overall')">Pontuação Geral</button>
-          </div>
-          <div id="latam-indicators-chart">
-            <!-- Conteúdo dinâmico -->
+          <h4 class="chart-title">Pontuação Geral</h4>
+          <div id="latam-overall-chart"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Um quadro por indicador (ver montarQuadros) -->
+    <div class="row chart-row-spacing">
+      <div class="col-12">
+        <div class="chart-container">
+          <h4 class="chart-title">Pontuação por Indicador</h4>
+          <div class="quadros" id="quadros-latam"></div>
+          <div class="ts-toggle-wrap">
+            <button type="button" class="ts-chart-toggle" id="botao-latam"><i></i><span></span></button>
           </div>
         </div>
       </div>
     </div>
 
     <!-- THE World University Rankings by Subject -->
-    <div class="row mb-4">
+    <div class="row mb-2">
       <div class="col-12 mb-3">
         <div class="section-header subject-section">
           <h2 class="section-title">
@@ -736,39 +611,66 @@
         </div>
       </div>
 
-      <!-- Card 9: Melhor Área (THE Subject) -->
-      <div class="col-md-6 col-lg-3 subject-card-space mb-3">
-        <div class="indicator-card card-9">
+      <!-- As quatro áreas mais bem classificadas em 2026 -->
+      <div class="col-md-6 col-lg-3 mb-3">
+        <div class="indicator-card" style="--c: #6D28D9">
           <div class="card-body text-center">
             <div class="card-icon">
-              <i class="fas fa-medal"></i>
+              <i class="fas fa-scale-balanced"></i>
             </div>
-            <h5 class="card-title">Melhor Classificação</h5>
+            <h5 class="card-title">Law</h5>
             <div class="indicator-value">401+</div>
-            <p class="card-subtitle">Law | 2026</p>
+            <p class="card-subtitle">2026 | THE by Subject</p>
           </div>
         </div>
       </div>
 
-      <!-- Espaço vazio para completar a linha -->
-      <div class="col-md-6 col-lg-3"></div>
-      <div class="col-md-6 col-lg-3"></div>
-      <div class="col-md-6 col-lg-3"></div>
+      <div class="col-md-6 col-lg-3 mb-3">
+        <div class="indicator-card" style="--c: #6D28D9">
+          <div class="card-body text-center">
+            <div class="card-icon">
+              <i class="fas fa-palette"></i>
+            </div>
+            <h5 class="card-title">Arts and Humanities</h5>
+            <div class="indicator-value">501–600</div>
+            <p class="card-subtitle">2026 | THE by Subject</p>
+          </div>
+        </div>
+      </div>
 
-      <!-- Tabela de Áreas -->
-      <div class="col-12 mt-5 mb-3">
+      <div class="col-md-6 col-lg-3 mb-3">
+        <div class="indicator-card" style="--c: #6D28D9">
+          <div class="card-body text-center">
+            <div class="card-icon">
+              <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Education Studies</h5>
+            <div class="indicator-value">601–800</div>
+            <p class="card-subtitle">2026 | THE by Subject</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 mb-3">
+        <div class="indicator-card" style="--c: #6D28D9">
+          <div class="card-body text-center">
+            <div class="card-icon">
+              <i class="fas fa-brain"></i>
+            </div>
+            <h5 class="card-title">Psychology</h5>
+            <div class="indicator-value">601+</div>
+            <p class="card-subtitle">2026 | THE by Subject</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Áreas x edições -->
+      <div class="col-12 mt-2 mb-3">
         <div class="chart-container">
           <h4 class="chart-title">Classificação por Área</h4>
-          <div class="chart-tabs mb-3">
-            <button class="tab-btn subject-tab active" onclick="changeSubjectTab('2026')">2026</button>
-            <button class="tab-btn subject-tab" onclick="changeSubjectTab('2025')">2025</button>
-            <button class="tab-btn subject-tab" onclick="changeSubjectTab('2024')">2024</button>
-            <button class="tab-btn subject-tab" onclick="changeSubjectTab('2023')">2023</button>
-            <button class="tab-btn subject-tab" onclick="changeSubjectTab('2022')">2022</button>
-            <button class="tab-btn subject-tab" onclick="changeSubjectTab('2021')">2021</button>
-          </div>
-          <div id="subject-table-container">
-            <!-- A tabela será gerada dinamicamente pelo JavaScript -->
+          <div class="areas-rolagem" id="areas"></div>
+          <div class="ts-toggle-wrap">
+            <button type="button" class="ts-chart-toggle" id="botao-areas"><i></i><span></span></button>
           </div>
         </div>
       </div>
@@ -893,656 +795,343 @@
       }
     };
 
-    // Cores para gráficos
+    // Uma cor por indicador, igual nos cards e nos gráficos
     const colors = {
-      blue: '#3B82F6',
-      green: '#10B981',
-      orange: '#F59E0B',
-      red: '#EF4444',
-      purple: '#8B5CF6',
-      pink: '#EC4899',
-      cyan: '#06D6A0',
-      teal: '#118AB2',
-      indigo: '#6366F1',
-      yellow: '#EAB308',
-      gray: '#9CA3AF',
-      black: '#374151',
-      darkBlue: '#1E40AF',
-      darkGreen: '#059669',
-      lightPurple: '#C4B5FD'
+      brasil: '#9B1C1C',
+      federais: '#0F766E',
+      mundo: '#2563EB',
+      pontuacao: '#B7801A',
+      pontuacaoClara: '#EBCB8B',
+      latam: '#047857',
+      participantes: '#6b7280'
     };
+
+    // Em 2024 o THE trocou dois indicadores: Pesquisa virou Ambiente de Pesquisa e Citações virou
+    // Qualidade da Pesquisa. Cada par divide um quadro, com o indicador antigo em tom mais claro.
+    const indicadores = [
+      { nome: 'Ensino', cor: '#0E7490', world: data.worldTeaching, latam: data.latamTeaching },
+      {
+        nome: 'Ambiente de Pesquisa', cor: '#7C4DCC', world: data.worldResearchEnv, latam: data.latamResearchEnv,
+        antigo: { nome: 'Pesquisa', cor: '#BCA3EA', world: data.worldResearch, latam: data.latamResearch }
+      },
+      {
+        nome: 'Qualidade da Pesquisa', cor: '#C2410C', world: data.worldResearchQuality, latam: data.latamResearchQuality,
+        antigo: { nome: 'Citações', cor: '#F0A988', world: data.worldCitations, latam: data.latamCitations }
+      },
+      { nome: 'Indústria', cor: '#4D7C0F', world: data.worldIndustry, latam: data.latamIndustry },
+      { nome: 'Internacional', cor: '#BE185D', world: data.worldInternational, latam: data.latamInternational }
+    ];
 
     // Configurações do gráfico
-    const chartConfig = {
-      responsive: true,
-      displayModeBar: false,
-      displaylogo: false,
-      modeBarButtonsToRemove: ['lasso2d', 'select2d'],
-      toImageButtonOptions: {
-        format: 'png',
-        filename: 'uff-the-ranking',
-        height: 500,
-        width: 1000,
-        scale: 1
-      }
-    };
+    const chartConfig = { responsive: true, displayModeBar: false, displaylogo: false };
+    const FONTE = 'Inter, sans-serif';
+    const INICIO_CELULAR = 2021; // no celular os gráficos abrem desde 2021 (ver script no fim do arquivo)
 
-    // Layout comum
-    const commonLayout = {
-      paper_bgcolor: 'rgba(0,0,0,0)',
-      plot_bgcolor: 'rgba(0,0,0,0)',
-      font: {
-        family: 'Inter, sans-serif',
-        color: '#1f2937'
-      },
-      margin: { t: 30, r: 30, b: 60, l: 60 },
-      hovermode: 'closest',
-      showlegend: true,
-      legend: {
-        orientation: 'h',
-        y: -0.25,
-        x: 0.5,
-        xanchor: 'center',
-        bgcolor: 'rgba(255, 255, 255, 0.9)',
-        bordercolor: 'rgba(0,0,0,0.1)',
-        borderwidth: 1
-      },
-      xaxis: {
-        fixedrange: true,
-        gridcolor: 'rgba(0,0,0,0.03)',
-        showgrid: true,
-        showline: true,
-        linecolor: 'rgba(0,0,0,0.1)',
-        linewidth: 1,
-        tickmode: 'linear',
-        tickformat: 'd',
-        dtick: 1,
-        tickfont: {
-          size: 10,
-          color: '#6b7280'
-        },
-        title: {
-          font: {
-            size: 11,
-            color: '#6b7280'
-          }
-        }
-      },
-      yaxis: {
-        fixedrange: true,
-        gridcolor: 'rgba(0,0,0,0.03)',
-        showgrid: true,
-        showline: true,
-        linecolor: 'rgba(0,0,0,0.1)',
-        linewidth: 1,
-        tickfont: {
-          size: 10,
-          color: '#6b7280'
-        },
-        title: {
-          font: {
-            size: 11,
-            color: '#6b7280'
-          }
-        }
-      }
-    };
+    const temValor = v => v !== null && v !== undefined;
+    const ordinal = v => v + 'º';
+    const decimal = v => v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const faixaTexto = t => t.replace(/\s*-\s*/, '–');
 
-    // Cada gráfico recebe uma CÓPIA PROFUNDA do layout. O spread (...) é raso: sem isso,
-    // vários gráficos compartilhavam o mesmo objeto xaxis de commonLayout e o Plotly
-    // (newPlot/relayout) grava o range calculado de volta nele. Um gráfico que termina
-    // em 2026 (LatAm) "puxava" a janela dos outros, e 2027 só voltava após redimensionar.
-    function plotChart(gd, traces, layout) {
-      return Plotly.newPlot(gd, traces, JSON.parse(JSON.stringify(layout)), chartConfig);
-    }
-
-    // Janela fixa do eixo X a partir dos anos da série (sem depender de autorange)
-    function yearXAxis(years) {
-      return {
-        ...commonLayout.xaxis,
-        autorange: false,
-        range: [Math.min(...years) - 0.5, Math.max(...years) + 0.5]
-      };
-    }
-
-    // Função para calcular range do eixo y com zoom (mais amplo)
-    function calculateYRange(values) {
-      const validValues = values.filter(v => v !== null && v !== undefined);
-      if (validValues.length === 0) return [0, 100];
-
-      const min = Math.min(...validValues);
-      const max = Math.max(...validValues);
-      const range = max - min;
-
-      // Adiciona 30% de margem em cima e embaixo para mais espaço
-      // (série constante ou com 1 ponto: evita eixo degenerado [v, v])
-      const margin = range > 0 ? range * 0.3 : Math.max(1, Math.abs(max) * 0.1);
-      return [Math.max(0, min - margin), max + margin];
-    }
-
-    // ===== Gráficos de posição em barras =====
-    // Quanto melhor a colocação, maior a barra (1º lugar > 3º lugar). O eixo Y é invertido, com
-    // o 1º lugar no topo, e as barras sobem de uma base logo abaixo da pior posição da série.
-    //   series: [{ nome, valores, cor, rotulos?, abertas?, semTotal? }]
-    //   opcoes.participantes { nome, valores, anos? }: linha na faixa superior do gráfico, sem
-    //   eixo próprio (os pontos são rotulados) e sem cruzar as barras.
-    function graficoPosicao(id, anos, series, opcoes = {}) {
+    // ===== Gráficos em barras =====
+    // Todos os anos trazem o valor escrito; por isso não há marcas no eixo Y.
+    //   series: [{ nome, cor, valores, rotulos?, inicio?, dentro?, detalhe? }]
+    //     inicio: de onde sai a barra em cada ano, para empilhar sobre outra série;
+    //     dentro: rótulo no alto da barra, por dentro;
+    //     detalhe: valores mostrados ao passar o mouse, no lugar dos rótulos.
+    //   opcoes: { tipo, escala?, participantes?, compacto? }
+    //     tipo 'pontos'  - barras a partir do zero;
+    //     tipo 'posicao' - quanto melhor a colocação, maior a barra: o eixo é invertido e as
+    //                      barras sobem de uma base logo abaixo da pior posição.
+    //     escala: limites comuns a mais de um gráfico, para permitir a comparação entre eles.
+    //     participantes { nome, valores }: linha em faixa própria, acima das barras.
+    //     compacto: versão menor, para os quadros.
+    function graficoBarras(id, anos, series, opcoes) {
       const gd = document.getElementById(id);
-      const base = opcoes.layout || commonLayout;
-      const sufixo = opcoes.sufixo || 'º';
-      const formato = opcoes.formato || String;
-      const prefixoHover = base.hovermode === 'x unified' ? '' : '<b>Ano:</b> %{x}<br>';
       const part = opcoes.participantes;
-      const anosPart = part ? (part.anos || anos) : [];
-      const temValor = v => v !== null && v !== undefined;
+      const fonte = opcoes.compacto ? 10.5 : 12;
+      const texto = { size: fonte, color: '#1f2937', family: FONTE };
+      const { base, topo } = opcoes.escala || calcularEscala(opcoes.tipo, ...series.map(s => s.valores));
 
+      // Sobra espaço acima da maior barra para o rótulo e para a linha de participantes
+      const faixa = angulo => [base, base + (topo - base) / (part ? 0.66 : angulo ? 0.76 : 0.88)];
+
+      const rotuloDoAno = {};
       const traces = series.map(s => {
-        const idx = s.valores.map((_, i) => i).filter(i => temValor(s.valores[i]));
-        const rotulos = idx.map(i => s.rotulos ? s.rotulos[i] : formato(s.valores[i]));
+        const idx = anos.map((_, i) => i).filter(i => temValor(s.valores[i]));
+        const de = i => s.inicio ? s.inicio[i] : base;
+        const rotulos = idx.map(i => s.rotulos ? s.rotulos[i] : (opcoes.tipo === 'posicao' ? ordinal : decimal)(s.valores[i]));
+        idx.forEach((i, k) => { rotuloDoAno[anos[i]] = rotulos[k]; });
         return {
           type: 'bar',
           name: s.nome,
           x: idx.map(i => anos[i]),
-          y: idx.map(i => s.valores[i]),
-          text: rotulos,
-          customdata: idx.map((i, k) => {
-            const p = s.semTotal ? -1 : anosPart.indexOf(anos[i]);
-            const pos = /^[\d.,]+$/.test(rotulos[k]) ? rotulos[k] + sufixo : rotulos[k];
-            return pos + (p >= 0 ? ' de ' + formato(part.valores[p]) : '');
-          }),
-          marker: {
-            color: s.cor,
-            pattern: { shape: idx.map(i => s.abertas && s.abertas[i] ? '/' : ''), solidity: 0.35 }
-          },
-          textposition: 'outside',
+          base: idx.map(de),
+          y: idx.map(i => s.valores[i] - de(i)),
+          width: 0.72, // fixa: em 2025 não houve edição latino-americana e o Plotly alargaria as barras vizinhas
+          marker: { color: s.cor },
+          text: rotulos.map(t => `<b>${t}</b>`),
+          textposition: s.dentro ? 'inside' : 'outside',
+          insidetextanchor: 'end',
           textangle: 0,
-          textfont: { size: series.length > 1 ? 9 : 11, color: '#374151', family: 'Inter, sans-serif' },
-          hovertemplate: `${prefixoHover}<b>${s.nome.trim()}:</b> %{customdata}<extra></extra>`
+          constraintext: 'none',
+          cliponaxis: false,
+          textfont: s.dentro ? { ...texto, color: 'white' } : texto,
+          customdata: idx.map((i, k) => `<b>${anos[i]}</b><br>${s.nome}: <b>${s.detalhe ? s.detalhe[i] : rotulos[k]}</b>` +
+            (part ? ` de ${part.valores[i]} universidades` : '')),
+          hovertemplate: '%{customdata}<extra></extra>'
         };
       });
-
-      // Base das barras: múltiplo do passo, com folga para a pior posição não virar um traço
-      const pior = Math.max(...series.flatMap(s => s.valores).filter(temValor));
-      const passo = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find(p => pior / p <= 6);
-      let baseBarras = (Math.floor(pior / passo) + 1) * passo;
-      if (baseBarras - pior < baseBarras * 0.08) baseBarras += passo;
-      traces.forEach(t => { t.base = baseBarras; t.y = t.y.map(v => v - baseBarras); });
-
-      // Altura em que fica o 1º lugar; o restante acomoda rótulos e a linha de participantes
-      const fracao = part ? 0.72 : 0.925;
-
-      // Marcas do eixo: 1º lugar e múltiplos do passo até a base
-      const marcas = [1];
-      for (let m = passo; m <= baseBarras; m += passo) {
-        if (m - 1 >= passo * 0.6) marcas.push(m);
-      }
-
-      // Em gráfico com abas, mantém a janela escolhida no celular (ver script no fim do arquivo)
-      const inicio = gd._tsCompact ? 2021 : Math.min(...anos);
+      const barras = traces.map((_, i) => i);
 
       const layout = {
-        ...base,
-        title: opcoes.titulo || '',
-        barmode: 'group',
-        bargap: series.length > 1 ? 0.2 : 0.35,
-        bargroupgap: series.length > 1 ? 0.06 : 0,
+        height: opcoes.compacto ? 200 : 320,
+        barmode: 'overlay',
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0)',
+        font: { family: FONTE, color: '#1f2937' },
+        margin: { t: 6, r: 8, b: 34, l: 8 },
+        hovermode: 'closest',
+        hoverlabel: { bgcolor: 'white', bordercolor: '#d1d5db', font: { family: FONTE, size: 12, color: '#1f2937' } },
+        showlegend: false,
         xaxis: {
-          ...base.xaxis,
+          fixedrange: true,
           showgrid: false,
-          autorange: false,
-          range: [inicio - 0.5, Math.max(...anos) + 0.5]
-        },
-        yaxis: {
-          ...base.yaxis,
-          autorange: false,
-          range: [baseBarras, baseBarras - (baseBarras - 1) / fracao], // invertido
           zeroline: false,
+          showline: true,
+          linecolor: '#d1d5db',
           tickmode: 'array',
-          tickvals: marcas,
-          ticktext: marcas.map(m => m + 'º'),
-          title: { font: { size: 11, color: '#6b7280' }, ...base.yaxis.title, text: opcoes.eixoY || 'Posição (barra maior = melhor)' }
-        }
+          tickvals: anos,
+          tickangle: 0,
+          tickfont: { size: 11, color: '#6b7280' },
+          range: [(gd._tsCompact ? INICIO_CELULAR : anos[0]) - 0.5, anos[anos.length - 1] + 0.5] // ao redesenhar, mantém a janela
+        },
+        yaxis: { fixedrange: true, visible: false, range: faixa(0) }
       };
 
+      const totais = part ? part.valores.map(String) : [];
       if (part) {
         const min = Math.min(...part.valores);
-        const escala = Math.max(Math.max(...part.valores) - min, 1) / 0.1; // linha entre 81% e 91% da altura
+        const escala = Math.max(Math.max(...part.valores) - min, 1) / 0.1; // a linha ocupa de 81% a 91% da altura
+        layout.yaxis2 = {
+          overlaying: 'y', visible: false, fixedrange: true,
+          range: [min - 0.81 * escala, min + 0.19 * escala]
+        };
         traces.push({
           type: 'scatter',
           mode: 'lines+markers+text',
           name: part.nome,
-          x: anosPart,
+          x: anos,
           y: part.valores,
           yaxis: 'y2',
-          line: { color: '#6b7280', width: 2 },
-          marker: { color: '#6b7280', size: 5 },
-          text: part.valores.map(v => formato(v)),
+          line: { color: colors.participantes, width: 2.5 },
+          marker: { color: colors.participantes, size: 7, line: { color: 'white', width: 1.5 } },
+          text: totais,
           textposition: 'top center',
+          textfont: { size: 11, color: colors.participantes, family: FONTE },
           cliponaxis: false,
-          textfont: { size: 9, color: '#6b7280', family: 'Inter, sans-serif' },
-          hovertemplate: `${prefixoHover}<b>${part.nome.trim()}:</b> %{text}<extra></extra>`
+          customdata: totais,
+          hovertemplate: `<b>%{x}</b><br>${part.nome}: <b>%{customdata}</b><extra></extra>`
         });
-        layout.yaxis2 = {
-          overlaying: 'y',
-          visible: false,
-          fixedrange: true,
-          range: [min - 0.81 * escala, min + 0.19 * escala]
-        };
       }
 
-      // Cópia do layout: o Plotly grava o range calculado de volta no objeto recebido
-      Plotly.newPlot(gd, traces, JSON.parse(JSON.stringify(layout)), chartConfig);
-      gd.on('plotly_relayout', () => ajustarRotulos(gd));
-      ajustarRotulos(gd);
+      Plotly.newPlot(gd, traces, layout, chartConfig);
+
+      // Espaço apertado (celular): rótulos das barras e anos na vertical
+      const tamanhos = anos.map(a => (rotuloDoAno[a] || '').length);
+      const ajustar = () => {
+        const eixo = gd._fullLayout.xaxis;
+        const pxPorAno = eixo._length / (eixo.range[1] - eixo.range[0]);
+        // dois rótulos vizinhos se encostam quando a média dos comprimentos passa do espaço de um ano
+        const maiorPar = Math.max(...tamanhos.slice(1).map((t, i) => (t + tamanhos[i]) / 2));
+        const angulo = pxPorAno < maiorPar * fonte * 0.6 ? -90 : 0;
+        const anguloAnos = pxPorAno < 31 ? -90 : 0;
+        // por dentro, o rótulo precisa caber na largura da barra
+        const angulos = series.map(s => s.dentro && pxPorAno * 0.72 < maiorPar * fonte * 0.6 ? -90 : angulo);
+        if (angulos.some((a, i) => gd.data[i].textangle !== a) || gd.layout.xaxis.tickangle !== anguloAnos) {
+          Plotly.update(gd, { textangle: angulos }, { 'yaxis.range': faixa(angulo), 'xaxis.tickangle': anguloAnos }, barras);
+        }
+      };
+      if (gd._ajustar) gd.removeListener('plotly_relayout', gd._ajustar); // gráfico redesenhado
+      gd._ajustar = ajustar;
+      gd.on('plotly_relayout', ajustar);
+      ajustar();
     }
 
-    // Rótulos conforme o espaço: verticais se não couberem na largura da barra; na linha de
-    // participantes, pula pontos (a partir do mais recente) para não se sobreporem.
-    function ajustarRotulos(gd) {
-      const eixo = gd._fullLayout.xaxis;
-      const pxPorAno = eixo._length / (eixo.range[1] - eixo.range[0]);
-      const largura = t => Math.max(...t.customdata.map((_, i) => t.text[i].length)) * t.textfont.size * 0.6;
-      const barras = gd.data.map((_, i) => i).filter(i => gd.data[i].type === 'bar');
-      const larguraBarra = pxPorAno * (1 - gd.layout.bargap) / barras.length;
-      const angulo = Math.max(...barras.map(i => largura(gd.data[i]))) > larguraBarra * 1.15 ? -90 : 0;
-      // Vertical: 'none' porque o Plotly encolheria o rótulo pelo comprimento do texto.
-      // Barra estreita demais (ex.: 3 indicadores x série completa no celular): sem rótulo, só no toque.
-      const estilo = {
-        textangle: angulo,
-        constraintext: angulo ? 'none' : 'both',
-        textposition: angulo && larguraBarra < 8 ? 'none' : 'outside'
-      };
-      const b0 = gd.data[barras[0]];
-      if (Object.keys(estilo).some(k => b0[k] !== estilo[k])) Plotly.restyle(gd, estilo, barras);
+    function calcularEscala(tipo, ...series) {
+      const valores = series.flat().filter(temValor);
+      const maior = Math.max(...valores);
+      const menor = Math.min(...valores);
+      if (tipo === 'pontos') return { base: 0, topo: maior };
+      const passo = [1, 2, 5, 10, 20, 50, 100, 200, 500].find(p => maior / p <= 6);
+      let base = (Math.floor(maior / passo) + 1) * passo;
+      if (base - maior < base * 0.08) base += passo;
+      return { base, topo: menor };
+    }
 
-      const linha = gd.data.findIndex(t => t.type === 'scatter');
-      if (linha < 0) return;
-      const t = gd.data[linha];
-      const rotulos = t._rotulos || (t._rotulos = t.text.slice());
-      const salto = Math.ceil((Math.max(...rotulos.map(r => r.length)) * 5.4 + 4) / pxPorAno);
-      const novos = rotulos.map((r, i) => (rotulos.length - 1 - i) % salto === 0 ? r : '');
-      if (novos.join() !== t.text.join()) Plotly.restyle(gd, { text: [novos] }, [linha]);
+    // Intervalo por ano: um ponto no mínimo, outro no máximo e uma linha ligando os dois
+    function graficoIntervalo(id, anos, minimo, maximo, nome) {
+      const gd = document.getElementById(id);
+      const menor = Math.min(...minimo);
+      const maior = Math.max(...maximo);
+      const folga = (maior - menor) * 0.16;
+      const detalhe = anos.map((a, i) => `<b>${a}</b><br>${nome}: <b>` +
+        (minimo[i] === maximo[i] ? '' : `${decimal(minimo[i])} a `) + `${decimal(maximo[i])}</b>`);
+      const pontos = (valores, cor, posicao, extra) => ({
+        type: 'scatter',
+        mode: 'markers+text',
+        x: anos,
+        y: valores,
+        marker: { color: cor, size: 13, line: { color: 'white', width: 1.5 }, opacity: 1 },
+        text: valores.map(v => `<b>${decimal(v)}</b>`),
+        textposition: posicao,
+        textfont: { size: 12, color: '#1f2937', family: FONTE },
+        cliponaxis: false,
+        customdata: detalhe,
+        hovertemplate: '%{customdata}<extra></extra>',
+        ...extra
+      });
+
+      const unico = i => minimo[i] === maximo[i]; // ano com um valor só: um ponto e um rótulo
+      const claro = pontos(maximo, colors.pontuacaoClara, 'top center', {
+        error_y: {
+          type: 'data', symmetric: false, array: anos.map(() => 0), arrayminus: maximo.map((v, i) => v - minimo[i]),
+          color: colors.pontuacaoClara, thickness: 5, width: 0
+        }
+      });
+      const escuro = pontos(minimo, colors.pontuacao, 'bottom center');
+      claro.text = claro.text.map((t, i) => unico(i) ? '' : t);
+
+      Plotly.newPlot(gd, [claro, escuro], {
+        height: 320,
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0)',
+        font: { family: FONTE, color: '#1f2937' },
+        margin: { t: 6, r: 8, b: 34, l: 8 },
+        hovermode: 'closest',
+        hoverlabel: { bgcolor: 'white', bordercolor: '#d1d5db', font: { family: FONTE, size: 12, color: '#1f2937' } },
+        showlegend: false,
+        xaxis: {
+          fixedrange: true, showgrid: false, zeroline: false, showline: true, linecolor: '#d1d5db',
+          tickmode: 'array', tickvals: anos, tickangle: 0, tickfont: { size: 11, color: '#6b7280' },
+          range: [anos[0] - 0.5, anos[anos.length - 1] + 0.5]
+        },
+        yaxis: { fixedrange: true, visible: false, range: [menor - folga, maior + folga] }
+      }, chartConfig);
+
+      const ajustar = () => { // espaço apertado (celular): anos na vertical
+        const eixo = gd._fullLayout.xaxis;
+        const angulo = eixo._length / (eixo.range[1] - eixo.range[0]) < 31 ? -90 : 0;
+        if (gd.layout.xaxis.tickangle !== angulo) Plotly.relayout(gd, { 'xaxis.tickangle': angulo });
+      };
+      gd.on('plotly_relayout', ajustar);
+      ajustar();
+    }
+
+    const celular = () => window.innerWidth < 768;
+
+    // Botão "Completo" único para um grupo (quadros ou tabela). desenhar(resumido) refaz o grupo.
+    function grupoComBotao(idBotao, inicio, desenhar) {
+      const botao = document.getElementById(idBotao);
+      let resumido = celular();
+      let eraCelular = resumido;
+      const atualizar = () => {
+        desenhar(resumido);
+        botao.querySelector('span').textContent = resumido ? 'Completo' : `Desde ${inicio}`;
+        botao.querySelector('i').className = resumido ? 'fa-solid fa-expand' : 'fa-solid fa-compress';
+        botao.setAttribute('aria-pressed', !resumido);
+      };
+      botao.addEventListener('click', () => { resumido = !resumido; atualizar(); });
+      window.addEventListener('resize', () => {
+        if (celular() === eraCelular) return; // só reage ao cruzar o limite do celular
+        eraCelular = resumido = celular();
+        atualizar();
+      });
+      atualizar();
+    }
+
+    // Pontuação por indicador: todos os quadros do grupo ('world' ou 'latam') na mesma escala
+    function montarQuadros(grupo, anos) {
+      const legenda = s => `<span class="legenda" style="--c: ${s.cor}"><i></i>${s.nome}</span>`;
+      document.getElementById('quadros-' + grupo).innerHTML = indicadores.map((ind, k) => `
+        <div class="quadro" style="--c: ${ind.cor}">
+          <h5>${ind.antigo ? legenda({ ...ind.antigo, nome: ind.antigo.nome + ' (até 2023)' }) + legenda({ ...ind, nome: ind.nome + ' (desde 2024)' }) : ind.nome}</h5>
+          <div id="${grupo}-${k + 1}"></div>
+        </div>`).join('');
+
+      const series = indicadores.map(ind => [ind.antigo, ind].filter(Boolean).map(s => ({ nome: s.nome, cor: s.cor, valores: s[grupo] })));
+      const escala = calcularEscala('pontos', ...series.flat().map(s => s.valores));
+      grupoComBotao('botao-' + grupo, INICIO_CELULAR, resumido => {
+        series.forEach((s, k) => {
+          const gd = document.getElementById(`${grupo}-${k + 1}`);
+          gd._tsIndexed = true; // sem botão em cada quadro (script do fim do arquivo)
+          gd._tsCompact = resumido;
+          graficoBarras(gd.id, anos, s, { tipo: 'pontos', escala, compacto: true });
+        });
+      });
+    }
+
+    // Áreas x edições: quanto mais escura a célula, melhor a faixa. A seta compara com a edição anterior.
+    function montarAreas() {
+      const edicoes = [2021, 2022, 2023, 2024, 2025, 2026];
+      const INICIO_AREAS = 2024; // edições que cabem na tela do celular
+      const tons = [[301, '#4C1D95', '#fff'], [401, '#6D28D9', '#fff'], [501, '#8250DF', '#fff'], [601, '#BBA4F0', '#2e1065'],
+        [801, '#D5C8F7', '#2e1065'], [1001, '#E8E1FB', '#3b2a63'], [Infinity, '#F5F2FD', '#3b2a63']];
+      const limite = faixa => parseInt(faixa, 10);
+      const ultimo = faixa => faixa.includes('-') ? parseInt(faixa.split('-')[1], 10) : Infinity;
+      const faixaDe = (area, ano) => data.subjectRankings[ano][area];
+
+      const atual = edicoes[edicoes.length - 1];
+      const ordem = data.subjectAreas.map((_, i) => i).sort((a, b) => {
+        const [fa, fb] = [faixaDe(a, atual), faixaDe(b, atual)];
+        return limite(fa) - limite(fb) || (ultimo(fa) === ultimo(fb) ? 0 : ultimo(fa) - ultimo(fb));
+      });
+
+      const celula = (area, ano, comSeta) => {
+        const faixa = faixaDe(area, ano);
+        const [, fundo, cor] = tons.find(t => limite(faixa) <= t[0]);
+        const dif = comSeta ? limite(faixaDe(area, ano - 1)) - limite(faixa) : 0;
+        const seta = dif === 0 ? '' : `<i class="fas fa-arrow-${dif > 0 ? 'up' : 'down'}" title="${dif > 0 ? 'Melhorou' : 'Caiu'} em relação a ${ano - 1}"></i>`;
+        return `<td style="background: ${fundo}; color: ${cor}">${faixaTexto(faixa)}${seta}</td>`;
+      };
+
+      grupoComBotao('botao-areas', INICIO_AREAS, resumido => {
+        const anos = edicoes.filter(a => !resumido || a >= INICIO_AREAS);
+        document.getElementById('areas').innerHTML = `
+          <table class="areas">
+            <thead><tr><td style="width: auto"></td>${anos.map(a => `<th scope="col">${a}</th>`).join('')}</tr></thead>
+            <tbody>${ordem.map(i => `
+              <tr><th scope="row">${data.subjectAreas[i]}</th>${anos.map((a) => celula(i, a, a !== edicoes[0])).join('')}</tr>`).join('')}
+            </tbody>
+          </table>`;
+      });
     }
 
     // Inicializar gráficos
     function initCharts() {
-      // 1. Gráfico THE World - Posição no Brasil com participantes
-      graficoPosicao('world-brazil-chart', data.yearsWorld, [
-        { nome: 'Posição da UFF   ', valores: data.worldBrazilPosition, cor: colors.blue }
-      ], { participantes: { nome: 'Universidades Brasileiras   ', valores: data.worldBrazilParticipants } });
+      // THE World
+      const world = data.yearsWorld;
+      graficoBarras('world-brazil-chart', world, [{ nome: 'Posição no Brasil', cor: colors.brasil, valores: data.worldBrazilPosition }],
+        { tipo: 'posicao', participantes: { nome: 'Universidades brasileiras', valores: data.worldBrazilParticipants } });
+      graficoBarras('world-federais-chart', world, [{ nome: 'Entre as federais', cor: colors.federais, valores: data.worldFederaisPosition }], { tipo: 'posicao' });
+      graficoBarras('world-global-chart', world, [{
+        nome: 'Posição mundial', cor: colors.mundo, valores: data.worldGlobalPosition, rotulos: data.worldGlobalPositionLabels.map(faixaTexto)
+      }], { tipo: 'posicao' });
+      graficoIntervalo('world-overall-chart', world, data.worldOverallLower, data.worldOverallUpper, 'Pontuação geral');
+      montarQuadros('world', world);
 
-      // 2. Gráfico THE World - Posição entre as Federais
-      graficoPosicao('world-federais-chart', data.yearsWorld, [
-        { nome: 'Entre as Federais   ', valores: data.worldFederaisPosition, cor: colors.green }
-      ]);
+      // THE Latin America
+      const latam = data.yearsLatam;
+      graficoBarras('latam-position-chart', latam, [{ nome: 'Posição na América Latina', cor: colors.latam, valores: data.latamPosition }], { tipo: 'posicao' });
+      graficoBarras('latam-overall-chart', latam.slice(2), // pontuação divulgada a partir de 2018
+        [{ nome: 'Pontuação geral', cor: colors.pontuacao, valores: data.latamOverall.slice(2) }], { tipo: 'pontos' });
+      montarQuadros('latam', latam);
 
-      // 3. Gráfico THE World - Posição Mundial (barra no limite inferior da faixa, rótulo = faixa)
-      graficoPosicao('world-global-chart', data.yearsWorld, [
-        {
-          nome: 'Posição Mundial   ',
-          valores: data.worldGlobalPosition,
-          rotulos: data.worldGlobalPositionLabels.map(r => r.replace(/\s/g, '')),
-          cor: colors.orange
-        }
-      ], { eixoY: 'Limite inferior da faixa (barra maior = melhor)' });
-
-      // 4. Gráfico THE Latin America - Posição
-      graficoPosicao('latam-position-chart', data.yearsLatam, [
-        { nome: 'Posição América Latina   ', valores: data.latamPosition, cor: colors.purple }
-      ]);
-
-      // 5. Gráficos de indicadores - iniciar com a primeira aba (Ensino)
-      createWorldIndicatorsChart('teaching');
-      createLatamIndicatorsChart('teaching');
-
-      // 6. Tabela de áreas
-      createSubjectTable('2026');
-    }
-
-    // Função para criar tabela de Overall (THE World)
-    function createOverallTable() {
-      const container = document.getElementById('world-indicators-chart');
-
-      let tableHTML = `
-        <table class="overall-table">
-          <thead>
-            <tr>
-              <th>Ano</th>
-              <th>Pontuação Geral (Intervalo)</th>
-            </tr>
-          </thead>
-          <tbody>
-      `;
-
-      data.yearsWorld.forEach((year, index) => {
-        const score = data.worldOverallLabels[index];
-
-        tableHTML += `
-          <tr>
-            <td class="year-col">${year}</td>
-            <td class="score-col">${score}</td>
-          </tr>
-        `;
-      });
-
-      tableHTML += `
-          </tbody>
-        </table>
-      `;
-
-      Plotly.purge(container); // senão o resize do Plotly redesenha o gráfico por cima da tabela
-      container.innerHTML = tableHTML;
-      if (window.tsSync) window.tsSync(container); // esconde o botão de janela na tabela
-    }
-
-    // Função para criar gráfico de indicadores THE World
-    function createWorldIndicatorsChart(tab) {
-      const container = document.getElementById('world-indicators-chart');
-      const years = data.yearsWorld;
-      let traces = [];
-      let yRange = [0, 100];
-
-      if (tab === 'overall') {
-        // Tabela para Overall (última aba)
-        createOverallTable();
-        return;
-      } else if (tab === 'teaching') {
-        traces = [
-          createTrace(years, data.worldTeaching, 'Ensino', colors.blue, 4)
-        ];
-        yRange = calculateYRange(data.worldTeaching);
-      } else if (tab === 'research') {
-        // Para pesquisa, mostrar Research até 2023 e depois ResearchEnv/ResearchQuality
-        const researchTrace = createTrace(years.slice(0, 7), data.worldResearch.slice(0, 7), 'Pesquisa (até 2023)', colors.red, 4);
-        const researchEnvTrace = createTrace(years.slice(7), data.worldResearchEnv.slice(7), 'Ambiente de Pesquisa', colors.pink, 4);
-        const researchQualityTrace = createTrace(years.slice(7), data.worldResearchQuality.slice(7), 'Qualidade da Pesquisa', colors.orange, 4);
-
-        traces = [researchTrace, researchEnvTrace, researchQualityTrace];
-
-        const allValues = [...data.worldResearch.filter(v => v !== null),
-        ...data.worldResearchEnv.filter(v => v !== null),
-        ...data.worldResearchQuality.filter(v => v !== null)];
-        yRange = calculateYRange(allValues);
-      } else if (tab === 'citations') {
-        traces = [
-          createTrace(years.slice(0, 7), data.worldCitations.slice(0, 7), 'Citações', colors.green, 4)
-        ];
-        yRange = calculateYRange(data.worldCitations.slice(0, 7));
-      } else if (tab === 'industry') {
-        traces = [
-          createTrace(years, data.worldIndustry, 'Indústria', colors.indigo, 4)
-        ];
-        yRange = calculateYRange(data.worldIndustry);
-      } else if (tab === 'international') {
-        traces = [
-          createTrace(years, data.worldInternational, 'Internacionalização', colors.teal, 4)
-        ];
-        yRange = calculateYRange(data.worldInternational);
-      }
-
-      const layout = {
-        ...commonLayout,
-        title: '',
-        xaxis: yearXAxis(years), // mesma janela em todas as abas
-        yaxis: {
-          ...commonLayout.yaxis,
-          title: 'Pontuação',
-          tickformat: '.1f',
-          nticks: 5,
-          range: yRange
-        }
-      };
-
-      container.innerHTML = ''; // Limpar container
-      plotChart(container, traces, layout);
-      if (window.tsSync) window.tsSync(container); // reaplica janela mobile após trocar de aba
-    }
-
-    // Função para criar tabela de Overall (THE Latin America)
-    function createLatamOverallTable() {
-      const container = document.getElementById('latam-indicators-chart');
-
-      let tableHTML = `
-        <table class="overall-table">
-          <thead>
-            <tr>
-              <th>Ano</th>
-              <th>Pontuação Geral</th>
-            </tr>
-          </thead>
-          <tbody>
-      `;
-
-      data.yearsLatam.forEach((year, index) => {
-        const score = data.latamOverall[index];
-        const scoreDisplay = (score === null || score === undefined) ? '—' : score.toFixed(1);
-
-        tableHTML += `
-          <tr>
-            <td class="year-col" style="color:#059669; background-color:#ecfdf5;">${year}</td>
-            <td class="score-col" style="color:#059669;">${scoreDisplay}</td>
-          </tr>
-        `;
-      });
-
-      tableHTML += `
-          </tbody>
-        </table>
-      `;
-
-      container.innerHTML = tableHTML;
-    }
-
-    // Função para criar gráfico de indicadores THE Latin America
-    function createLatamIndicatorsChart(tab) {
-      const container = document.getElementById('latam-indicators-chart');
-      const years = data.yearsLatam;
-      let traces = [];
-      let yRange = [0, 100];
-
-      if (tab === 'overall') {
-        // Tabela para Overall (mesma lógica do THE World)
-        traces = [
-          createTrace(years.slice(2), data.latamOverall.slice(2), 'Pontuação Geral', colors.purple, 4)
-        ];
-        yRange = calculateYRange(data.latamOverall.slice(2));
-      } else if (tab === 'teaching') {
-        traces = [
-          createTrace(years, data.latamTeaching, 'Ensino', colors.blue, 4)
-        ];
-        yRange = calculateYRange(data.latamTeaching);
-      } else if (tab === 'research') {
-        // Para pesquisa, mostrar Research até 2023 e depois ResearchEnv/ResearchQuality
-        const researchTrace = createTrace(years.slice(0, 8), data.latamResearch.slice(0, 8), 'Pesquisa (até 2023)', colors.red, 4);
-        const researchEnvTrace = createTrace([years[8], years[9]], [data.latamResearchEnv[8], data.latamResearchEnv[9]], 'Ambiente de Pesquisa', colors.pink, 4);
-        const researchQualityTrace = createTrace([years[8], years[9]], [data.latamResearchQuality[8], data.latamResearchQuality[9]], 'Qualidade da Pesquisa', colors.orange, 4);
-
-        traces = [researchTrace, researchEnvTrace, researchQualityTrace];
-
-        const allValues = [...data.latamResearch.filter(v => v !== null),
-        ...data.latamResearchEnv.filter(v => v !== null),
-        ...data.latamResearchQuality.filter(v => v !== null)];
-        yRange = calculateYRange(allValues);
-      } else if (tab === 'citations') {
-        traces = [
-          createTrace(years.slice(0, 8), data.latamCitations.slice(0, 8), 'Citações', colors.green, 4)
-        ];
-        yRange = calculateYRange(data.latamCitations.slice(0, 8));
-      } else if (tab === 'industry') {
-        traces = [
-          createTrace(years, data.latamIndustry, 'Indústria', colors.indigo, 4)
-        ];
-        yRange = calculateYRange(data.latamIndustry);
-      } else if (tab === 'international') {
-        // NOVA ABA - Internacionalização (dados específicos da Latin America)
-        traces = [
-          createTrace(years, data.latamInternational, 'Internacionalização', colors.teal, 4)
-        ];
-        yRange = calculateYRange(data.latamInternational);
-      }
-
-      const layout = {
-        ...commonLayout,
-        title: '',
-        xaxis: yearXAxis(years), // mesma janela em todas as abas
-        yaxis: {
-          ...commonLayout.yaxis,
-          title: 'Pontuação',
-          tickformat: '.1f',
-          nticks: 5,
-          range: yRange
-        }
-      };
-
-      container.innerHTML = ''; // Limpar container
-      plotChart(container, traces, layout);
-      if (window.tsSync) window.tsSync(container); // reaplica janela mobile após trocar de aba
-    }
-
-    // Função para criar tabela de áreas
-    function createSubjectTable(year) {
-      const container = document.getElementById('subject-table-container');
-      const rankings = data.subjectRankings[year];
-
-      let tableHTML = `
-        <table class="subject-table">
-          <thead>
-            <tr>
-              <th>Área</th>
-              <th>Classificação ${year}</th>
-              <th>Tendência</th>
-            </tr>
-          </thead>
-          <tbody>
-      `;
-
-      data.subjectAreas.forEach((area, index) => {
-        const rank = rankings[index];
-        const prevYear = parseInt(year) - 1;
-        let trend = '';
-
-        if (data.subjectRankings[prevYear]) {
-          const prevRank = data.subjectRankings[prevYear][index];
-          // Compara o limite inferior da faixa ("401-500" e "401+" -> 401).
-          // Antes só comparava quando as duas tinham "+": 401-500 -> 501-600 aparecia como estável.
-          const currentNum = parseInt(rank, 10);
-          const prevNum = parseInt(prevRank, 10);
-          if (rank === prevRank) {
-            trend = '<i class="fas fa-minus" style="color: #6b7280;"></i>';
-          } else if (!isNaN(currentNum) && !isNaN(prevNum)) {
-            if (currentNum < prevNum) {
-              trend = '<i class="fas fa-arrow-up" style="color: #10B981;"></i>';
-            } else if (currentNum > prevNum) {
-              trend = '<i class="fas fa-arrow-down" style="color: #EF4444;"></i>';
-            } else {
-              trend = '<i class="fas fa-minus" style="color: #6b7280;"></i>';
-            }
-          } else {
-            trend = '<i class="fas fa-minus" style="color: #6b7280;"></i>';
-          }
-        } else {
-          trend = '<i class="fas fa-minus" style="color: #6b7280;"></i>';
-        }
-
-        // Classe pela faixa numérica (includes('301') etc. dependia do texto exato)
-        const low = parseInt(rank, 10);
-        let rankClass = '';
-        if (low <= 301) rankClass = 'rank-1';
-        else if (low <= 401) rankClass = 'rank-2';
-        else if (low <= 501) rankClass = 'rank-3';
-        else if (low <= 601) rankClass = 'rank-4';
-        else if (low <= 801) rankClass = 'rank-5';
-        else if (low > 801) rankClass = 'rank-6';
-
-        tableHTML += `
-          <tr>
-            <td>${area}</td>
-            <td class="rank-cell ${rankClass}">${rank}</td>
-            <td style="text-align: center;">${trend}</td>
-          </tr>
-        `;
-      });
-
-      tableHTML += `
-          </tbody>
-        </table>
-      `;
-
-      container.innerHTML = tableHTML;
-    }
-
-    // Função auxiliar para criar traços
-    function createTrace(x, y, name, color, width) {
-      const validData = x.map((year, index) => ({
-        x: year,
-        y: y[index]
-      })).filter(point => point.y !== null && point.y !== undefined);
-
-      const xFiltered = validData.map(point => point.x);
-      const yFiltered = validData.map(point => point.y);
-
-      return {
-        x: xFiltered,
-        y: yFiltered,
-        type: 'scatter',
-        mode: 'lines+markers+text',
-        name: name,
-        line: {
-          color: color,
-          width: width,
-          shape: 'spline'
-        },
-        marker: {
-          color: color,
-          size: 8,
-          line: {
-            color: 'white',
-            width: 1
-          }
-        },
-        text: yFiltered.map(v => v.toFixed(1)),
-        textposition: 'top center',
-        textfont: {
-          size: 8,
-          color: color,
-          family: 'Inter, sans-serif'
-        },
-        hovertemplate: `<b>${name}:</b> %{y:.1f}<br><b>Ano:</b> %{x}<extra></extra>`
-      };
-    }
-
-    // Funções para trocar abas
-    function changeWorldIndicatorsTab(tab) {
-      updateTabButtons('world-indicators-chart', tab);
-      createWorldIndicatorsChart(tab);
-    }
-
-    function changeLatamIndicatorsTab(tab) {
-      updateTabButtons('latam-indicators-chart', tab);
-      createLatamIndicatorsChart(tab);
-    }
-
-    function changeSubjectTab(year) {
-      updateTabButtons('subject-table-container', year);
-      createSubjectTable(year);
-    }
-
-    function updateTabButtons(chartId, activeTab) {
-      const chartContainer = document.getElementById(chartId).closest('.chart-container');
-      const tabBtns = chartContainer.querySelectorAll('.tab-btn');
-      tabBtns.forEach(btn => btn.classList.remove('active'));
-
-      tabBtns.forEach(btn => {
-        if (btn.getAttribute('onclick').includes(`'${activeTab}'`)) {
-          btn.classList.add('active');
-        }
-      });
+      // THE by Subject
+      montarAreas();
     }
 
     // Inicializar
-    document.addEventListener('DOMContentLoaded', function () {
-      initCharts();
-    });
+    document.addEventListener('DOMContentLoaded', initCharts);
   </script>
 
   <!-- ===== Séries temporais responsivas: botão por gráfico (celular: desde 2021) ===== -->

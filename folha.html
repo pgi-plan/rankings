@@ -85,7 +85,6 @@
       box-shadow: var(--card-shadow);
       transition: var(--transition);
       height: 100%;
-      margin-bottom: 20px;
       overflow: hidden;
       border-top: 4px solid;
     }
@@ -154,7 +153,6 @@
       border-radius: var(--border-radius);
       box-shadow: var(--card-shadow);
       padding: 20px;
-      margin-bottom: 20px;
       border-left: 4px solid;
     }
 
@@ -193,7 +191,6 @@
       border-radius: var(--border-radius);
       box-shadow: var(--card-shadow);
       padding: 20px;
-      margin-bottom: 25px;
       height: 100%;
     }
 
@@ -204,14 +201,6 @@
       margin-bottom: 15px;
       padding-bottom: 10px;
       border-bottom: 1px solid #e5e7eb;
-    }
-
-    .chart-notes {
-      font-size: 0.85rem;
-      color: #6b7280;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid #f3f4f6;
     }
 
     /* Tabs */
@@ -227,13 +216,12 @@
 
     .tab-btn {
       flex: 1;
-      min-width: 100px;
-      padding: 8px 12px;
+      padding: 8px 6px;
       background: transparent;
       border: none;
       border-radius: 6px;
       font-weight: 600;
-      font-size: 0.65rem;
+      font-size: 0.85rem;
       color: #6b7280;
       transition: var(--transition);
       text-align: center;
@@ -246,19 +234,35 @@
 
     .tab-btn.active {
       background: white;
-      color: #115E59;
+      color: var(--c, #115E59);
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
     }
 
-    .score-tab.active {
-      color: #B7791F;
+    /* Pontuação: um quadro por indicador, dois em cima e três embaixo */
+    .quadros {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
     }
 
-    /* Pontuação Geral: acompanha a altura do card ao lado, que tem abas */
-    @media (min-width: 992px) {
-      #overall-score-chart {
-        height: 505px;
-      }
+    .quadro {
+      grid-column: span 2;
+      min-width: 0;
+      padding: 10px 8px 2px;
+      border: 1px solid #e0ebe9;
+      border-top: 3px solid var(--c);
+      border-radius: 8px;
+    }
+
+    .quadro:nth-child(-n + 2) {
+      grid-column: span 3;
+    }
+
+    .quadro h5 {
+      margin: 0;
+      padding: 0 4px;
+      font-size: 0.9rem;
+      font-weight: 600;
     }
 
     /* Footer */
@@ -277,6 +281,11 @@
 
     /* Responsive */
     @media (max-width: 992px) {
+      .quadro,
+      .quadro:nth-child(-n + 2) {
+        grid-column: span 6;
+      }
+
       .dashboard-header {
         padding: 25px;
       }
@@ -298,6 +307,13 @@
       .section-title {
         font-size: 1.2rem;
       }
+
+      .tab-btn {
+        flex: 1 1 auto;
+        padding: 8px 2px;
+        font-size: 0.72rem;
+        white-space: nowrap;
+      }
     }
   </style>
 </head>
@@ -314,7 +330,7 @@
     </div>
 
     <!-- Cards de Classificação -->
-    <div class="row mb-4">
+    <div class="row mb-2">
       <div class="col-12 mb-3">
         <div class="section-header classification-section">
           <h2 class="section-title">
@@ -372,8 +388,8 @@
             <div class="card-icon">
               <i class="fas fa-star"></i>
             </div>
-            <h5 class="card-title">Pontuação Geral (2026)</h5>
-            <div class="indicator-value">87.45</div>
+            <h5 class="card-title">Pontuação Geral</h5>
+            <div class="indicator-value">87,45</div>
             <p class="card-subtitle">De 100 pontos possíveis</p>
           </div>
         </div>
@@ -381,66 +397,39 @@
     </div>
 
     <!-- Gráficos de Classificação -->
-    <div class="row mb-5">
-      <!-- Gráfico Posição no Brasil com Participantes -->
-      <div class="col-lg-6 p-3 mb-3">
+    <div class="row mb-3">
+      <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Posição da UFF no Brasil e Nº de Universidades Participantes</h4>
+          <h4 class="chart-title">Posição no Brasil e Nº de Universidades</h4>
           <div id="brazil-position-chart"></div>
-          <!-- <div class="chart-notes">
-            <i class="fas fa-info-circle me-1"></i>
-            Linha: Posição da UFF (eixo esquerdo) | Barras: Nº de universidades participantes (eixo
-            direito)
-          </div> -->
         </div>
       </div>
 
-      <!-- Gráfico Posição entre as Federais -->
-      <div class="col-lg-6 p-3 mb-3">
+      <div class="col-lg-6 mb-4">
         <div class="chart-container">
           <h4 class="chart-title">Posição entre as Federais</h4>
           <div id="federais-position-chart"></div>
-          <!-- <div class="chart-notes">
-            <i class="fas fa-info-circle me-1"></i>
-            Classificação entre as universidades federais brasileiras
-          </div> -->
         </div>
       </div>
 
-      <!-- Gráfico Classificação por Indicadores com Participantes -->
-      <div class="col-lg-6 mb-3">
+      <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Classificação por Indicadores e Nº de Participantes</h4>
-          <div class="chart-tabs mb-3">
-            <button class="tab-btn active" onclick="changeClassificationTab('ensino-mercado')">Ensino & Mercado</button>
-            <button class="tab-btn" onclick="changeClassificationTab('pesquisa-inovacao')">Pesquisa & Inovação</button>
-            <button class="tab-btn"
-              onclick="changeClassificationTab('internacionalizacao')">Internacional</button>
-          </div>
+          <h4 class="chart-title">Posição por Indicador e Nº de Universidades</h4>
+          <div class="chart-tabs" id="classification-tabs"></div>
           <div id="classification-chart"></div>
-          <!-- <div class="chart-notes">
-            <i class="fas fa-info-circle me-1"></i>
-            Linhas: Posições nos indicadores | Barras: Nº de universidades participantes
-            (eixo direito)
-          </div> -->
         </div>
       </div>
 
-      <!-- Gráfico Pontuação Geral -->
-      <div class="col-lg-6 mb-3">
+      <div class="col-lg-6 mb-4">
         <div class="chart-container">
           <h4 class="chart-title">Pontuação Geral da UFF no RUF</h4>
           <div id="overall-score-chart"></div>
-          <!-- <div class="chart-notes">
-            <i class="fas fa-info-circle me-1"></i>
-            Pontuação geral no RUF (escala de 0 a 100 pontos).
-          </div> -->
         </div>
       </div>
     </div>
 
     <!-- Cards de Pontuação -->
-    <div class="row mb-4">
+    <div class="row mb-2">
       <div class="col-12 mb-3">
         <div class="section-header score-section">
           <h2 class="section-title">
@@ -450,70 +439,70 @@
       </div>
 
       <!-- Card 5: Pontuação Ensino -->
-      <div class="col-md-6 col-lg-3 mb-3">
+      <div class="col-6 col-md-4 col-xl mb-3">
         <div class="indicator-card card-5">
           <div class="card-body text-center">
             <div class="card-icon">
               <i class="fas fa-graduation-cap"></i>
             </div>
-            <h5 class="card-title">Pontuação Ensino (2026)</h5>
-            <div class="indicator-value">29.19</div>
+            <h5 class="card-title">Ensino</h5>
+            <div class="indicator-value">29,19</div>
             <p class="card-subtitle">De 32 pontos possíveis</p>
           </div>
         </div>
       </div>
 
       <!-- Card 6: Pontuação Pesquisa -->
-      <div class="col-md-6 col-lg-3 mb-3">
+      <div class="col-6 col-md-4 col-xl mb-3">
         <div class="indicator-card card-6">
           <div class="card-body text-center">
             <div class="card-icon">
               <i class="fas fa-flask"></i>
             </div>
-            <h5 class="card-title">Pontuação Pesquisa (2026)</h5>
-            <div class="indicator-value">35.79</div>
+            <h5 class="card-title">Pesquisa</h5>
+            <div class="indicator-value">35,79</div>
             <p class="card-subtitle">De 42 pontos possíveis</p>
           </div>
         </div>
       </div>
 
       <!-- Card 7: Pontuação Mercado -->
-      <div class="col-md-6 col-lg-3 mb-3">
+      <div class="col-6 col-md-4 col-xl mb-3">
         <div class="indicator-card card-7">
           <div class="card-body text-center">
             <div class="card-icon">
               <i class="fas fa-briefcase"></i>
             </div>
-            <h5 class="card-title">Pontuação Mercado (2026)</h5>
-            <div class="indicator-value">16.15</div>
+            <h5 class="card-title">Mercado</h5>
+            <div class="indicator-value">16,15</div>
             <p class="card-subtitle">De 18 pontos possíveis</p>
           </div>
         </div>
       </div>
 
       <!-- Card 8: Pontuação Inovação -->
-      <div class="col-md-6 col-lg-3 mb-3">
+      <div class="col-6 col-md-4 col-xl mb-3">
         <div class="indicator-card card-8">
           <div class="card-body text-center">
             <div class="card-icon">
               <i class="fas fa-lightbulb"></i>
             </div>
-            <h5 class="card-title">Pontuação Inovação (2026)</h5>
-            <div class="indicator-value">3.09</div>
+            <h5 class="card-title">Inovação</h5>
+            <div class="indicator-value">3,09</div>
             <p class="card-subtitle">De 4 pontos possíveis</p>
           </div>
         </div>
       </div>
 
       <!-- Card 9: Pontuação Internacionalização -->
-      <div class="col-md-6 col-lg-3 mb-3">
+      <div class="col-6 col-md-4 col-xl mb-3">
         <div class="indicator-card card-9">
           <div class="card-body text-center">
             <div class="card-icon">
               <i class="fa-solid fa-earth-americas"></i>
             </div>
-            <h5 class="card-title">Pontuação Internacionalização (2026)</h5>
-            <div class="indicator-value">3.23</div>
+            <h5 class="card-title">Internacionalização</h5>
+            <div class="indicator-value">3,23</div>
             <p class="card-subtitle">De 4 pontos possíveis</p>
           </div>
         </div>
@@ -521,33 +510,14 @@
     </div>
 
     <!-- Gráficos de Pontuação -->
-    <div class="row mb-4">
-      <!-- Gráfico Pontuação por Indicadores -->
-      <div class="col-lg-6 mb-3">
+    <div class="row">
+      <div class="col-12 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Pontuação por Indicadores</h4>
-          <div class="chart-tabs mb-3">
-            <button class="tab-btn score-tab active" onclick="changeScoreTab('main')">Ensino & Mercado</button>
-            <button class="tab-btn score-tab" onclick="changeScoreTab('research')">Pesquisa & Inovação</button>
-            <button class="tab-btn score-tab" onclick="changeScoreTab('international')">Internacional</button>
+          <h4 class="chart-title">Pontuação por Indicador</h4>
+          <div class="quadros" id="quadros-pontos"></div>
+          <div class="ts-toggle-wrap">
+            <button type="button" class="ts-chart-toggle" id="quadros-botao"><i></i><span></span></button>
           </div>
-          <div id="score-chart"></div>
-          <!-- <div class="chart-notes">
-            <i class="fas fa-info-circle me-1"></i>
-            Pontuação nos cinco indicadores do RUF
-          </div> -->
-        </div>
-      </div>
-
-      <!-- Gráfico Comparativo de Pontuações -->
-      <div class="col-lg-6">
-        <div class="chart-container mb-3">
-          <h4 class="chart-title">Comparativo de Pontuações por Ano</h4>
-          <div id="score-comparison-chart"></div>
-          <!-- <div class="chart-notes">
-            <i class="fas fa-info-circle me-1"></i>
-            Evolução das pontuações nos diferentes indicadores do RUF ao longo dos anos
-          </div> -->
         </div>
       </div>
     </div>
@@ -556,7 +526,7 @@
     <div class="footer-note">
       <p class="mb-2">
         <i class="fas fa-database me-1"></i>
-        Dados do <a href="https://ruf.folha.uol.com.br/2025/" style="text-decoration: none;">Ranking Universitário Folha </a>- 2013 a 2025 (com pausa entre 2020-2022)
+        Dados do <a href="https://ruf.folha.uol.com.br/2025/" style="text-decoration: none;">Ranking Universitário Folha </a>- 2013 a 2026 (com pausa entre 2020-2022)
       </p>
       <p class="mb-0">
         <i class="fa-solid fa-arrow-trend-up me-1"></i>
@@ -607,28 +577,150 @@
       pesquisa: '#0D9488',
       mercado: '#D65F1E',
       inovacao: '#7C4DCC',
-      internacional: '#B83260'
+      internacional: '#B83260',
+      participantes: '#475569'
     };
 
     // Configurações do gráfico
-    const chartConfig = {
-      responsive: true,
-      displayModeBar: false,
-      displaylogo: false,
-      modeBarButtonsToRemove: ['lasso2d', 'select2d'],
-      toImageButtonOptions: {
-        format: 'png',
-        filename: 'uff-ruf-ranking',
-        height: 500,
-        width: 1000,
-        scale: 1
-      }
-    };
+    const chartConfig = { responsive: true, displayModeBar: false, displaylogo: false };
 
-    // Função para formatar valores
-    function formatValue(val) {
-      if (val === null || val === undefined) return '';
-      return Number.isInteger(val) ? val.toString() : val.toFixed(1);
+    const FONTE = 'Inter, sans-serif';
+    // No celular os gráficos abrem desde a volta do RUF, em 2023 (ver script no fim do arquivo)
+    const INICIO_CELULAR = 2023;
+
+    const temValor = v => v !== null && v !== undefined;
+    const numero = v => v.toLocaleString('pt-BR');
+    const ordinal = v => numero(v) + 'º';
+    const decimal = v => v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    // ===== Gráficos em barras =====
+    // Todos os anos trazem o valor escrito; por isso não há marcas no eixo Y.
+    //   opcoes: { nome, cor, tipo, escala?, participantes? }
+    //     tipo 'pontos'  - barras a partir do zero;
+    //     tipo 'posicao' - quanto melhor a colocação, maior a barra: o eixo é invertido e as
+    //                      barras sobem de uma base logo abaixo da pior posição.
+    //     escala: limites comuns a mais de um gráfico, para permitir a comparação entre eles.
+    //     participantes { nome, valores }: linha em faixa própria, acima das barras.
+    //     compacto: versão menor, para os quadros.
+    function graficoBarras(id, valores, opcoes) {
+      const gd = document.getElementById(id);
+      const part = opcoes.participantes;
+      const fonte = opcoes.compacto ? 10.5 : 12;
+      const idx = data.years.map((_, i) => i).filter(i => temValor(valores[i]));
+      const anos = idx.map(i => data.years[i]);
+      const serie = idx.map(i => valores[i]);
+      // Nos quadros, a pausa de 2020 a 2022 ocupa o lugar de um ano só, para sobrar espaço às barras
+      const eixoX = a => opcoes.compacto && a >= INICIO_CELULAR ? a - 2 : a;
+      const posX = anos.map(eixoX);
+      const posicao = opcoes.tipo === 'posicao';
+      const rotulos = serie.map(posicao ? ordinal : decimal);
+      const { base, topo } = opcoes.escala || calcularEscala(opcoes.tipo, serie);
+
+      // Altura da maior barra: sobra espaço para os rótulos e para a linha de participantes
+      const faixa = angulo => [base, base + (topo - base) / (part ? 0.66 : angulo ? (opcoes.compacto ? 0.74 : 0.82) : 0.88)];
+
+      const traces = [{
+        type: 'bar',
+        name: opcoes.nome,
+        x: posX,
+        base: base,
+        y: serie.map(v => v - base),
+        marker: { color: opcoes.cor },
+        text: rotulos.map(t => `<b>${t}</b>`),
+        textposition: 'outside',
+        textangle: 0,
+        constraintext: 'none',
+        cliponaxis: false,
+        textfont: { size: fonte, color: '#1f2937', family: FONTE },
+        customdata: idx.map((i, k) => `<b>${anos[k]}</b><br>${opcoes.nome}: <b>${rotulos[k]}</b>` + (part ? ` de ${numero(part.valores[i])} universidades` : '')),
+        hovertemplate: '%{customdata}<extra></extra>'
+      }];
+
+      const layout = {
+        height: opcoes.compacto ? 190 : 340,
+        bargap: 0.28,
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0)',
+        font: { family: FONTE, color: '#1f2937' },
+        margin: { t: 6, r: 8, b: part ? 60 : 34, l: 8 },
+        hovermode: 'closest',
+        hoverlabel: { bgcolor: 'white', bordercolor: '#cfe0de', font: { family: FONTE, size: 12, color: '#1f2937' } },
+        showlegend: !!part,
+        legend: { orientation: 'h', x: 0.5, xanchor: 'center', y: -0.14, yanchor: 'top', font: { size: 12, color: '#374151' } },
+        xaxis: {
+          fixedrange: true,
+          showgrid: false,
+          showline: true,
+          linecolor: '#d1dbda',
+          tickmode: 'array',
+          tickvals: posX,
+          ticktext: anos.map(String),
+          tickangle: 0,
+          tickfont: { size: 11, color: '#6b7280' },
+          range: [eixoX(gd._tsCompact ? INICIO_CELULAR : anos[0]) - 0.5, posX[posX.length - 1] + 0.5] // ao trocar de aba, mantém a janela
+        },
+        yaxis: { fixedrange: true, visible: false, range: faixa(0) }
+      };
+
+      const totais = part ? idx.map(i => part.valores[i]) : [];
+      const rotulosTotais = totais.map(numero);
+      if (part) {
+        const min = Math.min(...totais);
+        const escala = Math.max(Math.max(...totais) - min, 1) / 0.1; // a linha ocupa de 81% a 91% da altura
+        layout.yaxis2 = {
+          overlaying: 'y', visible: false, fixedrange: true,
+          range: [min - 0.81 * escala, min + 0.19 * escala]
+        };
+        traces.push({
+          type: 'scatter',
+          mode: 'lines+markers+text',
+          name: part.nome,
+          x: anos,
+          y: totais,
+          yaxis: 'y2',
+          line: { color: colors.participantes, width: 2.5 },
+          marker: { color: colors.participantes, size: 7, line: { color: 'white', width: 1.5 } },
+          text: rotulosTotais,
+          textposition: 'top center',
+          textfont: { size: 11, color: colors.participantes, family: FONTE },
+          cliponaxis: false,
+          hovertemplate: `<b>%{x}</b><br>${part.nome}: <b>%{customdata}</b><extra></extra>`,
+          customdata: rotulosTotais
+        });
+      }
+
+      Plotly.newPlot(gd, traces, layout, chartConfig);
+
+      // Espaço apertado (celular): rótulos das barras e anos na vertical e os da linha alternados
+      const maisLongo = arr => Math.max(...arr.map(t => t.length));
+      const ajustar = () => {
+        const eixo = gd._fullLayout.xaxis;
+        const pxPorAno = eixo._length / (eixo.range[1] - eixo.range[0]);
+        const angulo = pxPorAno < maisLongo(rotulos) * fonte * 0.6 ? -90 : 0;
+        const anguloAnos = pxPorAno < 28 ? -90 : 0;
+        if (gd.data[0].textangle !== angulo || gd.layout.xaxis.tickangle !== anguloAnos) {
+          Plotly.update(gd, { textangle: angulo }, { 'yaxis.range': faixa(angulo), 'xaxis.tickangle': anguloAnos }, [0]);
+        }
+        if (!part) return;
+        const salto = Math.ceil((maisLongo(rotulosTotais) * 5.8 + 4) / pxPorAno);
+        // espaço no lugar de '': com texto vazio o Plotly não redesenha o rótulo depois
+        const texto = rotulosTotais.map((t, i) => (rotulosTotais.length - 1 - i) % salto === 0 ? t : '\u00a0');
+        if (texto.join() !== gd.data[1].text.join()) Plotly.restyle(gd, { text: [texto] }, [1]);
+      };
+      if (gd._ajustar) gd.removeListener('plotly_relayout', gd._ajustar); // gráfico com abas
+      gd._ajustar = ajustar;
+      gd.on('plotly_relayout', ajustar);
+      ajustar();
+    }
+
+    function calcularEscala(tipo, ...series) {
+      const valores = series.flat().filter(temValor);
+      const maior = Math.max(...valores);
+      if (tipo === 'pontos') return { base: 0, topo: maior };
+      const passo = [1, 2, 5, 10, 20, 50, 100, 200, 500].find(p => maior / p <= 6);
+      let base = (Math.floor(maior / passo) + 1) * passo;
+      if (base - maior < base * 0.08) base += passo;
+      return { base, topo: Math.min(...valores) };
     }
 
     // Layout comum
@@ -704,184 +796,87 @@
       }
     };
 
-    // ===== Gráficos de posição em barras =====
-    // Quanto melhor a colocação, maior a barra (1º lugar > 3º lugar). O eixo Y é invertido, com
-    // o 1º lugar no topo, e as barras sobem de uma base logo abaixo da pior posição da série.
-    //   series: [{ nome, valores, cor, rotulos?, abertas?, semTotal? }]
-    //   opcoes.participantes { nome, valores, anos? }: linha na faixa superior do gráfico, sem
-    //   eixo próprio (os pontos são rotulados) e sem cruzar as barras.
-    function graficoPosicao(id, anos, series, opcoes = {}) {
-      const gd = document.getElementById(id);
-      const base = opcoes.layout || commonLayout;
-      const sufixo = opcoes.sufixo || 'º';
-      const formato = opcoes.formato || String;
-      const prefixoHover = base.hovermode === 'x unified' ? '' : '<b>Ano:</b> %{x}<br>';
-      const part = opcoes.participantes;
-      const anosPart = part ? (part.anos || anos) : [];
-      const temValor = v => v !== null && v !== undefined;
+    // Os cinco indicadores do RUF: um por aba
+    const indicadores = [
+      { nome: 'Ensino', cor: colors.ensino, posicao: data.ensinoPosition, pontos: data.ensinoScore },
+      { nome: 'Pesquisa', cor: colors.pesquisa, posicao: data.pesquisaPosition, pontos: data.pesquisaScore },
+      { nome: 'Mercado', cor: colors.mercado, posicao: data.mercadoPosition, pontos: data.mercadoScore },
+      { nome: 'Inovação', cor: colors.inovacao, posicao: data.inovacaoPosition, pontos: data.inovacaoScore },
+      { nome: 'Internacional.', completo: 'Internacionalização', cor: colors.internacional, posicao: data.internacionalizacaoPosition, pontos: data.internacionalizacaoScore }
+    ];
 
-      const traces = series.map(s => {
-        const idx = s.valores.map((_, i) => i).filter(i => temValor(s.valores[i]));
-        const rotulos = idx.map(i => s.rotulos ? s.rotulos[i] : formato(s.valores[i]));
-        return {
-          type: 'bar',
-          name: s.nome,
-          x: idx.map(i => anos[i]),
-          y: idx.map(i => s.valores[i]),
-          text: rotulos,
-          customdata: idx.map((i, k) => {
-            const p = s.semTotal ? -1 : anosPart.indexOf(anos[i]);
-            const pos = /^[\d.,]+$/.test(rotulos[k]) ? rotulos[k] + sufixo : rotulos[k];
-            return pos + (p >= 0 ? ' de ' + formato(part.valores[p]) : '');
-          }),
-          marker: {
-            color: s.cor,
-            pattern: { shape: idx.map(i => s.abertas && s.abertas[i] ? '/' : ''), solidity: 0.35 }
-          },
-          textposition: 'outside',
-          textangle: 0,
-          textfont: { size: series.length > 1 ? 9 : 11, color: '#374151', family: 'Inter, sans-serif' },
-          hovertemplate: `${prefixoHover}<b>${s.nome.trim()}:</b> %{customdata}<extra></extra>`
-        };
-      });
+    // Pontuação dos cinco indicadores de uma vez. Cada quadro tem a própria escala, porque os
+    // indicadores valem quantidades diferentes de pontos.
+    function montarQuadros() {
+      const idQuadro = k => 'quadro-' + (k + 1);
+      document.getElementById('quadros-pontos').innerHTML = indicadores.map((i, k) => `
+        <div class="quadro" style="--c: ${i.cor}">
+          <h5>${i.completo || i.nome}</h5>
+          <div id="${idQuadro(k)}"></div>
+        </div>`).join('');
 
-      // Base das barras: múltiplo do passo, com folga para a pior posição não virar um traço
-      const pior = Math.max(...series.flatMap(s => s.valores).filter(temValor));
-      const passo = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find(p => pior / p <= 6);
-      let baseBarras = (Math.floor(pior / passo) + 1) * passo;
-      if (baseBarras - pior < baseBarras * 0.08) baseBarras += passo;
-      traces.forEach(t => { t.base = baseBarras; t.y = t.y.map(v => v - baseBarras); });
-
-      // Altura em que fica o 1º lugar; o restante acomoda rótulos e a linha de participantes
-      const fracao = part ? 0.72 : 0.925;
-
-      // Marcas do eixo: 1º lugar e múltiplos do passo até a base
-      const marcas = [1];
-      for (let m = passo; m <= baseBarras; m += passo) {
-        if (m - 1 >= passo * 0.6) marcas.push(m);
-      }
-
-      // Em gráfico com abas, mantém a janela escolhida no celular (ver script no fim do arquivo)
-      const inicio = gd._tsCompact ? 2021 : Math.min(...anos);
-
-      const layout = {
-        ...base,
-        title: opcoes.titulo || '',
-        barmode: 'group',
-        bargap: series.length > 1 ? 0.2 : 0.35,
-        bargroupgap: series.length > 1 ? 0.06 : 0,
-        xaxis: {
-          ...base.xaxis,
-          showgrid: false,
-          autorange: false,
-          range: [inicio - 0.5, Math.max(...anos) + 0.5]
-        },
-        yaxis: {
-          ...base.yaxis,
-          autorange: false,
-          range: [baseBarras, baseBarras - (baseBarras - 1) / fracao], // invertido
-          zeroline: false,
-          tickmode: 'array',
-          tickvals: marcas,
-          ticktext: marcas.map(m => m + 'º'),
-          title: { font: { size: 11, color: '#6b7280' }, ...base.yaxis.title, text: opcoes.eixoY || 'Posição (barra maior = melhor)' }
-        }
-      };
-
-      if (part) {
-        const min = Math.min(...part.valores);
-        const escala = Math.max(Math.max(...part.valores) - min, 1) / 0.1; // linha entre 81% e 91% da altura
-        traces.push({
-          type: 'scatter',
-          mode: 'lines+markers+text',
-          name: part.nome,
-          x: anosPart,
-          y: part.valores,
-          yaxis: 'y2',
-          line: { color: '#6b7280', width: 2 },
-          marker: { color: '#6b7280', size: 5 },
-          text: part.valores.map(v => formato(v)),
-          textposition: 'top center',
-          cliponaxis: false,
-          textfont: { size: 9, color: '#6b7280', family: 'Inter, sans-serif' },
-          hovertemplate: `${prefixoHover}<b>${part.nome.trim()}:</b> %{text}<extra></extra>`
+      // No celular os quadros abrem desde 2023, como os outros gráficos, com um botão só para todos
+      const botao = document.getElementById('quadros-botao');
+      const celular = () => window.innerWidth < 768;
+      let eraCelular = celular(), resumido = eraCelular;
+      const desenhar = () => {
+        indicadores.forEach((i, k) => {
+          const gd = document.getElementById(idQuadro(k));
+          gd._tsIndexed = true; // sem botão em cada quadro (script do fim do arquivo)
+          gd._tsCompact = resumido;
+          graficoBarras(gd.id, i.pontos, { nome: i.completo || i.nome, cor: i.cor, tipo: 'pontos', compacto: true });
         });
-        layout.yaxis2 = {
-          overlaying: 'y',
-          visible: false,
-          fixedrange: true,
-          range: [min - 0.81 * escala, min + 0.19 * escala]
-        };
-      }
-
-      // Cópia do layout: o Plotly grava o range calculado de volta no objeto recebido
-      Plotly.newPlot(gd, traces, JSON.parse(JSON.stringify(layout)), chartConfig);
-      gd.on('plotly_relayout', () => ajustarRotulos(gd));
-      ajustarRotulos(gd);
+        botao.querySelector('span').textContent = resumido ? 'Completo' : `Desde ${INICIO_CELULAR}`;
+        botao.querySelector('i').className = resumido ? 'fa-solid fa-expand' : 'fa-solid fa-compress';
+        botao.setAttribute('aria-pressed', !resumido);
+      };
+      botao.addEventListener('click', () => { resumido = !resumido; desenhar(); });
+      window.addEventListener('resize', () => {
+        if (celular() === eraCelular) return; // só reage ao cruzar o limite do celular
+        eraCelular = resumido = celular();
+        desenhar();
+      });
+      desenhar();
     }
 
-    // Rótulos conforme o espaço: verticais se não couberem na largura da barra; na linha de
-    // participantes, pula pontos (a partir do mais recente) para não se sobreporem.
-    function ajustarRotulos(gd) {
-      const eixo = gd._fullLayout.xaxis;
-      const pxPorAno = eixo._length / (eixo.range[1] - eixo.range[0]);
-      const largura = t => Math.max(...t.customdata.map((_, i) => t.text[i].length)) * t.textfont.size * 0.6;
-      const barras = gd.data.map((_, i) => i).filter(i => gd.data[i].type === 'bar');
-      const larguraBarra = pxPorAno * (1 - gd.layout.bargap) / barras.length;
-      const angulo = Math.max(...barras.map(i => largura(gd.data[i]))) > larguraBarra * 1.15 ? -90 : 0;
-      // Vertical: 'none' porque o Plotly encolheria o rótulo pelo comprimento do texto.
-      // Barra estreita demais (ex.: 3 indicadores x série completa no celular): sem rótulo, só no toque.
-      const estilo = {
-        textangle: angulo,
-        constraintext: angulo ? 'none' : 'both',
-        textposition: angulo && larguraBarra < 8 ? 'none' : 'outside'
+    // Abas com um indicador cada. desenhar(indicador) refaz o gráfico
+    function montarAbas(id, desenhar) {
+      const barra = document.getElementById(id);
+      barra.innerHTML = indicadores.map(i => `<button type="button" class="tab-btn" style="--c: ${i.cor}">${i.nome}</button>`).join('');
+      const botoes = [...barra.children];
+      const abrir = k => {
+        botoes.forEach((btn, j) => {
+          btn.classList.toggle('active', j === k);
+          btn.setAttribute('aria-pressed', j === k);
+        });
+        desenhar(indicadores[k]);
       };
-      const b0 = gd.data[barras[0]];
-      if (Object.keys(estilo).some(k => b0[k] !== estilo[k])) Plotly.restyle(gd, estilo, barras);
-
-      const linha = gd.data.findIndex(t => t.type === 'scatter');
-      if (linha < 0) return;
-      const t = gd.data[linha];
-      const rotulos = t._rotulos || (t._rotulos = t.text.slice());
-      const salto = Math.ceil((Math.max(...rotulos.map(r => r.length)) * 5.4 + 4) / pxPorAno);
-      const novos = rotulos.map((r, i) => (rotulos.length - 1 - i) % salto === 0 ? r : '\u00a0');
-      if (novos.join() !== t.text.join()) Plotly.restyle(gd, { text: [novos] }, [linha]);
+      botoes.forEach((btn, k) => btn.addEventListener('click', () => abrir(k)));
+      abrir(0);
     }
 
     // Inicializar gráficos
     function initCharts() {
-      // 1. Gráfico Posição no Brasil com Participantes (com labels de posição)
-      createBrazilPositionChart();
+      const participantes = { nome: 'Nº de universidades', valores: data.participants };
 
-      // 2. Gráfico Posição entre as Federais
-      createFederaisPositionChart();
+      graficoBarras('brazil-position-chart', data.brazilPosition, {
+        nome: 'Posição da UFF', cor: colors.geral, tipo: 'posicao', participantes
+      });
+      graficoBarras('federais-position-chart', data.federaisPosition, {
+        nome: 'Posição entre as federais', cor: colors.federais, tipo: 'posicao'
+      });
 
-      // 3. Gráfico Pontuação Geral
+      // A mesma escala em todas as abas, para permitir a comparação entre os indicadores
+      const escala = calcularEscala('posicao', ...indicadores.map(i => i.posicao));
+      montarAbas('classification-tabs', i => graficoBarras('classification-chart', i.posicao, {
+        nome: i.completo || i.nome, cor: i.cor, tipo: 'posicao', escala, participantes
+      }));
       createOverallScoreChart();
 
-      // 4. Gráfico Comparativo de Pontuações
-      createScoreComparisonChart();
-
-      // 5. Gráficos de indicadores (com abas)
-      createClassificationChart('ensino-mercado');
-      createScoreChart('main');
+      montarQuadros();
     }
 
-    // 1. Gráfico Posição no Brasil com Participantes
-    function createBrazilPositionChart() {
-      graficoPosicao('brazil-position-chart', data.years, [
-        { nome: 'Posição da UFF   ', valores: data.brazilPosition, cor: colors.geral }
-      ], { participantes: { nome: 'Nº de Universidades   ', valores: data.participants } });
-    }
-
-    // 2. Gráfico Posição entre as Federais
-    function createFederaisPositionChart() {
-      graficoPosicao('federais-position-chart', data.years, [
-        { nome: 'Entre as Federais   ', valores: data.federaisPosition, cor: colors.federais }
-      ]);
-    }
-
-    // 3. Gráfico Pontuação Geral
+    // Pontuação geral
     // Linha reta entre edições, com o intervalo sem RUF (2020-2022) pontilhado e sombreado
     function createOverallScoreChart() {
       const anos = data.years;
@@ -899,7 +894,7 @@
         if (v <= ant && v <= prox) return 'bottom center';
         return prox > ant ? 'top left' : 'top right';
       });
-      const rotulos = notas.map((v, i) => i === ultimo ? `<b>${v.toFixed(2)}</b>` : v.toFixed(2));
+      const rotulos = notas.map((v, i) => i === ultimo ? `<b>${decimal(v)}</b>` : decimal(v));
 
       const pausa = {
         x: [anos[lacuna - 1], anos[lacuna]],
@@ -931,7 +926,8 @@
         textposition: comPausa(lado, 'top center'),
         textfont: { size: 11, color: '#374151', family: 'Inter, sans-serif' },
         cliponaxis: false,
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Pontuação Geral:</b> %{y:.2f}<extra></extra>'
+        customdata: comPausa(notas.map(decimal), ''),
+        hovertemplate: '<b>%{x}</b><br>Pontuação geral: <b>%{customdata}</b><extra></extra>'
       };
 
       const gd = document.getElementById('overall-score-chart');
@@ -940,12 +936,15 @@
       const layout = {
         ...scoreLayout,
         title: '',
+        height: 400,
+        margin: { t: 10, r: 14, b: 34, l: 56 },
         showlegend: false,
         xaxis: {
           ...scoreLayout.xaxis,
           showgrid: false,
           autorange: false,
-          range: [anos[0] - 0.6, anos[ultimo] + 0.6]
+          range: [anos[0] - 0.6, anos[ultimo] + 0.6],
+          title: ''
         },
         yaxis: {
           ...scoreLayout.yaxis,
@@ -984,187 +983,14 @@
 
         const faixa = gd.layout.shapes[0];
         const centro = (Math.max(faixa.x0, eixo.range[0]) + faixa.x1) / 2;
-        if (gd.layout.annotations[0].x !== centro) Plotly.relayout(gd, { 'annotations[0].x': centro });
+        const visivel = faixa.x1 > eixo.range[0] + 0.5;
+        const nota = gd.layout.annotations[0];
+        if (nota.x !== centro || (nota.visible !== false) !== visivel) {
+          Plotly.relayout(gd, { 'annotations[0].x': centro, 'annotations[0].visible': visivel });
+        }
       };
       gd.on('plotly_relayout', ajustar);
       ajustar();
-    }
-
-    // 4. Gráfico Comparativo de Pontuações (SEM annotation labels)
-    function createScoreComparisonChart() {
-      const scoreComparisonTraces = [
-        createTrace(data.years, data.ensinoScore, 'Ensino', colors.ensino, 3, '', false, 'solid'),
-        createTrace(data.years, data.pesquisaScore, 'Pesquisa', colors.pesquisa, 3, '', false, 'solid'),
-        createTrace(data.years, data.mercadoScore, 'Mercado', colors.mercado, 3, '', false, 'solid'),
-        createTrace(data.years, data.inovacaoScore, 'Inovação', colors.inovacao, 2.5, '', false, 'dash'),
-        createTrace(data.years, data.internacionalizacaoScore, 'Internacionalização   ', colors.internacional, 2.5, '', false, 'dot')
-      ];
-
-      Plotly.newPlot('score-comparison-chart', scoreComparisonTraces, {
-        ...scoreLayout,
-        title: '',
-        yaxis: {
-          ...scoreLayout.yaxis,
-          title: 'Pontuação'
-        }
-      }, chartConfig);
-    }
-
-    // Função para criar gráfico de classificação por indicadores com participantes (com abas)
-    function createClassificationChart(tab) {
-      const abas = {
-        'ensino-mercado': [
-          { nome: 'Ensino', valores: data.ensinoPosition, cor: colors.ensino },
-          { nome: 'Mercado', valores: data.mercadoPosition, cor: colors.mercado }
-        ],
-        'pesquisa-inovacao': [
-          { nome: 'Pesquisa', valores: data.pesquisaPosition, cor: colors.pesquisa },
-          { nome: 'Inovação', valores: data.inovacaoPosition, cor: colors.inovacao }
-        ],
-        'internacionalizacao': [
-          { nome: 'Internacionalização', valores: data.internacionalizacaoPosition, cor: colors.internacional }
-        ]
-      };
-
-      graficoPosicao('classification-chart', data.years, abas[tab],
-        { participantes: { nome: 'Nº de Universidades   ', valores: data.participants } });
-    }
-
-    // Função para criar gráfico de pontuação por indicadores (com abas)
-    function createScoreChart(tab) {
-      const years = data.years;
-      let traces = [];
-
-      if (tab === 'main') {
-        // Principais indicadores
-        traces = [
-          createTrace(years, data.ensinoScore, 'Ensino', colors.ensino, 3, '', true, 'solid', 'top center'),
-          //createTrace(years, data.pesquisaScore, 'Pesquisa', colors.pesquisa, 3, '', true, 'solid', 'top center'),
-          createTrace(years, data.mercadoScore, 'Mercado', colors.mercado, 3, '', true, 'solid', 'top center')
-        ];
-      } else if (tab === 'research') {
-        // Indicadores de pesquisa
-        traces = [
-          createTrace(years, data.pesquisaScore, 'Pesquisa', colors.pesquisa, 3, '', true, 'solid', 'top center'),
-          createTrace(years, data.inovacaoScore, 'Inovação', colors.inovacao, 3, '', true, 'solid', 'top center')
-        ];
-      } else if (tab === 'international') {
-        // Internacionalização
-        traces = [
-          createTrace(years, data.internacionalizacaoScore, 'Internacionalização', colors.internacional, 3, '', true, 'solid', 'top center')
-        ];
-      }
-
-      Plotly.newPlot('score-chart', traces, {
-        ...scoreLayout,
-        title: ''
-      }, chartConfig);
-    }
-
-    // Função auxiliar para criar traços
-    function createTrace(x, y, name, color, width, suffix, showText, lineDash, textPosition) {
-      const trace = {
-        x: x,
-        y: y,
-        type: 'scatter',
-        mode: 'lines+markers',
-        name: name,
-        line: {
-          color: color,
-          width: width,
-          shape: 'spline',
-          dash: lineDash || 'solid'
-        },
-        marker: {
-          color: color,
-          size: 8,
-          line: {
-            color: 'white',
-            width: 1
-          }
-        },
-        hovertemplate: `<b>${name}:</b> %{y}${suffix}<br><b>Ano:</b> %{x}<extra></extra>`
-      };
-
-      if (showText) {
-        trace.mode = 'lines+markers+text';
-        trace.text = y.map(v => formatValue(v) + suffix);
-        trace.textposition = textPosition || 'top center';
-        trace.textfont = {
-          size: 8,
-          color: color,
-          family: 'Inter, sans-serif'
-        };
-      }
-
-      return trace;
-    }
-
-    // Funções para trocar abas - CORRIGIDAS
-    function changeClassificationTab(tab) {
-      const chartContainer = document.getElementById('classification-chart').closest('.chart-container');
-      const tabBtns = chartContainer.querySelectorAll('.tab-btn');
-
-      // Remover classe active de todos os botões
-      tabBtns.forEach(btn => btn.classList.remove('active'));
-
-      // Encontrar e ativar o botão correto
-      let found = false;
-      tabBtns.forEach(btn => {
-        const btnText = btn.textContent.trim().toLowerCase();
-        if (!found) {
-          if (tab === 'ensino-mercado' && btnText.includes('ensino')) {
-            btn.classList.add('active');
-            found = true;
-          } else if (tab === 'pesquisa-inovacao' && btnText.includes('pesquisa')) {
-            btn.classList.add('active');
-            found = true;
-          } else if (tab === 'internacionalizacao' && btnText.includes('internacional')) {
-            btn.classList.add('active');
-            found = true;
-          }
-        }
-      });
-
-      // Se não encontrou, ativar o primeiro
-      if (!found && tabBtns.length > 0) {
-        tabBtns[0].classList.add('active');
-      }
-
-      createClassificationChart(tab);
-    }
-
-    function changeScoreTab(tab) {
-      const chartContainer = document.getElementById('score-chart').closest('.chart-container');
-      const tabBtns = chartContainer.querySelectorAll('.tab-btn');
-
-      // Remover classe active de todos os botões
-      tabBtns.forEach(btn => btn.classList.remove('active'));
-
-      // Encontrar e ativar o botão correto
-      let found = false;
-      tabBtns.forEach(btn => {
-        const btnText = btn.textContent.trim().toLowerCase();
-        if (!found) {
-          if (tab === 'main' && btnText.includes('ensino')) {
-            btn.classList.add('active');
-            found = true;
-          } else if (tab === 'research' && btnText.includes('pesquisa')) {
-            btn.classList.add('active');
-            found = true;
-          } else if (tab === 'international' && btnText.includes('internacional')) {
-            btn.classList.add('active');
-            found = true;
-          }
-        }
-      });
-
-      // Se não encontrou, ativar o primeiro
-      if (!found && tabBtns.length > 0) {
-        tabBtns[0].classList.add('active');
-      }
-
-      createScoreChart(tab);
     }
 
     // Inicializar
@@ -1173,7 +999,7 @@
     });
   </script>
 
-  <!-- ===== Séries temporais responsivas: botão por gráfico (celular: desde 2021) ===== -->
+  <!-- ===== Séries temporais responsivas: botão por gráfico (celular: desde 2023) ===== -->
   <style>
     .ts-toggle-wrap {
       display: none; /* aparece apenas no celular (ver media query) */
@@ -1203,12 +1029,12 @@
   </style>
 
   <script>
-    // No celular cada gráfico de série temporal abre a partir de 2021;
+    // No celular cada gráfico de série temporal abre a partir de 2023;
     // um botão no próprio card alterna aquele gráfico para a série completa.
     // No desktop os gráficos ficam completos e o botão fica oculto.
     // Não altera os dados — apenas a janela visível do eixo X (Plotly.relayout).
     (function () {
-      const START_YEAR = 2021;
+      const START_YEAR = 2023; // volta do RUF, depois da pausa de 2020 a 2022
       const MOBILE_MAX = 768; // px (breakpoint md do Bootstrap)
 
       const isMobile = () => window.innerWidth < MOBILE_MAX;
@@ -1230,7 +1056,7 @@
         Plotly.relayout(gd, upd);
         const btn = gd._tsBtn;
         if (btn) {
-          btn.querySelector('span').textContent = compact ? 'Completo' : 'Desde 2021';
+          btn.querySelector('span').textContent = compact ? 'Completo' : 'Desde 2023';
           btn.querySelector('i').className = compact
             ? 'fa-solid fa-expand'
             : 'fa-solid fa-compress';
@@ -1282,8 +1108,8 @@
               maxYear = Math.max(maxYear, Math.max.apply(null, tr.x));
             }
           });
-          // Só faz sentido compactar se a série tem dados ANTES de 2021.
-          // Gráficos que já começam em 2021+ ficam como estão (sem botão).
+          // Só faz sentido compactar se a série tem dados ANTES de 2023.
+          // Gráficos que já começam em 2023+ ficam como estão (sem botão).
           if (!hasYear || minYear >= START_YEAR) return;
           gd._tsYear = true;
           gd._tsMaxYear = maxYear;

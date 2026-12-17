@@ -160,6 +160,20 @@
       gap: 16px;
     }
 
+    /* O card abre a evolução do ODS */
+    .ods-card {
+      cursor: pointer;
+    }
+
+    .ods-card:focus-visible {
+      outline: 3px solid #93c5fd;
+      outline-offset: 2px;
+    }
+
+    #evolucao-ods {
+      scroll-margin-top: 68px; /* o botão flutuante do menu não cobre o título */
+    }
+
     .ods-card .card-body {
       display: flex;
       flex-direction: column;
@@ -472,8 +486,8 @@
       </div>
     </div>
 
-    <!-- Evolução: o seletor atualiza os três gráficos -->
-    <div class="row mb-4">
+    <!-- Evolução: o seletor e os cards acima atualizam os três gráficos -->
+    <div class="row mb-4" id="evolucao-ods">
       <div class="col-12 mb-3">
         <div class="section-header">
           <h2 class="section-title"><i class="fas fa-chart-column section-icon"></i>Evolução por ODS (2020-2025)</h2>
@@ -895,7 +909,8 @@
     function montarOds() {
       const ultimo = data.years.length - 1;
       document.getElementById('ods-cards').innerHTML = data.ods.map(o => `
-        <div class="indicator-card ods-card" style="--c: ${o.cor}">
+        <div class="indicator-card ods-card" data-ods="${o.id}" role="button" tabindex="0"
+          title="Ver a evolução do ODS ${o.numero}" style="--c: ${o.cor}">
           <div class="card-body">
             <div class="card-icon"><i class="fas ${o.icone}"></i></div>
             <div class="ods-numero">ODS ${o.numero}</div>
@@ -911,6 +926,24 @@
       document.querySelectorAll('.ods-btn').forEach(btn => {
         btn.addEventListener('click', () => mostrarOds(btn.dataset.ods));
       });
+
+      // Clicar no card (ou Enter/Espaço no teclado) abre a evolução daquele ODS
+      document.querySelectorAll('.ods-card').forEach(card => {
+        card.addEventListener('click', () => abrirEvolucao(card.dataset.ods));
+        card.addEventListener('keydown', e => {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          e.preventDefault(); // Espaço rolaria a página
+          abrirEvolucao(card.dataset.ods);
+        });
+      });
+    }
+
+    // Seleciona o ODS e leva a página até os gráficos de evolução
+    function abrirEvolucao(id) {
+      mostrarOds(id);
+      document.querySelector(`.ods-btn[data-ods="${id}"]`).focus({ preventScroll: true });
+      const semAnimacao = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.getElementById('evolucao-ods').scrollIntoView({ behavior: semAnimacao ? 'auto' : 'smooth', block: 'start' });
     }
 
     // Mostra a evolução de um ODS. Os eixos são os mesmos para todos, para permitir a comparação.
