@@ -22,7 +22,12 @@
 
   <style>
     :root {
-      --light-bg: #f8fafc;
+      --light-bg: #f4f4f2;
+      /* Uma cor por indicador (as mesmas do objeto `colors`, nos gráficos) */
+      --p: #1F2328;
+      --top10: #C99700;
+      --pp: #3E7CB1;
+      --destaque: #2E7D5B; /* cards de resumo: crescimento e melhores posições */
       --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
       --border-radius: 10px;
       --transition: all 0.3s ease;
@@ -47,13 +52,14 @@
       max-width: 1400px;
     }
 
-    /* Header - Azul Marinho */
+    /* Header - preto, com filete dourado */
     .dashboard-header {
-      background: linear-gradient(135deg, #000080 0%, #1e3c72 100%);
+      background: linear-gradient(120deg, #0b0c0e 0%, #2b2f35 100%);
       border-radius: var(--border-radius);
       box-shadow: var(--card-shadow);
       margin-bottom: 30px;
       padding: 30px;
+      border-bottom: 4px solid #C99700;
       color: white;
     }
 
@@ -72,7 +78,7 @@
       transition: var(--transition);
       height: 100%;
       overflow: hidden;
-      border-top: 4px solid;
+      border-top: 4px solid var(--c);
     }
 
     .indicator-card:hover {
@@ -98,6 +104,7 @@
       font-weight: 700;
       margin-bottom: 5px;
       line-height: 1.1;
+      color: var(--c);
       font-variant-numeric: tabular-nums;
     }
 
@@ -110,21 +117,13 @@
     .card-icon {
       font-size: 1.8rem;
       margin-bottom: 12px;
-      opacity: 0.9;
+      color: var(--c);
     }
 
-    .card-1 { border-top-color: #3B82F6; }
-    .card-1 .indicator-value, .card-1 .card-icon { color: #3B82F6; }
-    .card-2 { border-top-color: #10B981; }
-    .card-2 .indicator-value, .card-2 .card-icon { color: #10B981; }
-    .card-3 { border-top-color: #F59E0B; }
-    .card-3 .indicator-value, .card-3 .card-icon { color: #F59E0B; }
-    .card-4 { border-top-color: #EF4444; }
-    .card-4 .indicator-value, .card-4 .card-icon { color: #EF4444; }
-    .card-5 { border-top-color: #8B5CF6; }
-    .card-5 .indicator-value, .card-5 .card-icon { color: #8B5CF6; }
-    .card-6 { border-top-color: #EC4899; }
-    .card-6 .indicator-value, .card-6 .card-icon { color: #EC4899; }
+    .ind-p { --c: var(--p); }
+    .ind-top10 { --c: var(--top10); }
+    .ind-pp { --c: var(--pp); }
+    .ind-destaque { --c: var(--destaque); }
 
     /* Section Headers */
     .section-header {
@@ -132,12 +131,8 @@
       border-radius: var(--border-radius);
       box-shadow: var(--card-shadow);
       padding: 20px;
-      border-left: 4px solid;
+      border-left: 4px solid #1F2328;
     }
-
-    .numeros-section { border-left-color: #8B5CF6; }
-    .brasil-section { border-left-color: #1e40af; }
-    .mundo-section { border-left-color: #059669; }
 
     .section-title {
       font-weight: 700;
@@ -150,44 +145,36 @@
     .section-icon {
       margin-right: 10px;
       font-size: 1.5rem;
+      color: #1F2328;
     }
-
-    .numeros-icon { color: #8B5CF6; }
-    .brasil-icon { color: #1e40af; }
-    .mundo-icon { color: #059669; }
 
     /* Charts */
     .chart-container {
       background: white;
       border-radius: var(--border-radius);
       box-shadow: var(--card-shadow);
-      padding: 20px;
+      padding: 18px 16px 12px;
       height: 100%;
+      border-top: 4px solid var(--c);
     }
 
     .chart-title {
-      font-size: 1.1rem;
+      font-size: 1rem;
       font-weight: 600;
       color: #1f2937;
-      margin-bottom: 15px;
+      margin-bottom: 10px;
       padding-bottom: 10px;
       border-bottom: 1px solid #e5e7eb;
     }
 
     .chart {
       width: 100%;
-      min-height: 360px;
-    }
-
-    .chart-notes {
-      font-size: 0.85rem;
-      color: #6b7280;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid #f3f4f6;
+      min-height: 340px;
     }
 
     /* Footer */
+    .footer-note a { color: #1f2937; }
+
     .footer-note {
       font-size: 0.85rem;
       color: #6b7280;
@@ -202,31 +189,27 @@
       background: white;
       border-radius: var(--border-radius);
       box-shadow: var(--card-shadow);
-      padding: 20px;
-      border-left: 4px solid #3B82F6;
-    }
-
-    .legend-title {
-      font-weight: 600;
-      color: #1f2937;
-      margin-bottom: 8px;
-      font-size: 0.95rem;
+      padding: 18px 20px;
     }
 
     .legend-item {
-      margin-bottom: 6px;
-      font-size: 0.8rem;
+      display: flex;
+      gap: 10px;
+      font-size: 0.85rem;
       color: #4b5563;
     }
 
-    .legend-badge {
-      display: inline-block;
+    .legend-item::before {
+      content: '';
+      flex: none;
       width: 14px;
       height: 14px;
+      margin-top: 3px;
       border-radius: 3px;
-      margin-right: 8px;
-      vertical-align: middle;
+      background: var(--c);
     }
+
+    .legend-item strong { color: #1f2937; }
 
     /* Botão de janela temporal (apenas celular) */
     .ts-toggle-wrap {
@@ -277,31 +260,19 @@
       <h1>A UFF no CWTS Leiden Ranking</h1>
     </div>
 
-    <!-- Legenda dos Indicadores -->
+    <!-- Os três indicadores -->
     <div class="row mb-4">
       <div class="col-12">
         <div class="legend-box">
-          <h5 class="legend-title">Legenda dos Indicadores</h5>
-          <div class="row">
+          <div class="row g-3">
             <div class="col-md-4">
-              <div class="legend-item">
-                <span class="legend-badge" style="background-color: #2563EB;"></span>
-                <strong>P:</strong> Posição baseada no n° de publicações nos últimos 4 anos
-              </div>
+              <div class="legend-item ind-p"><span><strong>P:</strong> número de publicações nos últimos 4 anos</span></div>
             </div>
             <div class="col-md-4">
-              <div class="legend-item">
-                <span class="legend-badge" style="background-color: #059669;"></span>
-                <strong>P Top 10%:</strong> Posição baseada no n° de publicações que pertencem ao
-                top 10% na sua área
-              </div>
+              <div class="legend-item ind-top10"><span><strong>P Top 10%:</strong> número de publicações que pertencem ao top 10% na sua área</span></div>
             </div>
             <div class="col-md-4">
-              <div class="legend-item">
-                <span class="legend-badge" style="background-color: #D97706;"></span>
-                <strong>PP Top 10%:</strong> Posição baseada na proporção de publicações que pertencem
-                ao top 10% na sua área
-              </div>
+              <div class="legend-item ind-pp"><span><strong>PP Top 10%:</strong> proporção de publicações que pertencem ao top 10% na sua área</span></div>
             </div>
           </div>
         </div>
@@ -311,15 +282,15 @@
     <!-- ===================== Números da UFF ===================== -->
     <div class="row">
       <div class="col-12 mb-3">
-        <div class="section-header numeros-section">
+        <div class="section-header">
           <h2 class="section-title">
-            <i class="fas fa-chart-bar section-icon numeros-icon"></i>Números da UFF (mundo) - Produção Científica
+            <i class="fas fa-chart-bar section-icon"></i>Números da UFF (mundo) - Produção Científica
           </h2>
         </div>
       </div>
 
       <div class="col-md-6 col-lg-3 mb-4">
-        <div class="indicator-card card-1">
+        <div class="indicator-card ind-p">
           <div class="card-body text-center">
             <div class="card-icon"><i class="fas fa-file-alt"></i></div>
             <h5 class="card-title">Número de Publicações</h5>
@@ -330,7 +301,7 @@
       </div>
 
       <div class="col-md-6 col-lg-3 mb-4">
-        <div class="indicator-card card-2">
+        <div class="indicator-card ind-top10">
           <div class="card-body text-center">
             <div class="card-icon"><i class="fas fa-star"></i></div>
             <h5 class="card-title">Publicações Top 10%</h5>
@@ -341,7 +312,7 @@
       </div>
 
       <div class="col-md-6 col-lg-3 mb-4">
-        <div class="indicator-card card-3">
+        <div class="indicator-card ind-pp">
           <div class="card-body text-center">
             <div class="card-icon"><i class="fas fa-percentage"></i></div>
             <h5 class="card-title">Proporção Top 10%</h5>
@@ -352,7 +323,7 @@
       </div>
 
       <div class="col-md-6 col-lg-3 mb-4">
-        <div class="indicator-card card-4">
+        <div class="indicator-card ind-destaque">
           <div class="card-body text-center">
             <div class="card-icon"><i class="fas fa-arrow-up" id="kpi-growth-icon"></i></div>
             <h5 class="card-title" id="kpi-growth-title">Crescimento</h5>
@@ -362,25 +333,24 @@
         </div>
       </div>
 
-      <div class="col-lg-6 mb-4">
-        <div class="chart-container">
-          <h4 class="chart-title">Número de Publicações da UFF <span class="js-period"></span></h4>
+      <div class="col-xl-4 mb-4">
+        <div class="chart-container ind-p">
+          <h4 class="chart-title">Número de publicações</h4>
           <div id="publicacoes-chart" class="chart"></div>
-          <div class="chart-notes">
-            <i class="fas fa-info-circle me-1"></i>
-            Publicações do quadriênio avaliado em cada edição do ranking
-          </div>
         </div>
       </div>
 
-      <div class="col-lg-6 mb-4">
-        <div class="chart-container">
-          <h4 class="chart-title">Publicações Top 10% vs Total <span class="js-period"></span></h4>
-          <div id="top10-vs-total-chart" class="chart"></div>
-          <div class="chart-notes">
-            <i class="fas fa-info-circle me-1"></i>
-            Barras: total de publicações (eixo esquerdo) · Linha: publicações Top 10% (eixo direito)
-          </div>
+      <div class="col-xl-4 mb-4">
+        <div class="chart-container ind-top10">
+          <h4 class="chart-title">Publicações Top 10%</h4>
+          <div id="top10-chart" class="chart"></div>
+        </div>
+      </div>
+
+      <div class="col-xl-4 mb-4">
+        <div class="chart-container ind-pp">
+          <h4 class="chart-title">Proporção de publicações Top 10%</h4>
+          <div id="proporcao-chart" class="chart"></div>
         </div>
       </div>
     </div>
@@ -388,18 +358,18 @@
     <!-- ===================== Ranking Brasil ===================== -->
     <div class="row mt-2">
       <div class="col-12 mb-3">
-        <div class="section-header brasil-section">
+        <div class="section-header">
           <h2 class="section-title">
-            <i class="fas fa-flag section-icon brasil-icon"></i><span>Ranking Brasil - CWTS Leiden (<span class="js-edition"></span>)</span>
+            <i class="fas fa-flag section-icon"></i><span>Ranking Brasil - CWTS Leiden (<span class="js-edition"></span>)</span>
           </h2>
         </div>
       </div>
 
       <div class="col-md-6 col-lg-3 mb-4">
-        <div class="indicator-card card-5">
+        <div class="indicator-card ind-p">
           <div class="card-body text-center">
             <div class="card-icon"><i class="fas fa-flag"></i></div>
-            <h5 class="card-title">Posição no Brasil (P)</h5>
+            <h5 class="card-title">Posição em P</h5>
             <div class="indicator-value" id="kpi-br-p">–</div>
             <p class="card-subtitle" id="kpi-br-p-sub"></p>
           </div>
@@ -407,10 +377,10 @@
       </div>
 
       <div class="col-md-6 col-lg-3 mb-4">
-        <div class="indicator-card card-6">
+        <div class="indicator-card ind-top10">
           <div class="card-body text-center">
             <div class="card-icon"><i class="fas fa-chart-line"></i></div>
-            <h5 class="card-title">Posição Top 10% (P Top 10%)</h5>
+            <h5 class="card-title">Posição em P Top 10%</h5>
             <div class="indicator-value" id="kpi-br-ptop">–</div>
             <p class="card-subtitle" id="kpi-br-ptop-sub"></p>
           </div>
@@ -418,10 +388,10 @@
       </div>
 
       <div class="col-md-6 col-lg-3 mb-4">
-        <div class="indicator-card card-1">
+        <div class="indicator-card ind-pp">
           <div class="card-body text-center">
             <div class="card-icon"><i class="fas fa-percentage"></i></div>
-            <h5 class="card-title">Posição PP Top 10%</h5>
+            <h5 class="card-title">Posição em PP Top 10%</h5>
             <div class="indicator-value" id="kpi-br-pp">–</div>
             <p class="card-subtitle" id="kpi-br-pp-sub"></p>
           </div>
@@ -429,31 +399,34 @@
       </div>
 
       <div class="col-md-6 col-lg-3 mb-4">
-        <div class="indicator-card card-2">
+        <div class="indicator-card ind-destaque">
           <div class="card-body text-center">
             <div class="card-icon"><i class="fas fa-trophy"></i></div>
-            <h5 class="card-title">Melhor PP Top 10%</h5>
+            <h5 class="card-title">Melhor posição em PP Top 10%</h5>
             <div class="indicator-value" id="kpi-br-best">–</div>
             <p class="card-subtitle" id="kpi-br-best-sub"></p>
           </div>
         </div>
       </div>
 
-      <div class="col-lg-6 mb-4">
-        <div class="chart-container">
-          <h4 class="chart-title">Evolução das Posições da UFF no Brasil</h4>
-          <div id="brasil-posicoes-chart" class="chart"></div>
+      <div class="col-xl-4 mb-4">
+        <div class="chart-container ind-p">
+          <h4 class="chart-title">Posição em P</h4>
+          <div id="brasil-p-chart" class="chart"></div>
         </div>
       </div>
 
-      <div class="col-lg-6 mb-4">
-        <div class="chart-container">
-          <h4 class="chart-title">Proporção de Publicações Top 10%</h4>
-          <div id="brasil-proporcao-chart" class="chart"></div>
-          <div class="chart-notes">
-            <i class="fas fa-info-circle me-1"></i>
-            Proporção das publicações da UFF que pertencem ao top 10% na sua área (base do indicador PP Top 10%)
-          </div>
+      <div class="col-xl-4 mb-4">
+        <div class="chart-container ind-top10">
+          <h4 class="chart-title">Posição em P Top 10%</h4>
+          <div id="brasil-top10-chart" class="chart"></div>
+        </div>
+      </div>
+
+      <div class="col-xl-4 mb-4">
+        <div class="chart-container ind-pp">
+          <h4 class="chart-title">Posição em PP Top 10%</h4>
+          <div id="brasil-pp-chart" class="chart"></div>
         </div>
       </div>
     </div>
@@ -461,18 +434,18 @@
     <!-- ===================== Ranking Mundial ===================== -->
     <div class="row mt-2">
       <div class="col-12 mb-3">
-        <div class="section-header mundo-section">
+        <div class="section-header">
           <h2 class="section-title">
-            <i class="fas fa-globe section-icon mundo-icon"></i><span>Ranking Mundial - CWTS Leiden (<span class="js-edition"></span>)</span>
+            <i class="fas fa-globe section-icon"></i><span>Ranking Mundial - CWTS Leiden (<span class="js-edition"></span>)</span>
           </h2>
         </div>
       </div>
 
       <div class="col-md-6 col-lg-3 mb-4">
-        <div class="indicator-card card-3">
+        <div class="indicator-card ind-p">
           <div class="card-body text-center">
             <div class="card-icon"><i class="fas fa-globe"></i></div>
-            <h5 class="card-title">Posição Mundial (P)</h5>
+            <h5 class="card-title">Posição em P</h5>
             <div class="indicator-value" id="kpi-mu-p">–</div>
             <p class="card-subtitle" id="kpi-mu-p-sub"></p>
           </div>
@@ -480,10 +453,10 @@
       </div>
 
       <div class="col-md-6 col-lg-3 mb-4">
-        <div class="indicator-card card-4">
+        <div class="indicator-card ind-top10">
           <div class="card-body text-center">
             <div class="card-icon"><i class="fas fa-chart-line"></i></div>
-            <h5 class="card-title">Posição Top 10% (P Top 10%)</h5>
+            <h5 class="card-title">Posição em P Top 10%</h5>
             <div class="indicator-value" id="kpi-mu-ptop">–</div>
             <p class="card-subtitle" id="kpi-mu-ptop-sub"></p>
           </div>
@@ -491,10 +464,10 @@
       </div>
 
       <div class="col-md-6 col-lg-3 mb-4">
-        <div class="indicator-card card-5">
+        <div class="indicator-card ind-pp">
           <div class="card-body text-center">
             <div class="card-icon"><i class="fas fa-percentage"></i></div>
-            <h5 class="card-title">Posição PP Top 10%</h5>
+            <h5 class="card-title">Posição em PP Top 10%</h5>
             <div class="indicator-value" id="kpi-mu-pp">–</div>
             <p class="card-subtitle" id="kpi-mu-pp-sub"></p>
           </div>
@@ -502,31 +475,34 @@
       </div>
 
       <div class="col-md-6 col-lg-3 mb-4">
-        <div class="indicator-card card-6">
+        <div class="indicator-card ind-destaque">
           <div class="card-body text-center">
             <div class="card-icon"><i class="fas fa-trophy"></i></div>
-            <h5 class="card-title">Melhor Posição (P)</h5>
+            <h5 class="card-title">Melhor posição em P</h5>
             <div class="indicator-value" id="kpi-mu-best">–</div>
             <p class="card-subtitle" id="kpi-mu-best-sub"></p>
           </div>
         </div>
       </div>
 
-      <div class="col-lg-6 mb-4">
-        <div class="chart-container">
-          <h4 class="chart-title">Evolução da Posição Mundial da UFF</h4>
-          <div id="mundo-posicao-chart" class="chart"></div>
+      <div class="col-xl-4 mb-4">
+        <div class="chart-container ind-p">
+          <h4 class="chart-title">Posição em P</h4>
+          <div id="mundo-p-chart" class="chart"></div>
         </div>
       </div>
 
-      <div class="col-lg-6 mb-4">
-        <div class="chart-container">
-          <h4 class="chart-title">Indicadores de Impacto Mundial</h4>
-          <div id="mundo-indicadores-chart" class="chart"></div>
-          <div class="chart-notes">
-            <i class="fas fa-info-circle me-1"></i>
-            Posições mundiais por número (P Top 10%) e proporção (PP Top 10%) de publicações de alto impacto
-          </div>
+      <div class="col-xl-4 mb-4">
+        <div class="chart-container ind-top10">
+          <h4 class="chart-title">Posição em P Top 10%</h4>
+          <div id="mundo-top10-chart" class="chart"></div>
+        </div>
+      </div>
+
+      <div class="col-xl-4 mb-4">
+        <div class="chart-container ind-pp">
+          <h4 class="chart-title">Posição em PP Top 10%</h4>
+          <div id="mundo-pp-chart" class="chart"></div>
         </div>
       </div>
     </div>
@@ -573,13 +549,12 @@
     // ---------------------------------------------------------------------
     // Utilitários
     // ---------------------------------------------------------------------
-    // Uma cor por indicador, igual à legenda:
-    // P / total de publicações = azul · Top 10% = verde · PP Top 10% / proporção = âmbar
+    // Uma cor por indicador, igual aos cards e à legenda
     const colors = {
-      p: '#2563EB',
-      pBar: '#BFDBFE',
-      top10: '#059669',
-      pp: '#D97706'
+      p: '#1F2328',     // preto
+      top10: '#C99700', // dourado
+      pp: '#3E7CB1',    // azul-aço
+      line: '#7A808A'   // linha do nº de universidades
     };
 
     const FONT = 'Inter, sans-serif';
@@ -587,9 +562,6 @@
     const FIRST_YEAR = data.years[0];
     const LAST_YEAR = data.years[N - 1];
     const X_RANGE = [FIRST_YEAR - 0.5, LAST_YEAR + 0.5];
-
-    // Contorno branco nos rótulos para não ficarem sobre as linhas
-    const HALO = '1px 1px 0 #fff, -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 0 1px 0 #fff, 0 -1px 0 #fff, 1px 0 0 #fff, -1px 0 0 #fff';
 
     const last = arr => arr[arr.length - 1];
     const fmtInt = v => Number(v).toLocaleString('pt-BR');
@@ -611,16 +583,6 @@
       });
     }
 
-    // Escala "bonita" para ticks
-    function niceTicks(min, max, n = 4) {
-      const raw = (max - min) / n;
-      const p = Math.pow(10, Math.floor(Math.log10(raw)));
-      const step = [1, 2, 2.5, 5, 10].map(m => m * p).find(s => s >= raw);
-      const out = [];
-      for (let v = Math.ceil(min / step) * step; v <= max + 1e-9; v += step) out.push(+v.toFixed(6));
-      return out;
-    }
-
     // ---------------------------------------------------------------------
     // Cards e textos dinâmicos
     // ---------------------------------------------------------------------
@@ -630,7 +592,6 @@
 
       // Textos gerais
       document.querySelectorAll('.js-edition').forEach(el => (el.textContent = `edição ${Y}`));
-      document.querySelectorAll('.js-period').forEach(el => (el.textContent = `(${FIRST_YEAR}–${Y})`));
       setText('footer-source', `Dados extraídos do CWTS Leiden Ranking (${FIRST_YEAR}–${Y})`);
 
       // Números da UFF
@@ -689,162 +650,156 @@
     // ---------------------------------------------------------------------
     const chartConfig = { responsive: true, displayModeBar: false };
 
-    function axisTitle(text) {
-      return { text: `<b>${text}</b>`, font: { size: 12, color: '#111827' }, standoff: 10 };
-    }
-
-    function baseLayout({ yTitle, reversed = false, legend = false, yTickFormat = ',d', ySuffix = '' }) {
+    function baseLayout({ legend = false, yTitle = '' }) {
       return {
-        height: 360,
+        height: 340,
         separators: ',.',
         paper_bgcolor: 'rgba(0,0,0,0)',
         plot_bgcolor: 'rgba(0,0,0,0)',
         font: { family: FONT, color: '#1f2937', size: 12 },
-        margin: { t: legend ? 36 : 12, r: 16, b: 36, l: 64 },
-        hovermode: 'x unified',
-        hoverlabel: { bgcolor: '#fff', bordercolor: '#e5e7eb', font: { family: FONT, size: 12, color: '#1f2937' } },
+        margin: { t: 8, r: 6, b: legend ? 56 : 28, l: yTitle ? 26 : 6 },
+        hovermode: 'closest',
+        hoverlabel: { bgcolor: '#fff', bordercolor: '#d6d3d1', font: { family: FONT, size: 12, color: '#1f2937' } },
         showlegend: legend,
-        legend: { orientation: 'h', x: 0, xanchor: 'left', y: 1.02, yanchor: 'bottom', font: { size: 11 } },
+        legend: { orientation: 'h', x: 0.5, xanchor: 'center', y: -0.12, yanchor: 'top', font: { size: 11, color: '#374151' } },
+        bargap: 0.28,
         xaxis: {
           fixedrange: true,
           range: X_RANGE.slice(),
           tickmode: 'array',
           tickvals: data.years,
           tickformat: 'd',
+          tickangle: 0,
           showgrid: false,
           showline: true,
-          linecolor: '#d1d5db',
-          ticks: 'outside',
-          tickcolor: '#d1d5db',
+          linecolor: '#d6d3d1',
           tickfont: { size: 10, color: '#6b7280' }
         },
+        // sem marcas no eixo Y: todas as barras trazem o valor
         yaxis: {
           fixedrange: true,
-          automargin: true,
-          autorange: reversed ? 'reversed' : true,
-          title: axisTitle(yTitle),
-          tickformat: yTickFormat,
-          ticksuffix: ySuffix,
-          nticks: 6,
-          gridcolor: 'rgba(0,0,0,0.06)',
+          showgrid: false,
           zeroline: false,
-          showline: false,
-          tickfont: { size: 10, color: '#6b7280' }
+          showticklabels: false,
+          title: { text: yTitle, font: { size: 11, color: '#6b7280' }, standoff: 6 }
         }
       };
     }
 
-    // Linha sem marcadores, com rótulo em todos os anos
-    function lineTrace(y, { name, color, fmt, hover, yaxis = 'y', pos = 'top center' }) {
+    function barTrace(name, color, labels) {
       return {
-        x: data.years,
-        y,
-        type: 'scatter',
-        mode: 'lines+text',
+        type: 'bar',
         name,
-        yaxis,
-        line: { color, width: 3, shape: 'linear' },
-        text: y.map(fmt),
-        textposition: pos,
-        textfont: { size: 9, color, family: FONT, shadow: HALO },
+        x: data.years,
+        marker: { color },
+        text: labels.map(t => `<b>${t}</b>`),
+        textposition: 'outside',
+        textangle: 0,
+        constraintext: 'none',
         cliponaxis: false,
-        hovertemplate: `${name}: ${hover}<extra></extra>`
+        textfont: { size: Math.max(...labels.map(t => t.length)) > 5 ? 10 : 11, color: '#1f2937', family: FONT }
       };
     }
 
+    // Espaço apertado (celular): rótulos das barras na vertical e os da linha alternados
+    function fitLabels(gd, labels, lineLabels) {
+      const widest = arr => Math.max(...arr.map(t => t.length));
+      const fit = () => {
+        const ax = gd._fullLayout.xaxis;
+        const pxPerYear = ax._length / (ax.range[1] - ax.range[0]);
+        const angle = pxPerYear < widest(labels) * gd.data[0].textfont.size * 0.56 ? -90 : 0;
+        if (gd.data[0].textangle !== angle) Plotly.restyle(gd, { textangle: angle }, [0]);
+        if (!lineLabels) return;
+        const skip = Math.ceil((widest(lineLabels) * 5.2 + 3) / pxPerYear);
+        // espaço no lugar de '': com texto vazio o Plotly não redesenha o rótulo depois
+        const text = lineLabels.map((t, i) => (N - 1 - i) % skip === 0 ? t : '\u00a0');
+        if (text.join() !== gd.data[1].text.join()) Plotly.restyle(gd, { text: [text] }, [1]);
+      };
+      gd.on('plotly_relayout', fit);
+      fit();
+    }
+
+    // Quantidades: barras a partir do zero
+    function valueChart(id, values, { name, color, fmt }) {
+      const gd = document.getElementById(id);
+      const labels = values.map(fmt);
+      const layout = baseLayout({});
+      layout.yaxis.range = [0, Math.max(...values) / 0.88];
+      Plotly.newPlot(gd, [Object.assign(barTrace(name, color, labels), {
+        y: values,
+        hovertemplate: `<b>%{x}</b><br>${name}: %{text}<extra></extra>`
+      })], layout, chartConfig);
+      fitLabels(gd, labels);
+    }
+
+    // Posições: quanto melhor a colocação, maior a barra. O eixo é invertido e vai de `base` (logo
+    // abaixo da pior posição) até `best` (a melhor), os mesmos nos três gráficos da seção para
+    // permitir a comparação entre eles.
+    // O nº de universidades vai em linha, em faixa própria acima das barras (escala independente).
+    function rankChart(id, positions, total, { name, color, base, best }) {
+      const gd = document.getElementById(id);
+      const labels = positions.map(fmtPos);
+      const totalLabels = total.map(fmtInt);
+      const layout = baseLayout({ legend: true, yTitle: 'Posição (barra maior = melhor)' });
+      layout.yaxis.range = [base, base - (base - best) / 0.68]; // a melhor posição fica a 68% da altura
+
+      const min = Math.min(...total);
+      const span = Math.max(Math.max(...total) - min, 1) / 0.08; // a linha ocupa de 83% a 91% da altura
+      layout.yaxis2 = {
+        overlaying: 'y', visible: false, fixedrange: true,
+        range: [min - 0.83 * span, min + 0.17 * span]
+      };
+
+      Plotly.newPlot(gd, [
+        Object.assign(barTrace(name, color, labels), {
+          base,
+          y: positions.map(v => v - base),
+          customdata: positions.map((v, i) => `${labels[i]}</b> de ${totalLabels[i]} universidades`),
+          hovertemplate: `<b>%{x}</b><br>${name}: <b>%{customdata}<extra></extra>`
+        }),
+        {
+          type: 'scatter',
+          mode: 'lines+markers+text',
+          name: 'Nº de universidades',
+          x: data.years,
+          y: total,
+          yaxis: 'y2',
+          line: { color: colors.line, width: 2 },
+          marker: { color: colors.line, size: 6, line: { color: 'white', width: 1 } },
+          text: totalLabels,
+          textposition: 'top center',
+          textfont: { size: 10, color: '#4b5563', family: FONT },
+          cliponaxis: false,
+          hovertemplate: '<b>%{x}</b><br>Nº de universidades: <b>%{text}</b><extra></extra>'
+        }
+      ], layout, chartConfig);
+      fitLabels(gd, labels, totalLabels);
+    }
+
+    // Base comum das barras de posição: múltiplo do passo logo abaixo da pior posição
+    function rankBase(...series) {
+      const worst = Math.max(...series.flat());
+      const step = [1, 2, 5, 10, 20, 50, 100, 200, 500].find(p => worst / p <= 8);
+      const base = (Math.floor(worst / step) + 1) * step;
+      return base - worst < base * 0.08 ? base + step : base;
+    }
+
     function initCharts() {
-      // 1. Número de publicações
-      Plotly.newPlot('publicacoes-chart', [
-        lineTrace(data.publicacoes, {
-          name: 'Publicações', color: colors.p, fmt: fmtInt, hover: '%{y:,d}'
-        })
-      ], baseLayout({ yTitle: 'Número de publicações' }), chartConfig);
+      // Números da UFF
+      valueChart('publicacoes-chart', data.publicacoes, { name: 'Publicações', color: colors.p, fmt: fmtInt });
+      valueChart('top10-chart', data.publicacoesTop10, { name: 'Publicações Top 10%', color: colors.top10, fmt: fmtInt });
+      valueChart('proporcao-chart', data.proporcaoTop10, { name: 'Proporção Top 10%', color: colors.pp, fmt: v => fmtPct(v) });
 
-      // 2. Top 10% vs Total (barras na faixa inferior, linha na superior — sem sobreposição)
-      const maxPub = Math.max(...data.publicacoes);
-      const minTop = Math.min(...data.publicacoesTop10);
-      const maxTop = Math.max(...data.publicacoesTop10);
-      const span2 = Math.max(maxTop - minTop, 1) / 0.27;   // linha ocupa ~65%–92% da altura
-      const y2min = minTop - 0.65 * span2;
-      const y2max = y2min + span2;
-
-      const barTrace = {
-        x: data.years,
-        y: data.publicacoes,
-        type: 'bar',
-        name: 'Total de publicações',
-        marker: { color: colors.pBar, line: { color: '#93C5FD', width: 1 } },
-        text: data.publicacoes.map(fmtInt),
-        textposition: 'outside',
-        textfont: { size: 9, color: colors.p, family: FONT },
-        cliponaxis: false,
-        hovertemplate: 'Total: %{y:,d}<extra></extra>'
+      // Rankings: os três indicadores, no Brasil e no mundo
+      const ranking = (prefix, p, top10, pp, total) => {
+        const base = rankBase(p, top10, pp);
+        const best = Math.min(...p, ...top10, ...pp);
+        rankChart(`${prefix}-p-chart`, p, total, { name: 'Posição em P', color: colors.p, base, best });
+        rankChart(`${prefix}-top10-chart`, top10, total, { name: 'Posição em P Top 10%', color: colors.top10, base, best });
+        rankChart(`${prefix}-pp-chart`, pp, total, { name: 'Posição em PP Top 10%', color: colors.pp, base, best });
       };
-      const topTrace = lineTrace(data.publicacoesTop10, {
-        name: 'Publicações Top 10%', color: colors.top10, fmt: fmtInt, hover: '%{y:,d}', yaxis: 'y2'
-      });
-
-      const layout2 = baseLayout({ yTitle: 'Total de publicações', legend: true });
-      layout2.margin.r = 64;
-      Object.assign(layout2.yaxis, {
-        autorange: false,
-        range: [0, maxPub * 1.7],
-        tickmode: 'array',
-        tickvals: niceTicks(0, maxPub, 4),
-        tickfont: { size: 10, color: '#6b7280' }
-      });
-      layout2.yaxis2 = {
-        fixedrange: true,
-        automargin: true,
-        overlaying: 'y',
-        side: 'right',
-        range: [y2min, y2max],
-        tickmode: 'array',
-        tickvals: niceTicks(Math.max(0, minTop * 0.8), y2max, 3),
-        tickformat: ',d',
-        showgrid: false,
-        zeroline: false,
-        title: axisTitle('Publicações Top 10%'),
-        tickfont: { size: 10, color: '#6b7280' }
-      };
-      Plotly.newPlot('top10-vs-total-chart', [barTrace, topTrace], layout2, chartConfig);
-
-      // 3. Posições no Brasil
-      Plotly.newPlot('brasil-posicoes-chart', [
-        lineTrace(data.brasilP, { name: 'Posição (P)', color: colors.p, fmt: fmtPos, hover: '%{y}º', pos: 'bottom center' }),
-        lineTrace(data.brasilPTop10, { name: 'Posição Top 10% (P Top 10%)', color: colors.top10, fmt: fmtPos, hover: '%{y}º', pos: 'bottom center' }),
-        lineTrace(data.brasilPPTop10, { name: 'Posição PP Top 10%', color: colors.pp, fmt: fmtPos, hover: '%{y}º' })
-      ], (() => {
-        const l = baseLayout({ yTitle: 'Posição (menor = melhor)', reversed: true, legend: true });
-        const all = [...data.brasilP, ...data.brasilPTop10, ...data.brasilPPTop10];
-        const span = Math.max(...all) - Math.min(...all);
-        l.yaxis.dtick = span <= 12 ? 1 : span <= 24 ? 2 : 5;
-        delete l.yaxis.nticks;
-        return l;
-      })(), chartConfig);
-
-      // 4. Proporção Top 10% (%)
-      const propPct = data.proporcaoTop10.map(v => +(v * 100).toFixed(4));
-      const layout4 = baseLayout({ yTitle: 'Porcentagem (%)', yTickFormat: '.1f', ySuffix: '%' });
-      layout4.yaxis.autorange = false;
-      layout4.yaxis.range = [Math.floor(Math.min(...propPct) - 0.5), Math.ceil(Math.max(...propPct) + 0.5)];
-      Plotly.newPlot('brasil-proporcao-chart', [
-        lineTrace(propPct, {
-          name: 'Proporção Top 10%', color: colors.pp,
-          fmt: v => fmtPct(v / 100), hover: '%{y:.1f}%'
-        })
-      ], layout4, chartConfig);
-
-      // 5. Posição mundial
-      Plotly.newPlot('mundo-posicao-chart', [
-        lineTrace(data.mundoP, { name: 'Posição Mundial (P)', color: colors.p, fmt: fmtPos, hover: '%{y:,d}º' })
-      ], baseLayout({ yTitle: 'Posição (menor = melhor)', reversed: true }), chartConfig);
-
-      // 6. Indicadores de impacto mundial
-      Plotly.newPlot('mundo-indicadores-chart', [
-        lineTrace(data.mundoPTop10, { name: 'Posição Top 10% (P Top 10%)', color: colors.top10, fmt: fmtPos, hover: '%{y:,d}º', pos: 'bottom center' }),
-        lineTrace(data.mundoPPTop10, { name: 'Posição PP Top 10%', color: colors.pp, fmt: fmtPos, hover: '%{y:,d}º' })
-      ], baseLayout({ yTitle: 'Posição (menor = melhor)', reversed: true, legend: true }), chartConfig);
+      ranking('brasil', data.brasilP, data.brasilPTop10, data.brasilPPTop10, data.brasilParticipantes);
+      ranking('mundo', data.mundoP, data.mundoPTop10, data.mundoPPTop10, data.mundoParticipantes);
     }
 
     // ---------------------------------------------------------------------
