@@ -570,20 +570,18 @@
     const ordinal = v => v + 'º';
     const decimal = v => v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-    // ===== Gráficos em barras =====
+    // ===== Posição em barras =====
+    // Quanto melhor a colocação, maior a barra: o eixo é invertido e as barras sobem de uma base
+    // logo abaixo da pior posição.
     // Todos os anos trazem o valor escrito; por isso não há marcas no eixo Y.
-    //   opcoes: { nome, cor, tipo, escala?, compacto? }
-    //     tipo 'pontos'  - barras a partir do zero;
-    //     tipo 'posicao' - quanto melhor a colocação, maior a barra: o eixo é invertido e as
-    //                      barras sobem de uma base logo abaixo da pior posição.
+    //   opcoes: { nome, cor, escala?, compacto? }
     //     escala: limites comuns a mais de um gráfico, para permitir a comparação entre eles.
     //     compacto: versão menor, para os quadros.
     function graficoBarras(id, valores, opcoes) {
       const gd = document.getElementById(id);
       const fonte = opcoes.compacto ? 10.5 : 12;
-      const posicao = opcoes.tipo === 'posicao';
-      const rotulos = valores.map(posicao ? ordinal : decimal);
-      const { base, topo } = opcoes.escala || calcularEscala(opcoes.tipo, valores);
+      const rotulos = valores.map(ordinal);
+      const { base, topo } = opcoes.escala || calcularEscala(valores);
 
       // Sobra espaço acima da maior barra para o rótulo
       const faixa = angulo => [base, base + (topo - base) / (angulo ? 0.76 : 0.88)];
@@ -643,10 +641,117 @@
       ajustar();
     }
 
-    function calcularEscala(tipo, ...series) {
+    // ===== Pontuação em linha =====
+    // Vai de 0 até um pouco acima do maior valor; todos os anos trazem o valor escrito.
+    //   series: [{ nome, cor, valores }] - cada ano tem valor em uma só série
+    //   opcoes: { maior?, compacto? }
+    //     maior: topo comum a mais de um gráfico, para permitir a comparação entre eles;
+    //     compacto: versão menor, para os quadros.
+    // Em anos sem edição a linha continua e a área fica em tom mais claro.
+    function graficoLinha(id, anos, series, opcoes = {}) {
+      const gd = document.getElementById(id);
+      const fonte = opcoes.compacto ? 10.5 : 12;
+      const maior = opcoes.maior || Math.max(...series.flatMap(s => s.valores).filter(v => v !== null));
+      const inclinado = maior * (opcoes.compacto ? 0.15 : 0.09);
+
+      const traces = [];
+      series.forEach(s => {
+        const idx = anos.map((_, i) => i).filter(i => s.valores[i] !== null);
+
+        // Rótulo acima do ponto. Se a linha subir muito ao lado dele, vai para baixo; em subida ou
+        // descida dos dois lados, vai para o lado livre.
+        const posicao = {};
+        idx.forEach((i, k) => {
+          const v = s.valores[i];
+          const dif = [idx[k - 1], idx[k + 1]].map(j => j === undefined ? 0 : s.valores[j] - v);
+          posicao[i] = Math.max(...dif) <= inclinado ? 'top center'
+            : Math.min(...dif) >= -inclinado && v > inclinado ? 'bottom center'
+            : dif[1] > dif[0] ? 'top left' : 'top right';
+        });
+
+        const trechos = []; // edições em anos seguidos
+        idx.forEach((i, k) => {
+          if (k === 0 || anos[i] - anos[idx[k - 1]] > 1) trechos.push([]);
+          trechos[trechos.length - 1].push(i);
+        });
+        trechos.slice(1).forEach((t, k) => {
+          const pontas = [trechos[k][trechos[k].length - 1], t[0]];
+          traces.push({
+            type: 'scatter', mode: 'lines', hoverinfo: 'skip', fill: 'tozeroy', fillcolor: s.cor + '0A',
+            x: pontas.map(i => anos[i]), y: pontas.map(i => s.valores[i]),
+            line: { color: s.cor, width: 2.5 }
+          });
+        });
+        trechos.forEach(t => traces.push({
+          type: 'scatter',
+          mode: 'lines+markers+text',
+          name: s.nome,
+          x: t.map(i => anos[i]),
+          y: t.map(i => s.valores[i]),
+          line: { color: s.cor, width: 2.5 },
+          marker: { color: s.cor, size: 8, opacity: 1, line: { color: 'white', width: 1.5 } },
+          fill: 'tozeroy',
+          fillcolor: s.cor + '1A',
+          text: t.map(i => `<b>${decimal(s.valores[i])}</b>`),
+          textposition: t.map(i => posicao[i]),
+          textfont: { size: fonte, color: '#1f2937', family: FONTE },
+          cliponaxis: false,
+          customdata: t.map(i => `<b>${anos[i]}</b><br>${s.nome}: <b>${decimal(s.valores[i])}</b>`),
+          hovertemplate: '%{customdata}<extra></extra>',
+          meta: { // posições dos rótulos: com espaço e, sem ele, alternadas acima e abaixo da linha
+            normal: t.map(i => posicao[i]),
+            alternada: t.map(i => posicao[i] === 'top center' && (anos.length - 1 - i) % 2 ? 'bottom center' : posicao[i])
+          }
+        }));
+      });
+
+      Plotly.newPlot(gd, traces, {
+        height: opcoes.compacto ? 210 : 320,
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0)',
+        font: { family: FONTE, color: '#1f2937' },
+        margin: { t: 6, r: 8, b: 34, l: 8 },
+        hovermode: 'closest',
+        hoverlabel: { bgcolor: 'white', bordercolor: '#d1d5db', font: { family: FONTE, size: 12, color: '#1f2937' } },
+        showlegend: false,
+        xaxis: {
+          fixedrange: true,
+          showgrid: false,
+          zeroline: false,
+          showline: true,
+          linecolor: '#cbd5e1',
+          tickmode: 'array',
+          tickvals: anos,
+          tickangle: 0,
+          tickfont: { size: 11, color: '#6b7280' },
+          range: [(gd._tsCompact ? INICIO_CELULAR : anos[0]) - 0.5, anos[anos.length - 1] + 0.5] // ao redesenhar, mantém a janela
+        },
+        yaxis: { fixedrange: true, visible: false, range: [0, maior / 0.82] }
+      }, chartConfig);
+
+      const larguraRotulo = Math.max(...traces.flatMap(t => (t.text || []).map(r => r.length - 7))) * fonte * 0.6; // 7: <b></b>
+      const ajustar = () => {
+        const eixo = gd._fullLayout.xaxis;
+        const pxPorAno = eixo._length / (eixo.range[1] - eixo.range[0]);
+        const modo = pxPorAno < larguraRotulo ? 'alternada' : 'normal';
+        const anguloAnos = pxPorAno < 31 ? -90 : 0;
+        const alvo = gd.data.map((_, i) => i).filter(i => gd.data[i].meta);
+        // no primeiro ano visível, um rótulo à esquerda sairia do gráfico
+        const posicoes = alvo.map(i => gd.data[i].meta[modo].map((p, k) =>
+          p === 'top left' && gd.data[i].x[k] - eixo.range[0] < 1 ? 'bottom right' : p));
+        if (posicoes.some((p, k) => p.join() !== gd.data[alvo[k]].textposition.join()) || gd.layout.xaxis.tickangle !== anguloAnos) {
+          Plotly.update(gd, { textposition: posicoes }, { 'xaxis.tickangle': anguloAnos }, alvo);
+        }
+      };
+      if (gd._ajustar) gd.removeListener('plotly_relayout', gd._ajustar); // gráfico redesenhado
+      gd._ajustar = ajustar;
+      gd.on('plotly_relayout', ajustar);
+      ajustar();
+    }
+
+    function calcularEscala(...series) {
       const valores = series.flat();
       const maior = Math.max(...valores);
-      if (tipo === 'pontos') return { base: 0, topo: maior };
       const passo = [1, 2, 5, 10, 20, 50, 100, 200, 500].find(p => maior / p <= 6);
       let base = (Math.floor(maior / passo) + 1) * passo;
       if (base - maior < base * 0.08) base += passo;
@@ -659,8 +764,9 @@
     // Os quatro indicadores de uma vez, na mesma escala. A aba escolhe a série: brasil, mundo ou nota
     function mostrarQuadros() {
       const { aba, resumido } = quadros;
-      const tipo = aba === 'nota' ? 'pontos' : 'posicao';
-      const escala = calcularEscala(tipo, ...indicadores.map(i => i[aba]));
+      const series = indicadores.map(i => i[aba]);
+      const escala = calcularEscala(...series); // posições
+      const maior = Math.max(...series.flat()); // pontuação
 
       document.querySelectorAll('#quadros-abas .tab-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.aba === aba);
@@ -670,7 +776,11 @@
         const gd = document.getElementById('quadro-' + (k + 1));
         gd._tsIndexed = true; // sem botão em cada quadro (script do fim do arquivo)
         gd._tsCompact = resumido;
-        graficoBarras(gd.id, i[aba], { nome: i.nome, cor: i.cor, tipo, escala, compacto: true });
+        if (aba === 'nota') {
+          graficoLinha(gd.id, years, [{ nome: i.nome, cor: i.cor, valores: i.nota }], { maior, compacto: true });
+        } else {
+          graficoBarras(gd.id, i[aba], { nome: i.nome, cor: i.cor, escala, compacto: true });
+        }
       });
 
       const botao = document.getElementById('quadros-botao');
@@ -703,9 +813,9 @@
 
     // Inicializar gráficos
     function initCharts() {
-      graficoBarras('world-brazil-chart', worldBrazilPosition, { nome: 'Posição no Brasil', cor: colors.brasil, tipo: 'posicao' });
-      graficoBarras('world-world-chart', worldWorldPosition, { nome: 'Posição mundial', cor: colors.mundo, tipo: 'posicao' });
-      graficoBarras('world-score-chart', worldScore, { nome: 'Pontuação', cor: colors.pontuacao, tipo: 'pontos' });
+      graficoBarras('world-brazil-chart', worldBrazilPosition, { nome: 'Posição no Brasil', cor: colors.brasil });
+      graficoBarras('world-world-chart', worldWorldPosition, { nome: 'Posição mundial', cor: colors.mundo });
+      graficoLinha('world-score-chart', years, [{ nome: 'Pontuação', cor: colors.pontuacao, valores: worldScore }]);
       montarQuadros();
     }
 
