@@ -175,6 +175,47 @@
     .tab-btn.active { background: white; color: var(--green); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08); }
     .tab-btn:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
 
+    /* Posição por indicador: um quadro por indicador, na cor do pilar */
+    .pillar-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 22px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      color: #374151;
+    }
+
+    .pillar-legend span::before {
+      content: '';
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      margin-right: 7px;
+      border-radius: 2px;
+      background: var(--c);
+      vertical-align: -1px;
+    }
+
+    .indicator-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    .indicator-cell {
+      min-width: 0;
+      padding: 12px 8px 4px;
+      border: 1px solid #e5efe8;
+      border-top: 3px solid var(--c);
+      border-radius: 8px;
+    }
+
+    .indicator-cell h5 {
+      margin-bottom: 2px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      line-height: 1.25;
+      text-align: center;
+      color: var(--ink);
+    }
+
     /* Footer */
     .footer-note {
       font-size: 0.85rem;
@@ -191,12 +232,16 @@
       .dashboard-header { padding: 25px; }
       .dashboard-header h1 { font-size: 1.8rem; }
       .indicator-value { font-size: 1.8rem; }
+      .indicator-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 768px) {
       .dashboard-header h1 { font-size: 1.5rem; }
       .section-title { font-size: 1.15rem; }
       .chart-container { padding: 14px; }
+      .indicator-grid { gap: 10px; }
+      .indicator-cell { padding: 10px 2px 2px; }
+      .indicator-cell h5 { display: flex; align-items: center; justify-content: center; min-height: 2.5em; padding: 0 4px; font-size: 0.8rem; }
       .tab-btn { min-width: 0; padding: 8px 6px; font-size: 0.8rem; }
     }
   </style>
@@ -301,14 +346,15 @@
 
       <div class="col-12">
         <div class="chart-container">
-          <h4 class="chart-title">Posição por indicador ao longo das edições</h4>
+          <h4 class="chart-title">Posição por indicador ao longo das edições (barra maior = melhor)</h4>
           <div class="chart-tabs" data-group="bars">
-            <button type="button" class="tab-btn active" data-tab="world">Mundo</button>
-            <button type="button" class="tab-btn" data-tab="americas">Américas</button>
+            <button type="button" class="tab-btn active" data-tab="brazil">Brasil</button>
             <button type="button" class="tab-btn" data-tab="regional">Regional</button>
-            <button type="button" class="tab-btn" data-tab="brazil">Brasil</button>
+            <button type="button" class="tab-btn" data-tab="americas">Américas</button>
+            <button type="button" class="tab-btn" data-tab="world">Mundo</button>
           </div>
-          <div id="chart-bars"></div>
+          <div class="pillar-legend" id="pillar-legend"></div>
+          <div class="indicator-grid" id="indicator-grid"></div>
         </div>
       </div>
     </div>
@@ -467,8 +513,9 @@
       axis:     'rgba(0, 0, 0, 0.12)',
       tick:     '#6b7280'
     };
-    const yearRamp = ['#B7D7C0', '#7FBF92', '#2F9E5B', '#14532D']; // anos antigos → recente
-    
+    // Uma cor por edição no radar: ocre, água, terracota e floresta (a mais recente)
+    const yearColors = ['#D99A00', '#0891B2', '#C2410C', '#14532D'];
+
     const chartConfig = { responsive: true, displayModeBar: false, displaylogo: false };
 
     // =====================================================================
@@ -735,15 +782,17 @@
         const isLast = yi === LAST;
         return {
           type: 'scatterpolar',
+          mode: 'lines+markers',
           r: [...r, r[0]],
           theta: thetaClosed,
           customdata: [...names, names[0]],
-          fill: 'toself',
           name: String(year),
-          line: { color: yearRamp[yi], width: isLast ? 3 : 1.5 },
-          fillcolor: hexToRgba(yearRamp[yi], isLast ? 0.22 : 0.05),
-          marker: { color: yearRamp[yi], size: isLast ? 7 : 4 },
-          hovertemplate: `<b>%{customdata}</b><br>${year}: %{r:.1f}<extra></extra>`
+          // só a edição mais recente é preenchida, para as outras linhas não sumirem embaixo
+          fill: isLast ? 'toself' : 'none',
+          fillcolor: hexToRgba(yearColors[yi], 0.12),
+          line: { color: yearColors[yi], width: isLast ? 3.5 : 2 },
+          marker: { color: yearColors[yi], size: isLast ? 8 : 6, line: { color: 'white', width: 1 } },
+          hovertemplate: `<b>%{customdata}</b><br>${year}: <b>%{r:.1f}</b><extra></extra>`
         };
       });
       const m = isMobile();
@@ -751,16 +800,16 @@
         paper_bgcolor: 'rgba(0,0,0,0)',
         separators: ',.',
         font: { family: 'Inter, sans-serif', color: '#1f2937' },
-        margin: m ? { t: 30, r: 55, b: 40, l: 55 } : { t: 40, r: 70, b: 50, l: 70 },
-        height: m ? 380 : 450,
+        margin: m ? { t: 34, r: 62, b: 40, l: 62 } : { t: 40, r: 80, b: 50, l: 80 },
+        height: m ? 390 : 500,
         hoverlabel: { bgcolor: 'white', bordercolor: '#d1e7d8', font: { family: 'Inter, sans-serif', size: 12 } },
         polar: {
           bgcolor: 'rgba(0,0,0,0)',
-          radialaxis: { visible: true, range: [0, 100], dtick: 25, tickfont: { size: 8, color: '#9ca3af' }, gridcolor: 'rgba(20,83,45,0.10)', linecolor: 'rgba(0,0,0,0.1)', angle: 90, tickangle: 90 },
-          angularaxis: { tickfont: { size: m ? 8 : 10, color: '#4b5563' }, gridcolor: 'rgba(20,83,45,0.10)', linecolor: 'rgba(0,0,0,0.12)', direction: 'clockwise', rotation: 90 }
+          radialaxis: { visible: true, range: [0, 100], dtick: 25, tickfont: { size: 9, color: '#6b7280' }, gridcolor: 'rgba(20,83,45,0.14)', showline: false, ticks: '', angle: 70, tickangle: 70 },
+          angularaxis: { tickfont: { size: m ? 9 : 11.5, color: '#374151' }, gridcolor: 'rgba(20,83,45,0.14)', linecolor: 'rgba(0,0,0,0.12)', direction: 'clockwise', rotation: 90 }
         },
         showlegend: true,
-        legend: { orientation: 'h', y: -0.08, x: 0.5, xanchor: 'center', font: { size: 11 } }
+        legend: { orientation: 'h', y: -0.08, x: 0.5, xanchor: 'center', font: { size: 12 } }
       }, chartConfig);
     }
 
@@ -789,63 +838,95 @@
     }
 
     // =====================================================================
-    // 4. CLASSIFICAÇÃO POR INDICADOR (barras agrupadas por edição)
+    // 4. CLASSIFICAÇÃO POR INDICADOR (um quadro por indicador, com as edições em barras)
     // =====================================================================
-    const barScopes = {
-      world:    { rank: () => data.rankWorld,    n: () => data.participants.world,    cols: () => Y.map(String) },
-      americas: { rank: () => data.rankAmericas, n: () => data.participants.americas, cols: () => Y.map(String) },
-      brazil:   { rank: () => data.rankBrazil,   n: () => data.participants.brazil,   cols: () => Y.map(String) },
-      regional: { rank: () => data.rankRegional, n: () => data.regional.n,            cols: () => data.regional.labels.map(l => l.replace('<br>', ' · ')) }
+    const pillars = {
+      overall: { name: 'Geral', color: colors.overall },
+      env: { name: 'Ambiental', color: colors.env },
+      soc: { name: 'Social', color: colors.soc },
+      gov: { name: 'Governança', color: colors.gov }
     };
 
-    const rowLabel = i => {
-      const t = (isMobile() && i.short) ? i.short : i.pt;
-      return (i.key === 'overall' || i.pillar) ? `<b>${t}</b>` : t;
+    // 1ª linha: geral e os três pilares; depois, os indicadores de cada pilar
+    const gridOrder = [
+      'overall', 'envImpact', 'socImpact', 'governance',
+      'envSust', 'envEdu', 'envRes', 'ke',
+      'equality', 'health', 'impactEdu', 'employ'
+    ];
+
+    const barScopes = {
+      world:    { rank: data.rankWorld,    n: data.participants.world,    cols: Y.map(String) },
+      americas: { rank: data.rankAmericas, n: data.participants.americas, cols: Y.map(String) },
+      brazil:   { rank: data.rankBrazil,   n: data.participants.brazil,   cols: Y.map(String) },
+      regional: { rank: data.rankRegional, n: data.regional.n,            cols: data.regional.labels }
     };
+
+    function buildIndicatorGrid() {
+      document.getElementById('pillar-legend').innerHTML = Object.values(pillars)
+        .map(p => `<span style="--c:${p.color}">${p.name}</span>`).join('');
+      document.getElementById('indicator-grid').innerHTML = gridOrder.map(k => `
+        <div class="indicator-cell" style="--c:${pillars[ind[k].lens].color}">
+          <h5>${ind[k].pt}</h5>
+          <div id="rank-${k}"></div>
+        </div>`).join('');
+    }
 
     function renderBars(scope) {
       const S = barScopes[scope];
-      const R = S.rank(), N = S.n(), cols = S.cols();
-      const ramp = yearRamp.slice(yearRamp.length - cols.length); // mais recente = mais escuro
-      const labels = data.indicators.map(rowLabel);
+      const has = v => v !== null && v !== undefined;
       const m = isMobile();
-      const allRanks = data.indicators.flatMap(i => R[i.key].map(rankNum)).filter(v => v !== null);
-      const { base, ticks } = rankScale(allRanks, m ? 4 : 7);
 
-      // Edição mais recente primeiro (2027, 2026, 2025, 2024); a cor continua presa ao ano
-      const order = cols.map((_, c) => c).reverse();
-      const traces = order.map(c => { const col = cols[c]; return {
-        type: 'bar', orientation: 'h',
-        name: col,
-        y: labels,
-        base: base, // da base até a posição: barra mais longa = melhor colocação
-        x: data.indicators.map(i => { const v = rankNum(R[i.key][c]); return v === null ? null : v - base; }),
-        marker: { color: ramp[c], line: { width: 0 } },
-        text: data.indicators.map(i => (R[i.key][c] === null || R[i.key][c] === undefined) ? '' : ord(R[i.key][c])),
-        textposition: 'outside',
-        textfont: { size: m ? 8.5 : 10, color: '#374151', family: 'Inter, sans-serif' },
-        cliponaxis: false,
-        customdata: data.indicators.map(i => [i.pt, i.en, (R[i.key][c] === null || R[i.key][c] === undefined) ? 'sem dado' : ord(R[i.key][c]), fmtInt(N[c])]),
-        hovertemplate: `<b>%{customdata[0]}</b> (%{customdata[1]})<br>${col}: <b>%{customdata[2]}</b> de %{customdata[3]}<extra></extra>`
-      }; });
+      // Edições em que os indicadores têm posição (Américas e Brasil só têm a geral em 2024)
+      const eds = S.cols.map((_, c) => c).filter(c => gridOrder.some(k => k !== 'overall' && has(S.rank[k][c])));
+      const x = eds.map((_, i) => i);
+      // Mesma escala em todos os quadros, para permitir a comparação entre indicadores
+      const { base } = rankScale(gridOrder.flatMap(k => eds.map(c => rankNum(S.rank[k][c]))).filter(has), 7);
 
-      Plotly.newPlot('chart-bars', traces, baseLayout({
-        barmode: 'group',
-        bargap: 0.28,
-        bargroupgap: 0.06,
-        showlegend: true,
-        height: m ? 900 : 760,
-        margin: { t: 40, r: 30, b: 50, l: m ? 125 : 210 },
-        legend: { orientation: 'h', y: 1.02, yanchor: 'bottom', x: 0.5, xanchor: 'center', font: { size: 11 }, traceorder: 'normal' },
-        xaxis: axis({ range: [base, 1 - (base - 1) * 0.07], tickmode: 'array', tickvals: ticks, ticktext: ticks.map(ord), title: { text: 'Posição (barra maior = melhor)', font: { size: 11, color: colors.tick } } }),
-        yaxis: axis({ autorange: 'reversed', showgrid: false, showline: false, ticksuffix: '  ', tickfont: { size: m ? 9.5 : 11, color: '#374151' } })
-      }), chartConfig);
+      // Regional: o recorte vai sob o ano (no celular, quebrado em duas linhas)
+      const regional = scope === 'regional';
+      const ticks = eds.map(c => regional && m ? S.cols[c].replace(/ (?=\S+$)/, '<br>') : S.cols[c]);
+      const bottom = regional ? (m ? 48 : 38) : 24;
+
+      gridOrder.forEach(k => {
+        const i = ind[k], color = pillars[i.lens].color;
+        const v = eds.map(c => S.rank[k][c]);
+        Plotly.newPlot('rank-' + k, [{
+          type: 'bar',
+          x: x,
+          base: base, // da base até a posição: barra maior = melhor colocação
+          y: v.map(r => has(r) ? rankNum(r) - base : null),
+          marker: {
+            // a edição mais recente em cor cheia, as anteriores mais claras
+            color: x.map(j => j === x.length - 1 ? color : hexToRgba(color, 0.45)),
+            // faixas abertas ("1251+") hachuradas
+            pattern: { shape: v.map(r => typeof r === 'string' ? '/' : ''), solidity: 0.35, size: 5 }
+          },
+          text: v.map(r => has(r) ? `<b>${ord(r)}</b>` : ''),
+          textposition: 'outside',
+          textangle: 0,
+          constraintext: 'none',
+          cliponaxis: false,
+          textfont: { size: m ? 11 : 13, color: '#1f2937', family: 'Inter, sans-serif' },
+          customdata: eds.map((c, j) => [S.cols[c].replace('<br>', ' · '), has(v[j]) ? ord(v[j]) : '', fmtInt(S.n[c])]),
+          hovertemplate: `<b>${i.pt}</b> (${i.en})<br>%{customdata[0]}: <b>%{customdata[1]}</b> de %{customdata[2]}<extra></extra>`
+        }], baseLayout({
+          height: 146 + bottom,
+          bargap: 0.3,
+          margin: { t: 6, r: 6, b: bottom, l: 6 },
+          xaxis: axis({
+            tickmode: 'array', tickvals: x, ticktext: ticks, tickangle: 0,
+            range: [-0.55, x.length - 0.45], showgrid: false,
+            tickfont: { size: m ? 9.5 : 11, color: '#4b5563' }
+          }),
+          yaxis: axis({ range: [base, base - (base - 1) / 0.86], visible: false }) // invertido: 1º lugar a 86% da altura
+        }), chartConfig);
+      });
     }
 
     // =====================================================================
     // INICIALIZAÇÃO
     // =====================================================================
-    let currentScores = 'indicadores', currentBars = 'world';
+    let currentScores = 'indicadores', currentBars = 'brazil';
 
     function renderAll() {
       renderWorld();
@@ -862,6 +943,7 @@
       document.getElementById('footer-years').textContent = `${Y[0]}–${lastYear}`;
 
       renderCards();
+      buildIndicatorGrid();
       renderAll();
 
       wireTabs('scores', t => { currentScores = t; renderScores(t); });
