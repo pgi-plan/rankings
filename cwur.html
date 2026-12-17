@@ -20,8 +20,8 @@
 
   <style>
     :root {
-      --light-bg: #f8fafc;
-      --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --light-bg: #faf7f6;
+      --card-shadow: 0 4px 12px rgba(80, 20, 20, 0.08);
       --border-radius: 10px;
       --transition: all 0.3s ease;
     }
@@ -47,7 +47,7 @@
 
     /* Header */
     .dashboard-header {
-      background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);
+      background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 55%, #dc2626 100%);
       border-radius: var(--border-radius);
       box-shadow: var(--card-shadow);
       margin-bottom: 30px;
@@ -84,7 +84,6 @@
       box-shadow: var(--card-shadow);
       transition: var(--transition);
       height: 100%;
-      margin-bottom: 20px;
       overflow: hidden;
       border-top: 4px solid;
     }
@@ -126,104 +125,21 @@
       opacity: 0.9;
     }
 
-    /* Cores únicas para cada card */
-    .card-1 {
-      border-top-color: #DC2626;
+    /* Cor de cada indicador (as mesmas dos gráficos, nas duas seções) */
+    .card-posicao { --c: #B91C1C; }
+    .card-pontuacao { --c: #D08700; }
+    .card-employability { --c: #33589E; }
+    .card-research { --c: #0E8C74; }
+    .card-participantes { --c: #475569; }
+
+    .indicator-card {
+      background: white;
+      border-top-color: var(--c);
     }
 
-    .card-1 .indicator-value {
-      color: #DC2626;
-    }
-
-    .card-1 .card-icon {
-      color: #DC2626;
-    }
-
-    .card-2 {
-      border-top-color: #EF4444;
-    }
-
-    .card-2 .indicator-value {
-      color: #EF4444;
-    }
-
-    .card-2 .card-icon {
-      color: #EF4444;
-    }
-
-    .card-3 {
-      border-top-color: #F97316;
-    }
-
-    .card-3 .indicator-value {
-      color: #F97316;
-    }
-
-    .card-3 .card-icon {
-      color: #F97316;
-    }
-
-    .card-4 {
-      border-top-color: #F59E0B;
-    }
-
-    .card-4 .indicator-value {
-      color: #F59E0B;
-    }
-
-    .card-4 .card-icon {
-      color: #F59E0B;
-    }
-
-    .card-5 {
-      border-top-color: #8B5CF6;
-    }
-
-    .card-5 .indicator-value {
-      color: #8B5CF6;
-    }
-
-    .card-5 .card-icon {
-      color: #8B5CF6;
-    }
-
-    .card-6 {
-      border-top-color: #EC4899;
-    }
-
-    .card-6 .indicator-value {
-      color: #EC4899;
-    }
-
-    .card-6 .card-icon {
-      color: #EC4899;
-    }
-
-    .card-7 {
-      /* border-top-color: #06D6A0; */
-      border-top-color: green;
-    }
-
-    .card-7 .indicator-value {
-      /* color: #06D6A0; */
-      color: green;
-    }
-
-    .card-7 .card-icon {
-      /* color: #06D6A0; */
-      color: green;
-    }
-
-    .card-8 {
-      border-top-color: #118AB2;
-    }
-
-    .card-8 .indicator-value {
-      color: #118AB2;
-    }
-
-    .card-8 .card-icon {
-      color: #118AB2;
+    .indicator-card .indicator-value,
+    .indicator-card .card-icon {
+      color: var(--c);
     }
 
     /* Section Headers */
@@ -232,16 +148,7 @@
       border-radius: var(--border-radius);
       box-shadow: var(--card-shadow);
       padding: 20px;
-      margin-bottom: 20px;
-      border-left: 4px solid;
-    }
-
-    .world-section {
-      border-left-color: #DC2626;
-    }
-
-    .brazil-section {
-      border-left-color: #059669;
+      border-left: 4px solid #B91C1C;
     }
 
     .section-title {
@@ -255,14 +162,7 @@
     .section-icon {
       margin-right: 10px;
       font-size: 1.5rem;
-    }
-
-    .world-icon {
-      color: #DC2626;
-    }
-
-    .brazil-icon {
-      color: #059669;
+      color: #B91C1C;
     }
 
     /* Charts */
@@ -271,7 +171,6 @@
       border-radius: var(--border-radius);
       box-shadow: var(--card-shadow);
       padding: 20px;
-      margin-bottom: 25px;
       height: 100%;
     }
 
@@ -285,6 +184,10 @@
     }
 
     /* Footer */
+    .footer-note a {
+      color: #B91C1C;
+    }
+
     .footer-note {
       font-size: 0.85rem;
       color: #6b7280;
@@ -333,18 +236,18 @@
     </div>
 
     <!-- Cards Brasil -->
-    <div class="row mb-4">
+    <div class="row mb-2">
       <div class="col-12 mb-3">
-        <div class="section-header brazil-section">
+        <div class="section-header">
           <h2 class="section-title">
-            <i class="fas fa-flag section-icon brazil-icon"></i>CWUR Ranking Brasil
+            <i class="fas fa-flag section-icon"></i>CWUR Ranking Brasil
           </h2>
         </div>
       </div>
 
       <!-- Card 1: Posição no Brasil -->
       <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-1">
+        <div class="indicator-card card-posicao">
           <div class="card-body text-center">
             <div class="card-icon">
               <i class="fas fa-flag"></i>
@@ -358,13 +261,13 @@
 
       <!-- Card 2: Pontuação Geral -->
       <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-2">
+        <div class="indicator-card card-pontuacao">
           <div class="card-body text-center">
             <div class="card-icon">
               <i class="fas fa-star"></i>
             </div>
             <h5 class="card-title">Pontuação Geral</h5>
-            <div class="indicator-value">70.5</div>
+            <div class="indicator-value">70,5</div>
             <p class="card-subtitle">2026 | CWUR Brasil</p>
           </div>
         </div>
@@ -372,7 +275,7 @@
 
       <!-- Card 3: Employability Rank Brasil -->
       <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-3">
+        <div class="indicator-card card-employability">
           <div class="card-body text-center">
             <div class="card-icon">
               <i class="fas fa-briefcase"></i>
@@ -386,12 +289,12 @@
 
       <!-- Card 4: Research Ranking Brasil -->
       <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-4">
+        <div class="indicator-card card-research">
           <div class="card-body text-center">
             <div class="card-icon">
               <i class="fas fa-flask"></i>
             </div>
-            <h5 class="card-title">Research Ranking</h5>
+            <h5 class="card-title">Research Rank</h5>
             <div class="indicator-value">17º</div>
             <p class="card-subtitle">2026 | CWUR Brasil</p>
           </div>
@@ -400,49 +303,55 @@
     </div>
 
     <!-- Gráficos Brasil -->
-    <div class="row mb-5">
-      <div class="col-lg-6 p-3">
+    <div class="row mb-3">
+      <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Posição da UFF vs. Número de Participantes no Brasil</h4>
+          <h4 class="chart-title">Posição no Brasil e Nº de Universidades</h4>
           <div id="brazil-participants-chart"></div>
         </div>
       </div>
 
-      <div class="col-lg-6 p-3">
+      <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Pontuação Geral da UFF no Brasil (2014-2026)</h4>
+          <h4 class="chart-title">Pontuação Geral</h4>
           <div id="brazil-score-chart"></div>
         </div>
       </div>
 
-      <!-- Gráfico Employability e Research -->
-      <div class="col-lg-6 mb-3">
+      <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Employability e Research Ranking Brasil (2018-2026)</h4>
-          <div id="brazil-subrankings-chart"></div>
+          <h4 class="chart-title">Employability Rank no Brasil</h4>
+          <div id="brazil-employability-chart"></div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 mb-4">
+        <div class="chart-container">
+          <h4 class="chart-title">Research Rank no Brasil</h4>
+          <div id="brazil-research-chart"></div>
         </div>
       </div>
     </div>
 
     <!-- Cards Mundo -->
-    <div class="row mb-4">
+    <div class="row mb-2">
       <div class="col-12 mb-3">
-        <div class="section-header world-section">
+        <div class="section-header">
           <h2 class="section-title">
-            <i class="fas fa-globe section-icon world-icon"></i>CWUR Ranking Mundial
+            <i class="fas fa-globe section-icon"></i>CWUR Ranking Mundial
           </h2>
         </div>
       </div>
 
       <!-- Card 5: Posição Mundial -->
       <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-5">
+        <div class="indicator-card card-posicao">
           <div class="card-body text-center">
             <div class="card-icon">
               <i class="fas fa-globe"></i>
             </div>
             <h5 class="card-title">Posição Mundial</h5>
-            <div class="indicator-value">1006º</div>
+            <div class="indicator-value">1.006º</div>
             <p class="card-subtitle">2026 | CWUR Mundo</p>
           </div>
         </div>
@@ -450,7 +359,7 @@
 
       <!-- Card 6: Employability Rank Mundial -->
       <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-6">
+        <div class="indicator-card card-employability">
           <div class="card-body text-center">
             <div class="card-icon">
               <i class="fas fa-briefcase"></i>
@@ -464,7 +373,7 @@
 
       <!-- Card 7: Research Rank Mundial -->
       <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-7">
+        <div class="indicator-card card-research">
           <div class="card-body text-center">
             <div class="card-icon">
               <i class="fas fa-flask"></i>
@@ -478,13 +387,13 @@
 
       <!-- Card 8: Número de Participantes -->
       <div class="col-md-6 col-lg-3 mb-3">
-        <div class="indicator-card card-8">
+        <div class="indicator-card card-participantes">
           <div class="card-body text-center">
             <div class="card-icon">
               <i class="fas fa-university"></i>
             </div>
             <h5 class="card-title">Participantes Mundiais</h5>
-            <div class="indicator-value">21291</div>
+            <div class="indicator-value">21.291</div>
             <p class="card-subtitle">2026 | CWUR Mundo</p>
           </div>
         </div>
@@ -492,31 +401,30 @@
     </div>
 
     <!-- Gráficos Mundo -->
-    <div class="row mb-4">
-      <!-- Gráfico Posição Mundial vs Participantes -->
-      <div class="col-lg-6 mb-3">
+    <div class="row">
+      <div class="col-12 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Posição Mundial vs. Número de Participantes Globais</h4>
+          <h4 class="chart-title">Posição Mundial e Nº de Universidades</h4>
           <div id="world-participants-chart"></div>
         </div>
       </div>
 
-      <!-- Gráfico Employability Mundial -->
-      <div class="col-lg-6 mb-3">
+      <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Employability Rank Mundial (2014-2026)</h4>
+          <h4 class="chart-title">Employability Rank Mundial</h4>
           <div id="world-employability-chart"></div>
         </div>
       </div>
 
-      <!-- Gráfico Research Rank Mundial -->
-      <div class="col-lg-6 mb-3">
+      <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Research Rank Mundial (2018-2026)</h4>
+          <h4 class="chart-title">Research Rank Mundial</h4>
           <div id="world-research-chart"></div>
         </div>
       </div>
     </div>
+
+    <!-- Footer -->
     <div class="footer-note">
       <p class="mb-2">
         <i class="fas fa-database me-1"></i>
@@ -551,319 +459,175 @@
       worldResearch: [null, null, null, null, 653, 898, 941, 937, 925, 927, 925, 938, 964]
     };
 
-    // Cores
+    // Uma cor por indicador, igual nos cards e nos gráficos das duas seções
     const colors = {
-      red: '#DC2626',
-      orange: '#F97316',
-      yellow: '#F59E0B',
-      green: '#10B981',
-      blue: '#3B82F6',
-      purple: '#8B5CF6',
-      pink: '#EC4899',
-      cyan: '#06D6A0',
-      teal: '#118AB2',
-      gray: '#9CA3AF',
-      lightRed: '#FCA5A5',
-      lightBlue: '#93C5FD'
+      posicao: '#B91C1C',
+      pontuacao: '#D08700',
+      employability: '#33589E',
+      research: '#0E8C74',
+      participantes: '#475569'
     };
+
+    const FONTE = 'Inter, sans-serif';
 
     // Configurações do gráfico
-    const chartConfig = {
-      responsive: true,
-      displayModeBar: false,
-      displaylogo: false,
-      modeBarButtonsToRemove: ['lasso2d', 'select2d'],
-      toImageButtonOptions: {
-        format: 'png',
-        filename: 'uff-cwur-ranking',
-        height: 500,
-        width: 1000,
-        scale: 1
-      }
-    };
+    const chartConfig = { responsive: true, displayModeBar: false, displaylogo: false };
 
-    // Layout comum
-    const commonLayout = {
-      paper_bgcolor: 'rgba(0,0,0,0)',
-      plot_bgcolor: 'rgba(0,0,0,0)',
-      font: {
-        family: 'Inter, sans-serif',
-        color: '#1f2937'
-      },
-      margin: { t: 30, r: 30, b: 60, l: 60 },
-      hovermode: 'closest',
-      showlegend: true,
-      legend: {
-        orientation: 'h',
-        y: -0.25,
-        x: 0.5,
-        xanchor: 'center',
-        bgcolor: 'rgba(255, 255, 255, 0.9)',
-        bordercolor: 'rgba(0,0,0,0.1)',
-        borderwidth: 1
-      },
-      xaxis: {
-        fixedrange: true,
-        gridcolor: 'rgba(0,0,0,0.03)',
-        showgrid: true,
-        showline: true,
-        linecolor: 'rgba(0,0,0,0.1)',
-        linewidth: 1,
-        tickmode: 'linear',
-        tickformat: 'd',
-        dtick: 1,
-        tickfont: {
-          size: 10,
-          color: '#6b7280'
-        },
-        title: {
-          font: {
-            size: 11,
-            color: '#6b7280'
-          }
-        }
-      },
-      yaxis: {
-        fixedrange: true,
-        gridcolor: 'rgba(0,0,0,0.03)',
-        showgrid: true,
-        showline: true,
-        linecolor: 'rgba(0,0,0,0.1)',
-        linewidth: 1,
-        tickfont: {
-          size: 10,
-          color: '#6b7280'
-        },
-        title: {
-          font: {
-            size: 11,
-            color: '#6b7280'
-          }
-        }
-      }
-    };
+    const temValor = v => v !== null && v !== undefined;
+    const numero = v => v.toLocaleString('pt-BR');
+    const ordinal = v => numero(v) + 'º';
+    const decimal = v => v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 2 });
 
-    // Layout para gráficos de linha
-    const lineLayout = {
-      ...commonLayout,
-      yaxis: {
-        ...commonLayout.yaxis,
-        title: 'Pontuação',
-        tickformat: '.1f',
-        nticks: 6
-      }
-    };
-
-    // ===== Gráficos de posição em barras =====
-    // Quanto melhor a colocação, maior a barra (1º lugar > 3º lugar). O eixo Y é invertido, com
-    // o 1º lugar no topo, e as barras sobem de uma base logo abaixo da pior posição da série.
-    //   series: [{ nome, valores, cor, rotulos?, abertas?, semTotal? }]
-    //   opcoes.participantes { nome, valores, anos? }: linha na faixa superior do gráfico, sem
-    //   eixo próprio (os pontos são rotulados) e sem cruzar as barras.
-    function graficoPosicao(id, anos, series, opcoes = {}) {
+    // ===== Gráficos em barras =====
+    // Todos os anos trazem o valor escrito; por isso não há marcas no eixo Y.
+    //   opcoes: { nome, cor, tipo, escala?, participantes? }
+    //     tipo 'pontos'  - barras a partir do zero;
+    //     tipo 'posicao' - quanto melhor a colocação, maior a barra: o eixo é invertido e as
+    //                      barras sobem de uma base logo abaixo da pior posição.
+    //     escala: limites comuns a mais de um gráfico, para permitir a comparação entre eles.
+    //     participantes { nome, valores }: linha em faixa própria, acima das barras.
+    function graficoBarras(id, valores, opcoes) {
       const gd = document.getElementById(id);
-      const base = opcoes.layout || commonLayout;
-      const sufixo = opcoes.sufixo || 'º';
-      const formato = opcoes.formato || String;
-      const prefixoHover = base.hovermode === 'x unified' ? '' : '<b>Ano:</b> %{x}<br>';
       const part = opcoes.participantes;
-      const anosPart = part ? (part.anos || anos) : [];
-      const temValor = v => v !== null && v !== undefined;
+      const idx = data.years.map((_, i) => i).filter(i => temValor(valores[i]));
+      const anos = idx.map(i => data.years[i]);
+      const serie = idx.map(i => valores[i]);
+      const posicao = opcoes.tipo === 'posicao';
+      const rotulos = serie.map(posicao ? ordinal : decimal);
+      const { base, topo } = opcoes.escala || calcularEscala(opcoes.tipo, serie);
 
-      const traces = series.map(s => {
-        const idx = s.valores.map((_, i) => i).filter(i => temValor(s.valores[i]));
-        const rotulos = idx.map(i => s.rotulos ? s.rotulos[i] : formato(s.valores[i]));
-        return {
-          type: 'bar',
-          name: s.nome,
-          x: idx.map(i => anos[i]),
-          y: idx.map(i => s.valores[i]),
-          text: rotulos,
-          customdata: idx.map((i, k) => {
-            const p = s.semTotal ? -1 : anosPart.indexOf(anos[i]);
-            const pos = /^[\d.,]+$/.test(rotulos[k]) ? rotulos[k] + sufixo : rotulos[k];
-            return pos + (p >= 0 ? ' de ' + formato(part.valores[p]) : '');
-          }),
-          marker: {
-            color: s.cor,
-            pattern: { shape: idx.map(i => s.abertas && s.abertas[i] ? '/' : ''), solidity: 0.35 }
-          },
-          textposition: 'outside',
-          textangle: 0,
-          textfont: { size: series.length > 1 ? 9 : 11, color: '#374151', family: 'Inter, sans-serif' },
-          hovertemplate: `${prefixoHover}<b>${s.nome.trim()}:</b> %{customdata}<extra></extra>`
-        };
-      });
+      // Altura da maior barra: sobra espaço para os rótulos e para a linha de participantes
+      const faixa = angulo => [base, base + (topo - base) / (part ? 0.66 : angulo ? 0.82 : 0.9)];
 
-      // Base das barras: múltiplo do passo, com folga para a pior posição não virar um traço
-      const pior = Math.max(...series.flatMap(s => s.valores).filter(temValor));
-      const passo = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find(p => pior / p <= 6);
-      let baseBarras = (Math.floor(pior / passo) + 1) * passo;
-      if (baseBarras - pior < baseBarras * 0.08) baseBarras += passo;
-      traces.forEach(t => { t.base = baseBarras; t.y = t.y.map(v => v - baseBarras); });
-
-      // Altura em que fica o 1º lugar; o restante acomoda rótulos e a linha de participantes
-      const fracao = part ? 0.72 : 0.925;
-
-      // Marcas do eixo: 1º lugar e múltiplos do passo até a base
-      const marcas = [1];
-      for (let m = passo; m <= baseBarras; m += passo) {
-        if (m - 1 >= passo * 0.6) marcas.push(m);
-      }
-
-      // Em gráfico com abas, mantém a janela escolhida no celular (ver script no fim do arquivo)
-      const inicio = gd._tsCompact ? 2021 : Math.min(...anos);
+      const traces = [{
+        type: 'bar',
+        name: opcoes.nome,
+        x: anos,
+        base: base,
+        y: serie.map(v => v - base),
+        marker: { color: opcoes.cor },
+        text: rotulos.map(t => `<b>${t}</b>`),
+        textposition: 'outside',
+        textangle: 0,
+        constraintext: 'none',
+        cliponaxis: false,
+        textfont: { size: 12, color: '#1f2937', family: FONTE },
+        customdata: idx.map((i, k) => `<b>${rotulos[k]}</b>` + (part ? ` de ${numero(part.valores[i])} universidades` : '')),
+        hovertemplate: `<b>%{x}</b><br>${opcoes.nome}: %{customdata}<extra></extra>`
+      }];
 
       const layout = {
-        ...base,
-        title: opcoes.titulo || '',
-        barmode: 'group',
-        bargap: series.length > 1 ? 0.2 : 0.35,
-        bargroupgap: series.length > 1 ? 0.06 : 0,
+        height: 340,
+        bargap: 0.28,
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0)',
+        font: { family: FONTE, color: '#1f2937' },
+        margin: { t: 6, r: 8, b: part ? 60 : 34, l: 8 },
+        hovermode: 'closest',
+        hoverlabel: { bgcolor: 'white', bordercolor: '#e7d3d3', font: { family: FONTE, size: 12, color: '#1f2937' } },
+        showlegend: !!part,
+        legend: { orientation: 'h', x: 0.5, xanchor: 'center', y: -0.14, yanchor: 'top', font: { size: 12, color: '#374151' } },
         xaxis: {
-          ...base.xaxis,
+          fixedrange: true,
           showgrid: false,
-          autorange: false,
-          range: [inicio - 0.5, Math.max(...anos) + 0.5]
-        },
-        yaxis: {
-          ...base.yaxis,
-          autorange: false,
-          range: [baseBarras, baseBarras - (baseBarras - 1) / fracao], // invertido
-          zeroline: false,
+          showline: true,
+          linecolor: '#d6d3d1',
           tickmode: 'array',
-          tickvals: marcas,
-          ticktext: marcas.map(m => m + 'º'),
-          title: { font: { size: 11, color: '#6b7280' }, ...base.yaxis.title, text: opcoes.eixoY || 'Posição (barra maior = melhor)' }
-        }
+          tickvals: anos,
+          tickangle: 0,
+          tickfont: { size: 11, color: '#6b7280' },
+          range: [anos[0] - 0.5, anos[anos.length - 1] + 0.5]
+        },
+        yaxis: { fixedrange: true, visible: false, range: faixa(0) }
       };
 
+      const totais = part ? idx.map(i => part.valores[i]) : [];
+      const rotulosTotais = totais.map(numero);
       if (part) {
-        const min = Math.min(...part.valores);
-        const escala = Math.max(Math.max(...part.valores) - min, 1) / 0.1; // linha entre 81% e 91% da altura
+        const min = Math.min(...totais);
+        const escala = Math.max(Math.max(...totais) - min, 1) / 0.1; // a linha ocupa de 81% a 91% da altura
+        layout.yaxis2 = {
+          overlaying: 'y', visible: false, fixedrange: true,
+          range: [min - 0.81 * escala, min + 0.19 * escala]
+        };
         traces.push({
           type: 'scatter',
           mode: 'lines+markers+text',
           name: part.nome,
-          x: anosPart,
-          y: part.valores,
+          x: anos,
+          y: totais,
           yaxis: 'y2',
-          line: { color: '#6b7280', width: 2 },
-          marker: { color: '#6b7280', size: 5 },
-          text: part.valores.map(v => formato(v)),
+          line: { color: colors.participantes, width: 2.5 },
+          marker: { color: colors.participantes, size: 7, line: { color: 'white', width: 1.5 } },
+          text: rotulosTotais,
           textposition: 'top center',
+          textfont: { size: 11, color: colors.participantes, family: FONTE },
           cliponaxis: false,
-          textfont: { size: 9, color: '#6b7280', family: 'Inter, sans-serif' },
-          hovertemplate: `${prefixoHover}<b>${part.nome.trim()}:</b> %{text}<extra></extra>`
+          hovertemplate: `<b>%{x}</b><br>${part.nome}: <b>%{customdata}</b><extra></extra>`,
+          customdata: rotulosTotais
         });
-        layout.yaxis2 = {
-          overlaying: 'y',
-          visible: false,
-          fixedrange: true,
-          range: [min - 0.81 * escala, min + 0.19 * escala]
-        };
       }
 
-      // Cópia do layout: o Plotly grava o range calculado de volta no objeto recebido
-      Plotly.newPlot(gd, traces, JSON.parse(JSON.stringify(layout)), chartConfig);
-      gd.on('plotly_relayout', () => ajustarRotulos(gd));
-      ajustarRotulos(gd);
+      Plotly.newPlot(gd, traces, layout, chartConfig);
+
+      // Espaço apertado (celular): rótulos das barras e anos na vertical e os da linha alternados
+      const maisLongo = arr => Math.max(...arr.map(t => t.length));
+      const ajustar = () => {
+        const eixo = gd._fullLayout.xaxis;
+        const pxPorAno = eixo._length / (eixo.range[1] - eixo.range[0]);
+        const angulo = pxPorAno < maisLongo(rotulos) * 12 * 0.54 ? -90 : 0;
+        const anguloAnos = pxPorAno < 28 ? -90 : 0;
+        if (gd.data[0].textangle !== angulo || gd.layout.xaxis.tickangle !== anguloAnos) {
+          Plotly.update(gd, { textangle: angulo }, { 'yaxis.range': faixa(angulo), 'xaxis.tickangle': anguloAnos }, [0]);
+        }
+        if (!part) return;
+        const salto = Math.ceil((maisLongo(rotulosTotais) * 5.8 + 4) / pxPorAno);
+        // espaço no lugar de '': com texto vazio o Plotly não redesenha o rótulo depois
+        const texto = rotulosTotais.map((t, i) => (rotulosTotais.length - 1 - i) % salto === 0 ? t : '\u00a0');
+        if (texto.join() !== gd.data[1].text.join()) Plotly.restyle(gd, { text: [texto] }, [1]);
+      };
+      gd.on('plotly_relayout', ajustar);
+      ajustar();
     }
 
-    // Rótulos conforme o espaço: verticais se não couberem na largura da barra; na linha de
-    // participantes, pula pontos (a partir do mais recente) para não se sobreporem.
-    function ajustarRotulos(gd) {
-      const eixo = gd._fullLayout.xaxis;
-      const pxPorAno = eixo._length / (eixo.range[1] - eixo.range[0]);
-      const largura = t => Math.max(...t.customdata.map((_, i) => t.text[i].length)) * t.textfont.size * 0.6;
-      const barras = gd.data.map((_, i) => i).filter(i => gd.data[i].type === 'bar');
-      const larguraBarra = pxPorAno * (1 - gd.layout.bargap) / barras.length;
-      const angulo = Math.max(...barras.map(i => largura(gd.data[i]))) > larguraBarra * 1.15 ? -90 : 0;
-      // Vertical: 'none' porque o Plotly encolheria o rótulo pelo comprimento do texto.
-      // Barra estreita demais (ex.: 3 indicadores x série completa no celular): sem rótulo, só no toque.
-      const estilo = {
-        textangle: angulo,
-        constraintext: angulo ? 'none' : 'both',
-        textposition: angulo && larguraBarra < 8 ? 'none' : 'outside'
-      };
-      const b0 = gd.data[barras[0]];
-      if (Object.keys(estilo).some(k => b0[k] !== estilo[k])) Plotly.restyle(gd, estilo, barras);
-
-      const linha = gd.data.findIndex(t => t.type === 'scatter');
-      if (linha < 0) return;
-      const t = gd.data[linha];
-      const rotulos = t._rotulos || (t._rotulos = t.text.slice());
-      const salto = Math.ceil((Math.max(...rotulos.map(r => r.length)) * 5.4 + 4) / pxPorAno);
-      const novos = rotulos.map((r, i) => (rotulos.length - 1 - i) % salto === 0 ? r : '\u00a0');
-      if (novos.join() !== t.text.join()) Plotly.restyle(gd, { text: [novos] }, [linha]);
+    function calcularEscala(tipo, ...series) {
+      const valores = series.flat().filter(temValor);
+      const maior = Math.max(...valores);
+      if (tipo === 'pontos') return { base: 0, topo: maior };
+      const passo = [1, 2, 5, 10, 20, 50, 100, 200, 500].find(p => maior / p <= 6);
+      let base = (Math.floor(maior / passo) + 1) * passo;
+      if (base - maior < base * 0.08) base += passo;
+      return { base, topo: Math.min(...valores) };
     }
 
     // Inicializar gráficos
     function initCharts() {
-      // 1. Gráfico Brasil - Pontuação
-      const brazilScoreTrace = {
-        x: data.years,
-        y: data.brazilScore,
-        type: 'scatter',
-        mode: 'lines+markers+text',
-        name: 'Pontuação Geral   ',
-        line: {
-          color: colors.orange,
-          width: 4,
-          shape: 'spline'
-        },
-        marker: {
-          color: colors.orange,
-          size: 10,
-          line: {
-            color: 'white',
-            width: 2
-          }
-        },
-        text: data.brazilScore.map(v => v.toFixed(2)),
-        textposition: 'top center',
-        textfont: {
-          size: 8,
-          color: colors.orange
-        },
-        hovertemplate: '<b>Ano:</b> %{x}<br><b>Pontuação Geral:</b> %{y}<extra></extra>'
-      };
+      // Brasil
+      graficoBarras('brazil-participants-chart', data.brazilPosition, {
+        nome: 'Posição da UFF', cor: colors.posicao, tipo: 'posicao',
+        participantes: { nome: 'Nº de universidades brasileiras', valores: data.brazilParticipants }
+      });
+      graficoBarras('brazil-score-chart', data.brazilScore, {
+        nome: 'Pontuação geral', cor: colors.pontuacao, tipo: 'pontos'
+      });
 
-      Plotly.newPlot('brazil-score-chart', [brazilScoreTrace], {
-        ...commonLayout,
-        title: '',
-        yaxis: {
-          ...commonLayout.yaxis,
-          title: 'Pontuação (0-100)',
-          range: [40, 75]
-        }
-      }, chartConfig);
+      // Mundo
+      graficoBarras('world-participants-chart', data.worldPosition, {
+        nome: 'Posição da UFF', cor: colors.posicao, tipo: 'posicao',
+        participantes: { nome: 'Nº de universidades', valores: data.worldParticipants }
+      });
 
-      // 2. Gráfico Brasil - Employability e Research (a partir de 2018)
-      graficoPosicao('brazil-subrankings-chart', data.years.slice(4), [
-        { nome: 'Employability Rank   ', valores: data.brazilEmployability.slice(4), cor: colors.purple },
-        { nome: 'Research Ranking   ', valores: data.brazilResearch.slice(4), cor: colors.blue }
-      ]);
-
-      // 3. Gráfico Brasil - Posição vs Participantes
-      graficoPosicao('brazil-participants-chart', data.years, [
-        { nome: 'Posição da UFF   ', valores: data.brazilPosition, cor: colors.red }
-      ], { participantes: { nome: 'Participantes no Brasil   ', valores: data.brazilParticipants } });
-
-      // 4. Gráfico Mundo - Employability
-      graficoPosicao('world-employability-chart', data.years, [
-        { nome: 'Employability Rank Mundial   ', valores: data.worldEmployability, cor: colors.pink }
-      ]);
-
-      // 5. Gráfico Mundo - Research (a partir de 2018)
-      graficoPosicao('world-research-chart', data.years.slice(4), [
-        { nome: 'Research Rank Mundial   ', valores: data.worldResearch.slice(4), cor: colors.green }
-      ]);
-
-      // 6. Gráfico Mundo - Posição vs Participantes
-      graficoPosicao('world-participants-chart', data.years, [
-        { nome: 'Posição Mundial da UFF   ', valores: data.worldPosition, cor: colors.purple }
-      ], { participantes: { nome: 'Participantes Globais   ', valores: data.worldParticipants } });
+      // Employability e Research: a mesma escala nos dois gráficos de cada seção
+      [['brazil', data.brazilEmployability, data.brazilResearch], ['world', data.worldEmployability, data.worldResearch]]
+        .forEach(([secao, employability, research]) => {
+          const escala = calcularEscala('posicao', employability, research);
+          graficoBarras(`${secao}-employability-chart`, employability, {
+            nome: 'Employability Rank', cor: colors.employability, tipo: 'posicao', escala
+          });
+          graficoBarras(`${secao}-research-chart`, research, {
+            nome: 'Research Rank', cor: colors.research, tipo: 'posicao', escala
+          });
+        });
     }
 
     // Inicializar
