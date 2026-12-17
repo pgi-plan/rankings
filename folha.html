@@ -400,7 +400,7 @@
     <div class="row mb-3">
       <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Posição no Brasil e Nº de Universidades</h4>
+          <h4 class="chart-title">Posição no Brasil e Universidades Classificadas</h4>
           <div id="brazil-position-chart"></div>
         </div>
       </div>
@@ -414,7 +414,7 @@
 
       <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Posição por Indicador e Nº de Universidades</h4>
+          <h4 class="chart-title">Posição por Indicador e Universidades Classificadas</h4>
           <div class="chart-tabs" id="classification-tabs"></div>
           <div id="classification-chart"></div>
         </div>
@@ -626,7 +626,7 @@
         constraintext: 'none',
         cliponaxis: false,
         textfont: { size: fonte, color: '#1f2937', family: FONTE },
-        customdata: idx.map((i, k) => `<b>${anos[k]}</b><br>${opcoes.nome}: <b>${rotulos[k]}</b>` + (part ? ` de ${numero(part.valores[i])} universidades` : '')),
+        customdata: idx.map((i, k) => `<b>${anos[k]}</b><br>${opcoes.nome}: <b>${rotulos[k]}</b>` + (part ? ` de ${numero(part.valores[i])} universidades classificadas` : '')),
         hovertemplate: '%{customdata}<extra></extra>'
       }];
 
@@ -899,7 +899,7 @@
 
     // Inicializar gráficos
     function initCharts() {
-      const participantes = { nome: 'Nº de universidades', valores: data.participants };
+      const participantes = { nome: 'Universidades classificadas', valores: data.participants };
 
       graficoBarras('brazil-position-chart', data.brazilPosition, {
         nome: 'Posição da UFF', cor: colors.geral, participantes

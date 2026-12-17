@@ -478,7 +478,7 @@
             <div class="card-icon"><i class="fas fa-map-marked-alt"></i></div>
             <h5 class="card-title">Posição América Latina</h5>
             <div class="indicator-value">70º</div>
-            <p class="card-subtitle">2027 | de 517 universidades</p>
+            <p class="card-subtitle">2027 | de 517 universidades classificadas</p>
           </div>
         </div>
       </div>
@@ -489,7 +489,7 @@
             <div class="card-icon"><i class="fas fa-flag"></i></div>
             <h5 class="card-title">Posição no Brasil</h5>
             <div class="indicator-value">16º</div>
-            <p class="card-subtitle">2027 | de 137 universidades</p>
+            <p class="card-subtitle">2027 | de 137 universidades classificadas</p>
           </div>
         </div>
       </div>
@@ -522,14 +522,14 @@
     <div class="row">
       <div class="col-12 col-xl-5 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title com-legenda">Posição na América Latina <span class="legenda"><i></i>Nº de universidades</span></h4>
+          <h4 class="chart-title com-legenda">Posição na América Latina <span class="legenda"><i></i>Universidades classificadas</span></h4>
           <div id="latam-position-chart"></div>
         </div>
       </div>
 
       <div class="col-lg-6 col-xl-4 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title com-legenda">Posição no Brasil <span class="legenda"><i></i>Nº de universidades</span></h4>
+          <h4 class="chart-title com-legenda">Posição no Brasil <span class="legenda"><i></i>Universidades brasileiras classificadas</span></h4>
           <div id="latam-brazil-chart"></div>
         </div>
       </div>
@@ -735,7 +735,7 @@
     //   opcoes: { nome, cor, rotulos?, escala?, participantes?, compacto? }
     //     rotulos: texto no lugar do valor (ex.: faixas "1201-1400").
     //     escala: limites comuns a mais de um gráfico, para permitir a comparação entre eles.
-    //     participantes { anos, valores }: linha em faixa própria, acima das barras.
+    //     participantes { nome, anos, valores }: linha em faixa própria, acima das barras.
     //     compacto: versão menor, para os quadros.
     function graficoBarras(id, todosAnos, todosValores, opcoes) {
       const gd = document.getElementById(id);
@@ -778,7 +778,7 @@
         textfont: { size: fonte, color: '#1f2937', family: FONTE },
         customdata: idx.map((i, k) => {
           const p = part ? part.anos.indexOf(anos[i]) : -1;
-          return `<b>${anos[i]}</b><br>${opcoes.nome}: <b>${rotulos[k]}</b>` + (p >= 0 ? ` de ${part.valores[p]} universidades` : '');
+          return `<b>${anos[i]}</b><br>${opcoes.nome}: <b>${rotulos[k]}</b>` + (p >= 0 ? ` de ${part.valores[p]} universidades classificadas` : '');
         }),
         hovertemplate: '%{customdata}<extra></extra>'
       }];
@@ -801,7 +801,7 @@
         traces.push({
           type: 'scatter',
           mode: 'lines+markers+text',
-          name: 'Nº de universidades',
+          name: part.nome,
           x: part.anos,
           y: part.valores,
           yaxis: 'y2',
@@ -811,7 +811,7 @@
           textposition: 'top center',
           textfont: { size: 11, color: colors.participantes, family: FONTE },
           cliponaxis: false,
-          hovertemplate: '<b>%{x}</b><br>Nº de universidades: <b>%{y}</b><extra></extra>'
+          hovertemplate: `<b>%{x}</b><br>${part.nome}: <b>%{y}</b><extra></extra>`
         });
       }
 
@@ -938,11 +938,11 @@
       // QS Latin America
       graficoBarras('latam-position-chart', data.yearsLatam, data.latamPosition, {
         nome: 'Posição na América Latina', cor: colors.latam,
-        participantes: { anos: data.participantsYears, valores: data.totalParticipants }
+        participantes: { nome: 'Universidades classificadas', anos: data.participantsYears, valores: data.totalParticipants }
       });
       graficoBarras('latam-brazil-chart', data.yearsLatamBrazil, data.latamBrazilPosition, {
         nome: 'Posição no Brasil', cor: colors.brasil,
-        participantes: { anos: data.participantsYears, valores: data.brazilParticipants }
+        participantes: { nome: 'Universidades brasileiras classificadas', anos: data.participantsYears, valores: data.brazilParticipants }
       });
       graficoLinha('latam-overall-chart', data.latamIndicatorsYears, data.latamOverall, { nome: 'Pontuação geral', cor: colors.pontuacao });
       montarQuadros('latam');

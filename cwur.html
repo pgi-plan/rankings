@@ -306,7 +306,7 @@
     <div class="row mb-3">
       <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Posição no Brasil e Nº de Universidades</h4>
+          <h4 class="chart-title">Posição no Brasil e Universidades Brasileiras Classificadas</h4>
           <div id="brazil-participants-chart"></div>
         </div>
       </div>
@@ -385,14 +385,14 @@
         </div>
       </div>
 
-      <!-- Card 8: Número de Participantes -->
+      <!-- Card 8: Universidades classificadas -->
       <div class="col-md-6 col-lg-3 mb-3">
         <div class="indicator-card card-participantes">
           <div class="card-body text-center">
             <div class="card-icon">
               <i class="fas fa-university"></i>
             </div>
-            <h5 class="card-title">Participantes Mundiais</h5>
+            <h5 class="card-title">Universidades Classificadas</h5>
             <div class="indicator-value">21.291</div>
             <p class="card-subtitle">2026 | CWUR Mundo</p>
           </div>
@@ -404,7 +404,7 @@
     <div class="row">
       <div class="col-12 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Posição Mundial e Nº de Universidades</h4>
+          <h4 class="chart-title">Posição Mundial e Universidades Classificadas</h4>
           <div id="world-participants-chart"></div>
         </div>
       </div>
@@ -512,7 +512,7 @@
         constraintext: 'none',
         cliponaxis: false,
         textfont: { size: 12, color: '#1f2937', family: FONTE },
-        customdata: idx.map((i, k) => `<b>${rotulos[k]}</b>` + (part ? ` de ${numero(part.valores[i])} universidades` : '')),
+        customdata: idx.map((i, k) => `<b>${rotulos[k]}</b>` + (part ? ` de ${numero(part.valores[i])} universidades classificadas` : '')),
         hovertemplate: `<b>%{x}</b><br>${opcoes.nome}: %{customdata}<extra></extra>`
       }];
 
@@ -605,7 +605,7 @@
       // Brasil
       graficoBarras('brazil-participants-chart', data.brazilPosition, {
         nome: 'Posição da UFF', cor: colors.posicao, tipo: 'posicao',
-        participantes: { nome: 'Nº de universidades brasileiras', valores: data.brazilParticipants }
+        participantes: { nome: 'Universidades brasileiras classificadas', valores: data.brazilParticipants }
       });
       graficoBarras('brazil-score-chart', data.brazilScore, {
         nome: 'Pontuação geral', cor: colors.pontuacao, tipo: 'pontos'
@@ -614,7 +614,7 @@
       // Mundo
       graficoBarras('world-participants-chart', data.worldPosition, {
         nome: 'Posição da UFF', cor: colors.posicao, tipo: 'posicao',
-        participantes: { nome: 'Nº de universidades', valores: data.worldParticipants }
+        participantes: { nome: 'Universidades classificadas', valores: data.worldParticipants }
       });
 
       // Employability e Research: a mesma escala nos dois gráficos de cada seção

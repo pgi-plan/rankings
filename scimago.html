@@ -270,7 +270,7 @@
             <div class="card-icon"><i class="fas fa-flag"></i></div>
             <h5 class="card-title">Posição no Brasil</h5>
             <div class="indicator-value">15ª</div>
-            <p class="card-subtitle">de 171 instituições</p>
+            <p class="card-subtitle">de 171 universidades classificadas</p>
           </div>
         </div>
       </div>
@@ -292,7 +292,7 @@
             <div class="card-icon"><i class="fas fa-map-marked-alt"></i></div>
             <h5 class="card-title">Posição na América Latina</h5>
             <div class="indicator-value">29ª</div>
-            <p class="card-subtitle">de 454 instituições</p>
+            <p class="card-subtitle">de 454 universidades classificadas</p>
           </div>
         </div>
       </div>
@@ -303,7 +303,7 @@
             <div class="card-icon"><i class="fas fa-globe"></i></div>
             <h5 class="card-title">Posição Mundial</h5>
             <div class="indicator-value">3787ª</div>
-            <p class="card-subtitle">de 5491 instituições</p>
+            <p class="card-subtitle">de 5491 universidades classificadas</p>
           </div>
         </div>
       </div>
@@ -366,7 +366,7 @@
 
       <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Posição no Brasil e Nº de Instituições</h4>
+          <h4 class="chart-title">Posição no Brasil e Universidades Brasileiras Classificadas</h4>
           <div id="brazil-participants-chart"></div>
         </div>
       </div>
@@ -380,14 +380,14 @@
 
       <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Posição na América Latina e Nº de Instituições</h4>
+          <h4 class="chart-title">Posição na América Latina e Universidades Classificadas</h4>
           <div id="latam-participants-chart"></div>
         </div>
       </div>
 
       <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Posição Mundial e Nº de Instituições</h4>
+          <h4 class="chart-title">Posição Mundial e Universidades Classificadas</h4>
           <div id="world-position-chart"></div>
         </div>
       </div>
@@ -454,11 +454,11 @@
 
     const FONTE = 'Inter, sans-serif';
     const CINZA = '#6b7280';
-    const LINHA = '#334155'; // linha do nº de instituições
+    const LINHA = '#334155'; // linha das universidades classificadas
 
     // Posição em barras: quanto melhor a colocação, maior a barra. O eixo Y é invertido, com o
     // 1º lugar no topo, e as barras sobem de uma base logo abaixo da pior posição da série.
-    // O nº de instituições (opcional) é uma linha em faixa própria, acima das barras: tem escala
+    // O nº de universidades classificadas (opcional) é uma linha em faixa própria, acima das barras: tem escala
     // independente e, por isso, todos os pontos trazem o valor.
     function graficoPosicao(id, valores, cor, nome, totais, nomeTotais) {
       const gd = document.getElementById(id);
@@ -485,7 +485,7 @@
         textangle: 0,
         constraintext: 'none',
         textfont: { size: 12, color: '#1f2937', family: FONTE },
-        customdata: valores.map((v, i) => `${v}ª` + (totais ? ` de ${totais[i]} instituições` : '')),
+        customdata: valores.map((v, i) => `${v}ª` + (totais ? ` de ${totais[i]} universidades classificadas` : '')),
         hovertemplate: `<b>%{x}</b><br>${nome}: <b>%{customdata}</b><extra></extra>`
       }];
 
@@ -568,10 +568,10 @@
 
     // Inicializar gráficos
     function initCharts() {
-      graficoPosicao('brazil-participants-chart', data.brazilPosition, colors.brasil, 'Posição no Brasil', data.brazilParticipants, 'Instituições brasileiras');
+      graficoPosicao('brazil-participants-chart', data.brazilPosition, colors.brasil, 'Posição no Brasil', data.brazilParticipants, 'Universidades brasileiras classificadas');
       graficoPosicao('federais-position-chart', data.federaisPosition, colors.federais, 'Posição entre as federais');
-      graficoPosicao('latam-participants-chart', data.latamPosition, colors.latam, 'Posição na América Latina', data.latamParticipants, 'Instituições da América Latina');
-      graficoPosicao('world-position-chart', data.worldPosition, colors.mundo, 'Posição mundial', data.worldParticipants, 'Instituições no mundo');
+      graficoPosicao('latam-participants-chart', data.latamPosition, colors.latam, 'Posição na América Latina', data.latamParticipants, 'Universidades classificadas');
+      graficoPosicao('world-position-chart', data.worldPosition, colors.mundo, 'Posição mundial', data.worldParticipants, 'Universidades classificadas');
     }
 
     // Inicializar gráficos quando a página carregar

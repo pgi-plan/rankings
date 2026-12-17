@@ -554,7 +554,7 @@
       p: '#1F2328',     // preto
       top10: '#C99700', // dourado
       pp: '#3E7CB1',    // azul-aço
-      line: '#7A808A'   // linha do nº de universidades
+      line: '#7A808A'   // linha das universidades classificadas
     };
 
     const FONT = 'Inter, sans-serif';
@@ -633,7 +633,7 @@
       // Ranking Mundial
       const partMU = fmtInt(last(data.mundoParticipantes));
       setText('kpi-mu-p', fmtPos(last(data.mundoP)));
-      setText('kpi-mu-p-sub', `Entre ${partMU} universidades do mundo`);
+      setText('kpi-mu-p-sub', `Entre ${partMU} universidades classificadas`);
       setText('kpi-mu-ptop', fmtPos(last(data.mundoPTop10)));
       setText('kpi-mu-ptop-sub', `De ${partMU} | nº de publicações top 10%`);
       setText('kpi-mu-pp', fmtPos(last(data.mundoPPTop10)));
@@ -735,8 +735,8 @@
     // Posições: quanto melhor a colocação, maior a barra. O eixo é invertido e vai de `base` (logo
     // abaixo da pior posição) até `best` (a melhor), os mesmos nos três gráficos da seção para
     // permitir a comparação entre eles.
-    // O nº de universidades vai em linha, em faixa própria acima das barras (escala independente).
-    function rankChart(id, positions, total, { name, color, base, best }) {
+    // O nº de universidades classificadas vai em linha, em faixa própria acima das barras (escala independente).
+    function rankChart(id, positions, total, { name, color, base, best, totalName }) {
       const gd = document.getElementById(id);
       const labels = positions.map(fmtPos);
       const totalLabels = total.map(fmtInt);
@@ -754,13 +754,13 @@
         Object.assign(barTrace(name, color, labels), {
           base,
           y: positions.map(v => v - base),
-          customdata: positions.map((v, i) => `${labels[i]}</b> de ${totalLabels[i]} universidades`),
+          customdata: positions.map((v, i) => `${labels[i]}</b> de ${totalLabels[i]} universidades classificadas`),
           hovertemplate: `<b>%{x}</b><br>${name}: <b>%{customdata}<extra></extra>`
         }),
         {
           type: 'scatter',
           mode: 'lines+markers+text',
-          name: 'Nº de universidades',
+          name: totalName,
           x: data.years,
           y: total,
           yaxis: 'y2',
@@ -770,7 +770,7 @@
           textposition: 'top center',
           textfont: { size: 10, color: '#4b5563', family: FONT },
           cliponaxis: false,
-          hovertemplate: '<b>%{x}</b><br>Nº de universidades: <b>%{text}</b><extra></extra>'
+          hovertemplate: `<b>%{x}</b><br>${totalName}: <b>%{text}</b><extra></extra>`
         }
       ], layout, chartConfig);
       fitLabels(gd, labels, totalLabels);
@@ -791,15 +791,15 @@
       valueChart('proporcao-chart', data.proporcaoTop10, { name: 'Proporção Top 10%', color: colors.pp, fmt: v => fmtPct(v) });
 
       // Rankings: os três indicadores, no Brasil e no mundo
-      const ranking = (prefix, p, top10, pp, total) => {
+      const ranking = (prefix, p, top10, pp, total, totalName) => {
         const base = rankBase(p, top10, pp);
         const best = Math.min(...p, ...top10, ...pp);
-        rankChart(`${prefix}-p-chart`, p, total, { name: 'Posição em P', color: colors.p, base, best });
-        rankChart(`${prefix}-top10-chart`, top10, total, { name: 'Posição em P Top 10%', color: colors.top10, base, best });
-        rankChart(`${prefix}-pp-chart`, pp, total, { name: 'Posição em PP Top 10%', color: colors.pp, base, best });
+        rankChart(`${prefix}-p-chart`, p, total, { name: 'Posição em P', color: colors.p, base, best, totalName });
+        rankChart(`${prefix}-top10-chart`, top10, total, { name: 'Posição em P Top 10%', color: colors.top10, base, best, totalName });
+        rankChart(`${prefix}-pp-chart`, pp, total, { name: 'Posição em PP Top 10%', color: colors.pp, base, best, totalName });
       };
-      ranking('brasil', data.brasilP, data.brasilPTop10, data.brasilPPTop10, data.brasilParticipantes);
-      ranking('mundo', data.mundoP, data.mundoPTop10, data.mundoPPTop10, data.mundoParticipantes);
+      ranking('brasil', data.brasilP, data.brasilPTop10, data.brasilPPTop10, data.brasilParticipantes, 'Universidades brasileiras classificadas');
+      ranking('mundo', data.mundoP, data.mundoPTop10, data.mundoPPTop10, data.mundoParticipantes, 'Universidades classificadas');
     }
 
     // ---------------------------------------------------------------------

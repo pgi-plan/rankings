@@ -444,14 +444,14 @@
     <div class="row mb-4">
       <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Posição no Brasil e Nº de Universidades Brasileiras</h4>
+          <h4 class="chart-title">Posição no Brasil e Universidades Brasileiras Classificadas</h4>
           <div id="brazil-position-chart"></div>
         </div>
       </div>
 
       <div class="col-lg-6 mb-4">
         <div class="chart-container">
-          <h4 class="chart-title">Posição no Mundo e Nº de Universidades</h4>
+          <h4 class="chart-title">Posição no Mundo e Universidades Classificadas</h4>
           <div id="world-position-chart"></div>
         </div>
       </div>
@@ -656,7 +656,7 @@
 
     const FONTE = 'Inter, sans-serif';
     const CINZA = '#6b7280';
-    const LINHA = '#334155'; // linha do nº de universidades
+    const LINHA = '#334155'; // linha das universidades classificadas
 
     // Configurações do gráfico
     const chartConfig = {
@@ -737,7 +737,7 @@
         const rot = idx.map(i => s.rotulos ? s.rotulos[i] : aberta(s.valores[i]) ? s.valores[i] : s.valores[i] + 'º');
         const total = i => {
           const p = part ? part.anos.indexOf(anos[i]) : -1;
-          return p >= 0 ? ` de ${inteiro(part.valores[p])} universidades` : '';
+          return p >= 0 ? ` de ${inteiro(part.valores[p])} universidades classificadas` : '';
         };
         textos.push({
           h: rot.map(t => `<b>${t.replace('-', '-<br>')}</b>`),
@@ -883,11 +883,11 @@
     function initCharts() {
       graficoPosicao('brazil-position-chart', data.years, [
         { nome: 'Posição no Brasil', valores: data.brazilPosition, cor: colors.brasil }
-      ], { participantes: { nome: 'Universidades brasileiras', anos: data.years, valores: data.brazilParticipants } });
+      ], { participantes: { nome: 'Universidades brasileiras classificadas', anos: data.years, valores: data.brazilParticipants } });
 
       graficoPosicao('world-position-chart', data.years, [
         serieMundial('Posição no mundo', data.worldPosition, colors.mundo)
-      ], { passo: 200, participantes: { nome: 'Nº de universidades', anos: data.years, valores: data.worldParticipants } });
+      ], { passo: 200, participantes: { nome: 'Universidades classificadas', anos: data.years, valores: data.worldParticipants } });
 
       graficoPosicao('federais-position-chart', data.years, [
         { nome: 'Posição entre as federais', valores: data.federaisPosition, cor: colors.federais }
