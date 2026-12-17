@@ -647,7 +647,7 @@
     //   opcoes: { maior?, compacto? }
     //     maior: topo comum a mais de um gráfico, para permitir a comparação entre eles;
     //     compacto: versão menor, para os quadros.
-    // Anos sem edição interrompem a linha cheia e a área; um pontilhado liga os dois lados.
+    // Em anos sem edição a linha continua e a área fica em tom mais claro.
     function graficoLinha(id, anos, series, opcoes = {}) {
       const gd = document.getElementById(id);
       const fonte = opcoes.compacto ? 10.5 : 12;
@@ -677,9 +677,9 @@
         trechos.slice(1).forEach((t, k) => {
           const pontas = [trechos[k][trechos[k].length - 1], t[0]];
           traces.push({
-            type: 'scatter', mode: 'lines', hoverinfo: 'skip',
+            type: 'scatter', mode: 'lines', hoverinfo: 'skip', fill: 'tozeroy', fillcolor: s.cor + '0A',
             x: pontas.map(i => anos[i]), y: pontas.map(i => s.valores[i]),
-            line: { color: s.cor, width: 2, dash: 'dot' }, opacity: 0.5
+            line: { color: s.cor, width: 2.5 }
           });
         });
         trechos.forEach(t => traces.push({
