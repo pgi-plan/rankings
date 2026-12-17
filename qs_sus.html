@@ -281,28 +281,28 @@
 
       <div class="col-lg-6">
         <div class="chart-container">
-          <h4 class="chart-title">Posição mundial e nº de participantes</h4>
+          <h4 class="chart-title">Posição mundial e universidades classificadas</h4>
           <div id="chart-world"></div>
         </div>
       </div>
 
       <div class="col-lg-6">
         <div class="chart-container">
-          <h4 class="chart-title">Entre os X% melhores: posição relativa ao nº de participantes</h4>
+          <h4 class="chart-title">Entre os X% melhores: posição relativa ao total de universidades classificadas</h4>
           <div id="chart-percentile"></div>
         </div>
       </div>
 
       <div class="col-lg-6">
         <div class="chart-container">
-          <h4 class="chart-title">Posição no Brasil, entre as federais e nº de participantes</h4>
+          <h4 class="chart-title">Posição no Brasil, entre as federais e universidades brasileiras classificadas</h4>
           <div id="chart-brazil"></div>
         </div>
       </div>
 
       <div class="col-lg-6">
         <div class="chart-container">
-          <h4 class="chart-title">Posição nas Américas e nº de participantes</h4>
+          <h4 class="chart-title">Posição nas Américas e universidades classificadas</h4>
           <div id="chart-americas"></div>
         </div>
       </div>
@@ -615,10 +615,10 @@
       const P = data.position, N = data.participants, R = data.regional;
       const k = R.years.length - 1;
       const cards = [
-        { icon: 'fa-earth-americas', title: 'Posição mundial', value: ord(P.world[LAST]), sub: `de ${fmtInt(N.world[LAST])} instituições`, c: colors.world },
-        { icon: 'fa-globe', title: 'Posição nas Américas', value: ord(P.americas[LAST]), sub: `de ${fmtInt(N.americas[LAST])} instituições`, c: colors.americas },
-        { icon: 'fa-map-location-dot', title: R.names[k], value: ord(data.rankRegional.overall[k]), sub: `de ${fmtInt(R.n[k])} instituições`, c: colors.regional },
-        { icon: 'fa-flag', title: 'Posição no Brasil', value: ord(P.brazil[LAST]), sub: `de ${fmtInt(N.brazil[LAST])} instituições`, c: colors.brazil },
+        { icon: 'fa-earth-americas', title: 'Posição mundial', value: ord(P.world[LAST]), sub: `de ${fmtInt(N.world[LAST])} universidades classificadas`, c: colors.world },
+        { icon: 'fa-globe', title: 'Posição nas Américas', value: ord(P.americas[LAST]), sub: `de ${fmtInt(N.americas[LAST])} universidades classificadas`, c: colors.americas },
+        { icon: 'fa-map-location-dot', title: R.names[k], value: ord(data.rankRegional.overall[k]), sub: `de ${fmtInt(R.n[k])} universidades classificadas`, c: colors.regional },
+        { icon: 'fa-flag', title: 'Posição no Brasil', value: ord(P.brazil[LAST]), sub: `de ${fmtInt(N.brazil[LAST])} universidades classificadas`, c: colors.brazil },
         { icon: 'fa-building-columns', title: 'Entre as federais', value: ord(P.federais[LAST]), sub: 'universidades federais', c: colors.federais },
         { icon: 'fa-star', title: 'Pontuação geral', value: fmt1(data.scores.overall[LAST]), sub: 'de 100 pontos', c: colors.overall }
       ];
@@ -669,7 +669,7 @@
         textangle: 0,
         constraintext: 'none',
         textfont: { size: m ? 12 : 14, color: '#1f2937', family: 'Inter, sans-serif' },
-        customdata: s.rank.map((v, i) => ord(v) + (s.n ? ` de ${fmtInt(s.n[i])} instituições` : '')),
+        customdata: s.rank.map((v, i) => ord(v) + (s.n ? ` de ${fmtInt(s.n[i])} universidades classificadas` : '')),
         hovertemplate: `<b>%{x}</b><br>${s.name}: <b>%{customdata}</b><extra></extra>`
       }));
       const several = series.length > 1;
@@ -712,7 +712,7 @@
     function renderWorld() {
       renderRank('chart-world', [
         { name: 'Posição mundial', color: colors.world, rank: data.position.world, n: data.participants.world }
-      ], { name: 'Instituições no mundo', n: data.participants.world });
+      ], { name: 'Universidades classificadas', n: data.participants.world });
     }
 
     function renderPercentile() {
@@ -749,13 +749,13 @@
       renderRank('chart-brazil', [
         { name: 'Brasil', color: colors.brazil, rank: data.position.brazil, n: data.participants.brazil },
         { name: 'Entre as federais', color: colors.federais, rank: data.position.federais }
-      ], { name: 'Instituições no Brasil', n: data.participants.brazil });
+      ], { name: 'Universidades brasileiras classificadas', n: data.participants.brazil });
     }
 
     function renderAmericas() {
       renderRank('chart-americas', [
         { name: 'Posição nas Américas', color: colors.americas, rank: data.position.americas, n: data.participants.americas }
-      ], { name: 'Instituições nas Américas', n: data.participants.americas });
+      ], { name: 'Universidades classificadas', n: data.participants.americas });
     }
 
     // =====================================================================
