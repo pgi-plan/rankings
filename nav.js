@@ -238,3 +238,42 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+/*
+ * Toque nos gráficos (celular)
+ * O Plotly bloqueia a rolagem da página quando o dedo começa em um gráfico. Aqui ele deixa de
+ * receber o toque: deslizar rola a página, dois dedos dão zoom e um toque curto mostra o valor.
+ */
+(function () {
+  const PLOT_AREA = '.nsewdrag, .maindrag'; // área sensível dos gráficos (a legenda fica de fora)
+  const find = (el, selector) => el.closest ? el.closest(selector) : null;
+  const mouse = (type, el, t) => el.dispatchEvent(new MouseEvent(type, {
+    bubbles: true, clientX: t ? t.clientX : 0, clientY: t ? t.clientY : 0
+  }));
+  let start = null, shown = null;
+
+  document.addEventListener('touchstart', e => {
+    const t = e.touches[0];
+    const area = find(e.target, PLOT_AREA);
+    start = area && e.touches.length === 1 ? { area, x: t.clientX, y: t.clientY, time: Date.now() } : null;
+    // ao tocar em outro lugar, some o valor que estava à mostra
+    if (shown && shown !== area) {
+      if (shown.isConnected) mouse('mouseout', shown);
+      shown = null;
+    }
+    if (find(e.target, '.js-plotly-plot')) e.stopPropagation();
+  }, { capture: true, passive: true });
+
+  document.addEventListener('touchend', e => {
+    if (!start) return;
+    const { area, x, y, time } = start, t = e.changedTouches[0];
+    start = null;
+    const tap = Math.hypot(t.clientX - x, t.clientY - y) < 10 && Date.now() - time < 600;
+    if (!tap || !e.cancelable) return;
+    e.preventDefault(); // evita o mouse simulado pelo navegador, que apagaria o valor
+    mouse('mousemove', area, t);
+    shown = area;
+  }, { capture: true, passive: false });
+
+  document.addEventListener('touchcancel', () => { start = null; }, { capture: true, passive: true });
+})();
