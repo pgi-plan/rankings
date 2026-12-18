@@ -792,6 +792,111 @@
       ajustar();
     }
 
+    // ===== Pontuação em linha =====
+    // Vai de 0 até um pouco acima do maior valor, com área clara embaixo; todos os anos trazem o valor.
+    //   opcoes: { nome, cor, altura, maior?, compacto?, inicio? }
+    //     maior: topo comum a mais de um gráfico, para permitir a comparação entre eles;
+    //     compacto: versão menor, para os quadros; inicio: primeiro ano visível.
+    function graficoLinha(id, valoresDesc, opcoes) {
+      const gd = document.getElementById(id);
+      // data.years vem do mais recente para o mais antigo; a linha precisa da ordem crescente
+      const ordem = data.years.map((_, i) => i).sort((a, b) => data.years[a] - data.years[b]);
+      const anos = ordem.map(i => data.years[i]);
+      const valores = ordem.map(i => valoresDesc[i]);
+      const compacto = !!opcoes.compacto;
+      const fonte = compacto ? 10.5 : 12;
+      const maior = opcoes.maior || Math.max(...valores);
+      const inclinado = maior * (compacto ? 0.15 : 0.07);
+
+      // Rótulo acima do ponto. Se a linha subir muito ao lado dele, vai para baixo; em subida ou
+      // descida dos dois lados, vai para o lado livre.
+      const posicao = valores.map((v, i) => {
+        const dif = [valores[i - 1], valores[i + 1]].map(x => x === undefined ? 0 : x - v);
+        return Math.max(...dif) <= inclinado ? 'top center'
+          : Math.min(...dif) >= -inclinado && v > inclinado ? 'bottom center'
+          : dif[1] > dif[0] ? 'top left' : 'top right';
+      });
+      // Picos (rótulo acima) e vales (abaixo), contando o primeiro e o último ano; vazio nos demais
+      const extremos = valores.map((v, i) => {
+        const dif = [valores[i - 1], valores[i + 1]].filter(x => x !== undefined).map(x => x - v);
+        return dif.every(d => d < 0) ? 'top center' : dif.every(d => d > 0) ? 'bottom center' : '';
+      });
+      // Sem espaço para rótulos lado a lado: de dois vizinhos acima da linha, um desce, a partir do mais
+      // recente. Só desce o que não tem a linha caindo muito ao lado, para ela não passar por cima dele.
+      const alternada = posicao.slice();
+      for (let i = valores.length - 2; i >= 0; i--) {
+        const desce = [valores[i - 1], valores[i + 1]].every(x => x === undefined || x - valores[i] >= -inclinado * 0.4);
+        if (alternada[i] === 'top center' && alternada[i + 1] === 'top center' && desce) alternada[i] = 'bottom center';
+      }
+      const textos = valores.map(v => `<b>${numero(v)}</b>`);
+
+      Plotly.newPlot(gd, [{
+        type: 'scatter',
+        mode: 'lines+markers+text',
+        name: opcoes.nome,
+        x: anos,
+        y: valores,
+        line: { color: opcoes.cor, width: 2.5 },
+        marker: { color: opcoes.cor, size: 8, line: { color: 'white', width: 1.5 } },
+        fill: 'tozeroy',
+        fillcolor: opcoes.cor + '1A',
+        text: textos,
+        textposition: posicao,
+        textfont: { size: fonte, color: '#1f2937', family: 'Inter, sans-serif' },
+        cliponaxis: false,
+        customdata: anos.map((a, i) => `<b>${a}</b><br>${opcoes.nome}: <b>${numero(valores[i])}</b>`),
+        hovertemplate: '%{customdata}<extra></extra>',
+        meta: { // posições dos rótulos: com espaço e, sem ele, alternadas (quadros) ou só nos extremos
+          normal: posicao,
+          alternada,
+          extremos
+        }
+      }], {
+        height: opcoes.altura,
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0)',
+        font: { family: 'Inter, sans-serif', color: '#1f2937' },
+        margin: { t: 6, r: 8, b: 24, l: 8 },
+        hovermode: 'closest',
+        hoverlabel: { bgcolor: 'white', bordercolor: '#d1e7d8', font: { family: 'Inter, sans-serif', size: 12, color: '#1f2937' } },
+        showlegend: false,
+        xaxis: {
+          fixedrange: true,
+          showgrid: false,
+          zeroline: false,
+          showline: true,
+          linecolor: '#d1e7d8',
+          tickmode: 'array',
+          tickvals: anos,
+          tickangle: 0,
+          range: [(opcoes.inicio || anos[0]) - 0.5, anos[anos.length - 1] + 0.5],
+          tickfont: { size: compacto ? 10 : 11, color: '#6b7280' }
+        },
+        // sem marcas no eixo Y: todos os pontos trazem o valor
+        yaxis: { fixedrange: true, visible: false, range: [0, maior / 0.8] }
+      }, chartConfig);
+
+      const larguraRotulo = Math.max(...textos.map(t => t.length - 7)) * fonte * 0.6; // 7: <b></b>
+      const ajustar = () => {
+        const eixo = gd._fullLayout.xaxis;
+        const pxPorAno = eixo._length / (eixo.range[1] - eixo.range[0]);
+        const modo = pxPorAno >= larguraRotulo ? 'normal' : compacto ? 'alternada' : 'extremos';
+        // no primeiro ano visível, um rótulo à esquerda sairia do gráfico
+        const pos = gd.data[0].meta[modo].map((p, k) =>
+          p === 'top left' && gd.data[0].x[k] - eixo.range[0] < 1 ? 'bottom right' : p);
+        // espaço no lugar de '': com texto vazio o Plotly não redesenha o rótulo depois
+        const txt = gd.data[0].y.map((v, k) => pos[k] ? `<b>${numero(v)}</b>` : '\u00a0');
+        const posFinal = pos.map(p => p || 'top center');
+        if (posFinal.join() !== gd.data[0].textposition.join() || txt.join() !== gd.data[0].text.join()) {
+          Plotly.restyle(gd, { textposition: [posFinal], text: [txt] }, [0]);
+        }
+      };
+      if (gd._ajustar) gd.removeListener('plotly_relayout', gd._ajustar); // gráfico redesenhado
+      gd._ajustar = ajustar;
+      gd.on('plotly_relayout', ajustar);
+      ajustar();
+    }
+
     // Indicadores por aba: cor (chave de `colors`), nome e final do nome das séries em `data`
     const abas = [
       {
@@ -855,9 +960,9 @@
           const quadro = grade.children[k];
           quadro.style.setProperty('--c', colors[i.chave]);
           quadro.querySelector('.quadro-topo').textContent = i.nome;
-          graficoBarras(idQuadro(k), valores(i), {
-            tipo, nome: i.nome, cor: colors[i.chave], altura: 206, escala, compacto: true, inicio: desde2021 ? 2021 : null
-          });
+          const comum = { nome: i.nome, cor: colors[i.chave], altura: 206, compacto: true, inicio: desde2021 ? 2021 : null };
+          if (tipo === 'pontos') graficoLinha(idQuadro(k), valores(i), { ...comum, maior: escala.topo });
+          else graficoBarras(idQuadro(k), valores(i), { ...comum, tipo, escala });
         });
         botao.querySelector('span').textContent = desde2021 ? 'Completo' : 'Desde 2021';
         botao.querySelector('i').className = desde2021 ? 'fa-solid fa-expand' : 'fa-solid fa-compress';
@@ -883,7 +988,7 @@
       graficoBarras('world-position-chart', data.worldWorldRank, { ...geral, tipo: 'posicao', nome: 'Posição no mundo' });
       montarQuadros('quadros-mundo', 'world', 'posicao');
 
-      graficoBarras('score-chart', data.scoreWorld, { ...geral, tipo: 'pontos', nome: 'Pontuação geral' });
+      graficoLinha('score-chart', data.scoreWorld, { ...geral, nome: 'Pontuação geral' });
       montarQuadros('quadros-pontos', 'score', 'pontos');
     }
 
