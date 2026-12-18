@@ -558,6 +558,8 @@
     };
 
     const FONT = 'Inter, sans-serif';
+    // Na legenda, "Universidades" abreviado para caber; o texto ao passar o mouse continua completo
+    const legenda = nome => nome.replace('Universidades', 'Univ.');
     const N = data.years.length;
     const FIRST_YEAR = data.years[0];
     const LAST_YEAR = data.years[N - 1];
@@ -760,7 +762,7 @@
         {
           type: 'scatter',
           mode: 'lines+markers+text',
-          name: totalName,
+          name: legenda(totalName),
           x: data.years,
           y: total,
           yaxis: 'y2',
