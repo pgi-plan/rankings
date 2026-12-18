@@ -469,6 +469,8 @@
     };
 
     const FONTE = 'Inter, sans-serif';
+    // Na legenda, "Universidades" abreviado para caber; o texto ao passar o mouse continua completo
+    const legenda = nome => nome.replace('Universidades', 'Univ.');
 
     // Configurações do gráfico
     const chartConfig = { responsive: true, displayModeBar: false, displaylogo: false };
@@ -553,7 +555,7 @@
         traces.push({
           type: 'scatter',
           mode: 'lines+markers+text',
-          name: part.nome,
+          name: legenda(part.nome),
           x: anos,
           y: totais,
           yaxis: 'y2',

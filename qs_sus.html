@@ -517,6 +517,8 @@
     const yearColors = ['#D99A00', '#0891B2', '#C2410C', '#14532D'];
 
     const chartConfig = { responsive: true, displayModeBar: false, displaylogo: false };
+    // Na legenda, "Universidades" abreviado para caber; o texto ao passar o mouse continua completo
+    const legenda = nome => nome.replace('Universidades', 'Univ.');
 
     // =====================================================================
     // AUXILIARES
@@ -679,7 +681,7 @@
       const line = '#334155';
       traces.push({
         type: 'scatter', mode: 'lines+markers+text',
-        name: participants.name,
+        name: legenda(participants.name),
         x: Y, y: n, yaxis: 'y2',
         line: { color: line, width: 2.5 },
         marker: { color: line, size: 8, line: { color: 'white', width: 1.5 } },

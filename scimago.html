@@ -453,6 +453,8 @@
     };
 
     const FONTE = 'Inter, sans-serif';
+    // Na legenda, "Universidades" abreviado para caber; o texto ao passar o mouse continua completo
+    const legenda = nome => nome.replace('Universidades', 'Univ.');
     const CINZA = '#6b7280';
     const LINHA = '#334155'; // linha das universidades classificadas
 
@@ -533,7 +535,7 @@
         traces.push({
           type: 'scatter',
           mode: 'lines+markers+text',
-          name: nomeTotais,
+          name: legenda(nomeTotais),
           x: anos,
           y: totais,
           yaxis: 'y2',
